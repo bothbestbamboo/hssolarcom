@@ -8,10 +8,13 @@
     "date": "2026-11-30 10:10:30"
   },
   {
-    "title": "Which Solar Inverter Is Best for Your Home: String, Micro, or Hybrid?",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 86,
+    "title": "Solar Inverter for Home: String vs Micro vs Hybrid Compared",
+    "slug": "news-86",
+    "image": "/Uploads/images/2026/solar-inverter-home-string-vs-micro.jpg",
+    "published": true,
+    "model": "deepseek-flash",
+    "date": "2026-12-01 01:16:22"
   },
   {
     "title": "The Difference Between Tier‑1 and Non‑Tier‑1 Solar Panels",
