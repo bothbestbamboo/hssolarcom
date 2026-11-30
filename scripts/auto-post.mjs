@@ -3,7 +3,8 @@ import path from "node:path";
 
 // ==================== 基础配置 ====================
 const SITE_DOMAIN = "https://www.hssolar.com";
-const START_AFTER_ID = 84; // 已发到84篇，下一篇从85开始
+const START_AFTER_ID = 84; // 已发到84篇，从85篇开始自动递增
+const MIN_VALID_IMAGE_BYTES = 5 * 1024; // 真实图片最小体积阈值 (5KB)，彻底杜绝1x1空白图
 
 const NEWS_DIR = path.resolve("src/content/news");
 const IMAGES_DIR = path.resolve("public/Uploads/images/2026");
@@ -20,9 +21,15 @@ const MODEL_CHAIN = [
   { provider: "deepseek", model: "deepseek-flash", retries: 3 },
 ];
 
-// 合法的最小 1x1 像素 JPEG 二进制（仅作极端兜底，确保文件有效且永不报错）
-const MINIMAL_JPEG_BASE64 =
-  "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
+// 英文停用词表（用于从标题提取干净的 SEO 图片文件名关键词）
+const STOP_WORDS = new Set([
+  "a", "an", "the", "and", "or", "but", "for", "nor", "on", "at", "to", "from",
+  "by", "in", "of", "with", "as", "is", "are", "was", "were", "be", "been",
+  "do", "does", "did", "what", "which", "who", "whom", "whose", "why", "how",
+  "when", "where", "that", "this", "these", "those", "it", "its", "they",
+  "them", "their", "can", "could", "will", "would", "should", "may", "might",
+  "actually", "really", "makes", "make", "more", "most", "into", "about"
+]);
 
 // ==================== 工具函数 ====================
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -50,85 +57,164 @@ function ensureDirectories() {
   fs.mkdirSync(path.dirname(TITLES_FILE), { recursive: true });
 }
 
-// 兼容 .jpg / .JPG：巡检并将手工上传的大写 .JPG 统一规范为小写 .jpg，避免生产环境 404
-function normalizeExistingImages() {
+// 递归查找全仓库中真实的 placeholder.jpg / placeholder.JPG（必须 > 5KB）
+function findRealPlaceholderFile() {
+  const priorityPaths = [
+    path.join(IMAGES_DIR, "placeholder.jpg"),
+    path.join(IMAGES_DIR, "placeholder.JPG"),
+    path.join(IMAGES_DIR, "placeholder.jpeg"),
+    path.resolve("public/uploads/images/2026/placeholder.jpg"),
+    path.resolve("public/Public/Uploads/images/2026/placeholder.jpg"),
+  ];
+
+  for (const p of priorityPaths) {
+    if (fs.existsSync(p) && fs.statSync(p).isFile()) {
+      const size = fs.statSync(p).size;
+      if (size >= MIN_VALID_IMAGE_BYTES) {
+        return p;
+      }
+    }
+  }
+
+  // 全仓库递归扫描 placeholder.jpg / .JPG
+  const skipDirs = new Set([".git", "node_modules", ".astro", "dist", ".vercel"]);
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return null;
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (skipDirs.has(entry.name)) continue;
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        const found = walk(fullPath);
+        if (found) return found;
+      } else if (/^placeholder\.jpe?g\$/i.test(entry.name)) {
+        const size = fs.statSync(fullPath).size;
+        if (size >= MIN_VALID_IMAGE_BYTES) {
+          return fullPath;
+        }
+      }
+    }
+    return null;
+  }
+
+  const scannedPlaceholder = walk(process.cwd());
+  if (scannedPlaceholder) return scannedPlaceholder;
+
+  // 若确实找不到名为 placeholder 的文件，则借用 2026 目录下体积最大的真实 .jpg 照片 (> 10KB)
+  if (fs.existsSync(IMAGES_DIR)) {
+    const validJpgs = fs
+      .readdirSync(IMAGES_DIR)
+      .filter((f) => /\.jpe?g\$/i.test(f))
+      .map((f) => {
+        const full = path.join(IMAGES_DIR, f);
+        return { full, size: fs.statSync(full).size };
+      })
+      .filter((item) => item.size >= 10 * 1024)
+      .sort((a, b) => b.size - a.size);
+
+    if (validJpgs.length > 0) {
+      return validJpgs[0].full;
+    }
+  }
+
+  return null;
+}
+
+// 兼容 .jpg / .JPG，并自动用真实 placeholder.jpg 修复历史遗留的 <5KB 空白图片
+function normalizeAndRepairImages(placeholderSourcePath) {
   if (!fs.existsSync(IMAGES_DIR)) return;
   const files = fs.readdirSync(IMAGES_DIR);
+
   for (const file of files) {
-    if (/^news-\d+\.JPG\$/.test(file)) {
+    const fullPath = path.join(IMAGES_DIR, file);
+    if (!fs.statSync(fullPath).isFile()) continue;
+
+    // 1. 统一将手工上传的大写 .JPG 重命名为小写 .jpg（保留 placeholder.JPG 原名）
+    if (/\.JPG$/.test(file) && !/^placeholder\.JPG$/.test(file)) {
       const lowerName = file.replace(/\.JPG\$/, ".jpg");
-      const oldPath = path.join(IMAGES_DIR, file);
-      const newPath = path.join(IMAGES_DIR, lowerName);
-      if (!fs.existsSync(newPath)) {
-        fs.renameSync(oldPath, newPath);
-        console.log(`[图片规范化] 已将 ${file} 重命名为 ${lowerName}`);
+      const lowerPath = path.join(IMAGES_DIR, lowerName);
+      if (!fs.existsSync(lowerPath)) {
+        fs.renameSync(fullPath, lowerPath);
+        console.log(`[图片大小写规范] 已将 ${file} 重命名为 ${lowerName}`);
+      }
+    }
+  }
+
+  // 2. 巡检并修复任何小于 5KB 的空白损坏图片（如之前生成的空白 news-85.jpg）
+  if (placeholderSourcePath) {
+    const refreshedFiles = fs.readdirSync(IMAGES_DIR);
+    for (const file of refreshedFiles) {
+      if (!/\.jpe?g\$/i.test(file) || /^placeholder\./i.test(file)) continue;
+      const fullPath = path.join(IMAGES_DIR, file);
+      const size = fs.statSync(fullPath).size;
+      if (size < MIN_VALID_IMAGE_BYTES) {
+        fs.copyFileSync(placeholderSourcePath, fullPath);
+        console.log(
+          `[空白图自动修复] 检测到 ${file} 仅 ${size} 字节（空白图），已用 ${path.basename(
+            placeholderSourcePath
+          )} 覆盖修复！`
+        );
       }
     }
   }
 }
 
-// 四级兜底准备封面占位图（兼容 placeholder.jpg / placeholder.JPG，绝不报错中断）
-function preparePlaceholderImage(slug) {
-  const targetFilename = `${slug}.jpg`;
-  const targetPath = path.join(IMAGES_DIR, targetFilename);
-  const webPath = `/Uploads/images/2026/${targetFilename}`;
+// 根据博文标题生成带核心关键词的 .jpg 文件名（如 lithium-iron-phosphate-lfp-batteries-solar.jpg）
+function buildKeywordImageFilename(title, keywords, articleId) {
+  const cleanSource = `${title} ${keywords || ""}`
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9\s-]/g, " ");
 
-  if (fs.existsSync(targetPath)) {
-    console.log(`[图片] 目标封面已存在: ${targetFilename}`);
-    return webPath;
-  }
-
-  const files = fs.existsSync(IMAGES_DIR) ? fs.readdirSync(IMAGES_DIR) : [];
-  console.log(`[图片诊断] 当前 ${IMAGES_DIR} 文件列表:`, files);
-
-  // 第 1 级：优先查找同目录下的 placeholder.jpg / placeholder.JPG / placeholder.jpeg / placeholder.png
-  const exactPlaceholder = files.find((f) =>
-    /^placeholder\.(jpe?g|png|webp)\$/i.test(f)
-  );
-  if (exactPlaceholder) {
-    fs.copyFileSync(path.join(IMAGES_DIR, exactPlaceholder), targetPath);
-    console.log(`[图片] 已使用 ${exactPlaceholder} 生成占位封面: ${targetFilename}`);
-    return webPath;
-  }
-
-  // 第 2 级：兼容查找 public 下任意子目录（如大小写差异目录）中的 placeholder 图片
-  const candidateDirs = [
-    path.resolve("public/uploads/images/2026"),
-    path.resolve("public/Public/Uploads/images/2026"),
-    path.resolve("public"),
-  ];
-  for (const dir of candidateDirs) {
-    if (!fs.existsSync(dir)) continue;
-    const subFiles = fs.readdirSync(dir);
-    const found = subFiles.find((f) =>
-      /^placeholder\.(jpe?g|png|webp)\$/i.test(f)
-    );
-    if (found && fs.statSync(path.join(dir, found)).isFile()) {
-      fs.copyFileSync(path.join(dir, found), targetPath);
-      console.log(`[图片] 已从 ${dir}/${found} 复制占位封面: ${targetFilename}`);
-      return webPath;
+  const rawWords = cleanSource.split(/[\s-]+/).filter(Boolean);
+  const meaningfulWords = [];
+  for (const w of rawWords) {
+    if (STOP_WORDS.has(w) || w.length < 2) continue;
+    if (!meaningfulWords.includes(w)) {
+      meaningfulWords.push(w);
     }
+    if (meaningfulWords.length >= 6) break;
   }
 
-  // 第 3 级：自动借用 2026 目录下任意一张已有 .jpg/.JPG 图片作为临时占位图
-  const fallbackJpg = files.find((f) => /\.jpe?g\$/i.test(f));
-  if (fallbackJpg) {
-    fs.copyFileSync(path.join(IMAGES_DIR, fallbackJpg), targetPath);
-    console.log(
-      `[图片] 未检测到 placeholder.jpg，已自动借用同目录 ${fallbackJpg} 作为 ${targetFilename} 临时占位`
-    );
-    return webPath;
+  let baseSlug = meaningfulWords.join("-");
+  if (!baseSlug || baseSlug.length < 6) {
+    baseSlug = `homesun-solar-news-${articleId}`;
   }
 
-  // 第 4 级：极端兜底，直接写入合法占位 JPEG 文件，保证工作流 100% 顺利完成
-  fs.writeFileSync(targetPath, Buffer.from(MINIMAL_JPEG_BASE64, "base64"));
-  console.log(
-    `[图片] 已自动创建默认占位文件 ${targetFilename}，后续在本地替换同名文件即可`
-  );
-  return webPath;
+  let filename = `${baseSlug}.jpg`;
+  if (fs.existsSync(path.join(IMAGES_DIR, filename))) {
+    filename = `${baseSlug}-${articleId}.jpg`;
+  }
+  return filename;
 }
 
-// 计算下一篇文章编号（确保从 85 开始递增）
+// 复制真实 placeholder.jpg 到目标关键词图片路径，并强制验证文件非空
+function createCoverFromPlaceholder(placeholderSourcePath, targetFilename) {
+  if (!placeholderSourcePath || !fs.existsSync(placeholderSourcePath)) {
+    throw new Error(
+      `严重错误：未在仓库中找到有效的 placeholder.jpg（要求大于 5KB），已中止发布以防止产生空白封面！`
+    );
+  }
+
+  const targetPath = path.join(IMAGES_DIR, targetFilename);
+  fs.copyFileSync(placeholderSourcePath, targetPath);
+
+  const copiedSize = fs.existsSync(targetPath) ? fs.statSync(targetPath).size : 0;
+  if (copiedSize < MIN_VALID_IMAGE_BYTES) {
+    throw new Error(
+      `严重错误：复制后的封面图 ${targetFilename} 体积异常（${copiedSize} bytes），已中止发布！`
+    );
+  }
+
+  console.log(
+    `[封面就绪] 已复制 ${placeholderSourcePath} -> public/Uploads/images/2026/${targetFilename} (${Math.round(
+      copiedSize / 1024
+    )} KB)`
+  );
+  return `/Uploads/images/2026/${targetFilename}`;
+}
+
+// 计算下一篇文章编号（自动扫描现有最大编号，确保不覆盖）
 function getNextArticleId(titlesData) {
   let maxId = START_AFTER_ID;
 
@@ -160,13 +246,15 @@ function getNextArticleId(titlesData) {
 }
 
 // ==================== 提示词构造 ====================
-function buildPrompt({ nextId, slug, imageWebPath, presetTitle, existingTitles }) {
+function buildPrompt({ nextId, slug, presetTitle, existingTitles }) {
   const isFirstTargetPost = nextId === 85 && !presetTitle;
   const targetTopicInstruction = presetTitle
     ? `Target working title/topic: "${presetTitle}". Optimize this title so the core SEO keywords appear at the very beginning.`
     : isFirstTargetPost
-    ? `Target working title/topic: "Do Bigger Solar Panels Mean More Power?". Optimize this title so the core SEO keywords appear at the very beginning (for example: "Bigger Solar Panels and Power Output: Do Larger PV Modules Produce More Electricity?").`
-    : `Choose a high-intent B2B commercial and utility-scale solar PV topic relevant to ${SITE_DOMAIN} (Homesun: China Solar Panels Supplier) that does NOT duplicate any of these already published titles: ${JSON.stringify(existingTitles)}. Place the core keywords at the very beginning of the optimized title.`;
+    ? `Target working title/topic: "Do Bigger Solar Panels Mean More Power?". Optimize this title so the core SEO keywords appear at the very beginning.`
+    : `Choose a high-intent B2B commercial and utility-scale solar PV topic relevant to ${SITE_DOMAIN} (Homesun: China Solar Panels Supplier) that does NOT duplicate any of these already published titles: ${JSON.stringify(
+        existingTitles
+      )}. Place the core keywords at the very beginning of the optimized title.`;
 
   return `You are a senior solar photovoltaic (PV) engineer and B2B technical content strategist writing for ${SITE_DOMAIN} (Homesun: China Solar Panels Supplier).
 
@@ -177,7 +265,7 @@ ${targetTopicInstruction}
 STRICT CONTENT & GEO REQUIREMENTS:
 1. GEO Optimization (Generative Engine Optimization):
    - Use an answer-first / conclusion-first structure: open the very first paragraph with a clear, direct, data-backed technical answer before unpacking the engineering details.
-   - Use clear facts and structured Markdown comparison tables comparing verified PV module specifications (such as 182mm M10 vs. 210mm G12 wafer formats, module dimensions, wattage classes 550W-585W vs. 660W-720W+, cell efficiency, open-circuit voltage Voc, short-circuit current Isc, mechanical load ratings, and Balance of System / tracker impacts).
+   - Use clear facts and structured Markdown comparison tables comparing verified PV module or system specifications (such as 182mm M10 vs. 210mm G12 wafer formats, module dimensions, wattage classes, efficiency ratings, voltage/current parameters, mechanical load ratings, or Balance of System impacts).
 2. Internal Planning Only:
    - Plan a logical outline internally before writing, then output ONLY the finished article body. Do NOT include the outline in your output.
 3. Clean Formatting:
@@ -192,12 +280,11 @@ STRICT CONTENT & GEO REQUIREMENTS:
      - id: ${nextId}
      - type: "news"
      - title: Optimized English title with core keywords at the very beginning
-     - image: "${imageWebPath}"
      - summary: Concise 2-sentence GEO summary (under 220 characters)
      - seoTitle: "<title> - Homesun: China Solar Panels Supplier"
      - description: Same clean SEO description as summary
      - keywords: Primary SEO keyword phrase
-   - Provide ONE detailed English image generation prompt (16:9 widescreen aspect ratio) tailored to this article's content for the cover image "${slug}.jpg". The prompt may include clean industrial branding text or logo placement such as "HOMESUN" on solar module framing or architectural signage.
+   - Provide ONE detailed English image generation prompt (16:9 widescreen aspect ratio) tailored to this article's content. The prompt may include clean industrial branding text or logo placement such as "HOMESUN" on solar module framing or architectural signage.
 
 OUTPUT FORMAT:
 Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON) with this exact structure:
@@ -304,7 +391,6 @@ function parseAndSanitizeResult(rawText) {
   try {
     parsed = JSON.parse(cleaned);
   } catch {
-    // 容错修复：处理模型在 JSON 字符串中直接输出未转义换行符的情况
     const sanitizedControlChars = cleaned.replace(
       /"(?:\\.|[^"\\])*"/gs,
       (match) => match.replace(/\r?\n/g, "\\n").replace(/\t/g, "\\t")
@@ -316,12 +402,12 @@ function parseAndSanitizeResult(rawText) {
     throw new Error("JSON 缺少必要字段 (title / content / imagePrompt)");
   }
 
-  // 后处理：移除正文中的 H1 大标题和任何引用角标 [1]
   let body = String(parsed.content).trim();
   body = body.replace(/^#\s+.*$/gm, "").trim();
   body = body.replace(/\[\d+(?:\s*,\s*\d+)*\]/g, "");
 
-  const cleanTitle = String(parsed.title).replace(/"/g, '\\"').trim();
+  const rawTitle = String(parsed.title).trim();
+  const cleanTitle = rawTitle.replace(/"/g, '\\"');
   const rawSeoTitle = String(parsed.seoTitle || "").trim();
   const suffix = "Homesun: China Solar Panels Supplier";
   const finalSeoTitle = rawSeoTitle.includes(suffix)
@@ -329,6 +415,7 @@ function parseAndSanitizeResult(rawText) {
     : `${cleanTitle} - ${suffix}`;
 
   return {
+    rawTitle,
     title: cleanTitle,
     summary: String(parsed.summary || parsed.description || "")
       .replace(/\s+/g, " ")
@@ -339,7 +426,7 @@ function parseAndSanitizeResult(rawText) {
       .replace(/\s+/g, " ")
       .replace(/"/g, '\\"')
       .trim(),
-    keywords: String(parsed.keywords || cleanTitle)
+    keywords: String(parsed.keywords || rawTitle)
       .replace(/"/g, '\\"')
       .trim(),
     imagePrompt: String(parsed.imagePrompt).replace(/\s+/g, " ").trim(),
@@ -384,8 +471,19 @@ async function generateWithFallback(prompt) {
 // ==================== 主流程 ====================
 async function main() {
   ensureDirectories();
-  normalizeExistingImages();
 
+  // 1. 优先锁定真实的 placeholder.jpg（必须 > 5KB），并自动修复任何历史空白图片
+  const placeholderSourcePath = findRealPlaceholderFile();
+  console.log(`[占位图源] ${placeholderSourcePath || "未找到"}`);
+  normalizeAndRepairImages(placeholderSourcePath);
+
+  if (!placeholderSourcePath) {
+    throw new Error(
+      `未在仓库中找到大于 5KB 的 placeholder.jpg！请检查 public/Uploads/images/2026/placeholder.jpg 是否已提交到 Git。`
+    );
+  }
+
+  // 2. 读取 titles.json 并确定下一篇文章编号
   let titlesData = [];
   if (fs.existsSync(TITLES_FILE)) {
     const rawTitles = fs.readFileSync(TITLES_FILE, "utf8").trim();
@@ -413,19 +511,29 @@ async function main() {
     .filter((item) => item.published && item.title)
     .map((item) => item.title);
 
-  const imageWebPath = preparePlaceholderImage(slug);
-  const beijingDate = getBeijingTimestamp();
-
+  // 3. 调用 AI 生成博文内容与标题
   const prompt = buildPrompt({
     nextId,
     slug,
-    imageWebPath,
     presetTitle,
     existingTitles,
   });
 
   const { structured, usedModel } = await generateWithFallback(prompt);
 
+  // 4. 根据新博文标题提取关键词生成图片文件名，并从真实 placeholder.jpg 复制占位
+  const imageFilename = buildKeywordImageFilename(
+    structured.rawTitle,
+    structured.keywords,
+    nextId
+  );
+  const imageWebPath = createCoverFromPlaceholder(
+    placeholderSourcePath,
+    imageFilename
+  );
+  const beijingDate = getBeijingTimestamp();
+
+  // 5. 写入博文 Markdown 文件
   const markdownOutput = `---
 id: ${nextId}
 type: "news"
@@ -444,10 +552,12 @@ ${structured.content}
   fs.writeFileSync(mdFilePath, markdownOutput, "utf8");
   console.log(`[博文已保存] ${mdFilePath}`);
 
+  // 6. 更新 scripts/titles.json（回填 title、slug、image、published、model）
   const updatedRecord = {
     id: nextId,
-    title: structured.title.replace(/\\"/g, '"'),
+    title: structured.rawTitle,
     slug,
+    image: imageWebPath,
     published: true,
     model: usedModel,
     date: beijingDate,
@@ -461,6 +571,7 @@ ${structured.content}
   fs.writeFileSync(TITLES_FILE, JSON.stringify(titlesData, null, 2) + "\n", "utf8");
   console.log(`[记录已更新] ${TITLES_FILE} (生成模型: ${usedModel})`);
 
+  // 7. 将 16:9 英文封面图提示词、带关键词的图片文件名、slug 完整保存到 scripts/image-prompts.md
   if (!fs.existsSync(IMAGE_PROMPTS_FILE)) {
     fs.writeFileSync(
       IMAGE_PROMPTS_FILE,
@@ -469,10 +580,10 @@ ${structured.content}
     );
   }
 
-  const promptLogEntry = `## ${slug} | ${structured.title.replace(/\\"/g, '"')}
+  const promptLogEntry = `## ${slug} | ${structured.rawTitle}
 - **Target URL**: ${SITE_DOMAIN}/news/${slug}
 - **Slug**: \`${slug}\` (\`${mdFilename}\`)
-- **Image Filename**: \`${slug}.jpg\`
+- **Image Filename**: \`${imageFilename}\`
 - **Image Path**: \`public${imageWebPath}\`
 - **Generated By Model**: \`${usedModel}\`
 - **Created At (CST)**: ${beijingDate}
