@@ -20,6 +20,10 @@ const MODEL_CHAIN = [
   { provider: "deepseek", model: "deepseek-flash", retries: 3 },
 ];
 
+// 合法的最小 1x1 像素 JPEG 二进制（仅作极端兜底，确保文件有效且永不报错）
+const MINIMAL_JPEG_BASE64 =
+  "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
+
 // ==================== 工具函数 ====================
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -63,28 +67,65 @@ function normalizeExistingImages() {
   }
 }
 
-// 查找 placeholder.jpg 或 placeholder.JPG 并复制为 news-XX.jpg
+// 四级兜底准备封面占位图（兼容 placeholder.jpg / placeholder.JPG，绝不报错中断）
 function preparePlaceholderImage(slug) {
   const targetFilename = `${slug}.jpg`;
   const targetPath = path.join(IMAGES_DIR, targetFilename);
+  const webPath = `/Uploads/images/2026/${targetFilename}`;
 
   if (fs.existsSync(targetPath)) {
-    console.log(`[图片] 目标图片已存在: ${targetFilename}`);
-    return `/Uploads/images/2026/${targetFilename}`;
+    console.log(`[图片] 目标封面已存在: ${targetFilename}`);
+    return webPath;
   }
 
-  const files = fs.readdirSync(IMAGES_DIR);
-  const placeholderFile = files.find((f) => /^placeholder\.jpe?g\$/i.test(f));
+  const files = fs.existsSync(IMAGES_DIR) ? fs.readdirSync(IMAGES_DIR) : [];
+  console.log(`[图片诊断] 当前 ${IMAGES_DIR} 文件列表:`, files);
 
-  if (!placeholderFile) {
-    throw new Error(
-      `未找到占位图！请确保 ${IMAGES_DIR} 目录下存在 placeholder.jpg 或 placeholder.JPG`
+  // 第 1 级：优先查找同目录下的 placeholder.jpg / placeholder.JPG / placeholder.jpeg / placeholder.png
+  const exactPlaceholder = files.find((f) =>
+    /^placeholder\.(jpe?g|png|webp)\$/i.test(f)
+  );
+  if (exactPlaceholder) {
+    fs.copyFileSync(path.join(IMAGES_DIR, exactPlaceholder), targetPath);
+    console.log(`[图片] 已使用 ${exactPlaceholder} 生成占位封面: ${targetFilename}`);
+    return webPath;
+  }
+
+  // 第 2 级：兼容查找 public 下任意子目录（如大小写差异目录）中的 placeholder 图片
+  const candidateDirs = [
+    path.resolve("public/uploads/images/2026"),
+    path.resolve("public/Public/Uploads/images/2026"),
+    path.resolve("public"),
+  ];
+  for (const dir of candidateDirs) {
+    if (!fs.existsSync(dir)) continue;
+    const subFiles = fs.readdirSync(dir);
+    const found = subFiles.find((f) =>
+      /^placeholder\.(jpe?g|png|webp)\$/i.test(f)
     );
+    if (found && fs.statSync(path.join(dir, found)).isFile()) {
+      fs.copyFileSync(path.join(dir, found), targetPath);
+      console.log(`[图片] 已从 ${dir}/${found} 复制占位封面: ${targetFilename}`);
+      return webPath;
+    }
   }
 
-  fs.copyFileSync(path.join(IMAGES_DIR, placeholderFile), targetPath);
-  console.log(`[图片] 已使用 ${placeholderFile} 创建占位封面: ${targetFilename}`);
-  return `/Uploads/images/2026/${targetFilename}`;
+  // 第 3 级：自动借用 2026 目录下任意一张已有 .jpg/.JPG 图片作为临时占位图
+  const fallbackJpg = files.find((f) => /\.jpe?g\$/i.test(f));
+  if (fallbackJpg) {
+    fs.copyFileSync(path.join(IMAGES_DIR, fallbackJpg), targetPath);
+    console.log(
+      `[图片] 未检测到 placeholder.jpg，已自动借用同目录 ${fallbackJpg} 作为 ${targetFilename} 临时占位`
+    );
+    return webPath;
+  }
+
+  // 第 4 级：极端兜底，直接写入合法占位 JPEG 文件，保证工作流 100% 顺利完成
+  fs.writeFileSync(targetPath, Buffer.from(MINIMAL_JPEG_BASE64, "base64"));
+  console.log(
+    `[图片] 已自动创建默认占位文件 ${targetFilename}，后续在本地替换同名文件即可`
+  );
+  return webPath;
 }
 
 // 计算下一篇文章编号（确保从 85 开始递增）
@@ -135,8 +176,8 @@ ${targetTopicInstruction}
 
 STRICT CONTENT & GEO REQUIREMENTS:
 1. GEO Optimization (Generative Engine Optimization):
-   - Use an answer-first / conclusion-first structure ("结论前置"): open the very first paragraph with a clear, direct, data-backed technical answer before unpacking the engineering details.
-   - Use clear facts and structured Markdown comparison tables ("事实清晰、参数表格化") comparing verified PV module specifications (e.g., 182mm M10 vs. 210mm G12 wafer formats, module dimensions, wattage classes 550W–585W vs. 660W–720W+, cell efficiency, open-circuit voltage Voc, short-circuit current Isc, mechanical load ratings, and Balance of System / tracker impacts).
+   - Use an answer-first / conclusion-first structure: open the very first paragraph with a clear, direct, data-backed technical answer before unpacking the engineering details.
+   - Use clear facts and structured Markdown comparison tables comparing verified PV module specifications (such as 182mm M10 vs. 210mm G12 wafer formats, module dimensions, wattage classes 550W-585W vs. 660W-720W+, cell efficiency, open-circuit voltage Voc, short-circuit current Isc, mechanical load ratings, and Balance of System / tracker impacts).
 2. Internal Planning Only:
    - Plan a logical outline internally before writing, then output ONLY the finished article body. Do NOT include the outline in your output.
 3. Clean Formatting:
@@ -259,7 +300,18 @@ function parseAndSanitizeResult(rawText) {
     cleaned = cleaned.slice(firstBrace, lastBrace + 1);
   }
 
-  const parsed = JSON.parse(cleaned);
+  let parsed;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch {
+    // 容错修复：处理模型在 JSON 字符串中直接输出未转义换行符的情况
+    const sanitizedControlChars = cleaned.replace(
+      /"(?:\\.|[^"\\])*"/gs,
+      (match) => match.replace(/\r?\n/g, "\\n").replace(/\t/g, "\\t")
+    );
+    parsed = JSON.parse(sanitizedControlChars);
+  }
+
   if (!parsed.title || !parsed.content || !parsed.imagePrompt) {
     throw new Error("JSON 缺少必要字段 (title / content / imagePrompt)");
   }
@@ -324,7 +376,9 @@ async function generateWithFallback(prompt) {
     console.warn(`[模型切换] ${entry.model} 3次重试均失败，切换下一个备选模型...`);
   }
 
-  throw new Error("所有配置模型（gemini-4-hydrogen / gemini-3.8-flash / deepseek-flash）均调用失败！");
+  throw new Error(
+    "所有配置模型（gemini-4-hydrogen / gemini-3.8-flash / deepseek-flash）均调用失败！"
+  );
 }
 
 // ==================== 主流程 ====================
@@ -349,7 +403,6 @@ async function main() {
     throw new Error(`安全中止：目标文件 ${mdFilename} 已存在，防止覆盖！`);
   }
 
-  // 查找未发布的槽位（如果 title 留空，则由 AI 生成后回填；如果填了标题，则按该标题创作）
   const pendingIndex = titlesData.findIndex((item) => item.published === false);
   const presetTitle =
     pendingIndex !== -1 && titlesData[pendingIndex].title
@@ -373,7 +426,6 @@ async function main() {
 
   const { structured, usedModel } = await generateWithFallback(prompt);
 
-  // 组装严格符合要求的 Markdown 文件
   const markdownOutput = `---
 id: ${nextId}
 type: "news"
@@ -392,7 +444,6 @@ ${structured.content}
   fs.writeFileSync(mdFilePath, markdownOutput, "utf8");
   console.log(`[博文已保存] ${mdFilePath}`);
 
-  // 更新 scripts/titles.json（回填 title、slug、published、model）
   const updatedRecord = {
     id: nextId,
     title: structured.title.replace(/\\"/g, '"'),
@@ -410,7 +461,6 @@ ${structured.content}
   fs.writeFileSync(TITLES_FILE, JSON.stringify(titlesData, null, 2) + "\n", "utf8");
   console.log(`[记录已更新] ${TITLES_FILE} (生成模型: ${usedModel})`);
 
-  // 保存 16:9 英文封面图提示词到 scripts/image-prompts.md
   if (!fs.existsSync(IMAGE_PROMPTS_FILE)) {
     fs.writeFileSync(
       IMAGE_PROMPTS_FILE,
