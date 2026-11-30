@@ -87,7 +87,7 @@ function findRealPlaceholderFile() {
       if (entry.isDirectory()) {
         const found = walk(fullPath);
         if (found) return found;
-      } else if (/^placeholder\.jpe?g\$/i.test(entry.name)) {
+      } else if (/^placeholder\.jpe?g$/i.test(entry.name)) {
         const size = fs.statSync(fullPath).size;
         if (size >= MIN_VALID_IMAGE_BYTES) {
           return fullPath;
@@ -104,7 +104,7 @@ function findRealPlaceholderFile() {
   if (fs.existsSync(IMAGES_DIR)) {
     const validJpgs = fs
       .readdirSync(IMAGES_DIR)
-      .filter((f) => /\.jpe?g\$/i.test(f))
+      .filter((f) => /\.jpe?g$/i.test(f))
       .map((f) => {
         const full = path.join(IMAGES_DIR, f);
         return { full, size: fs.statSync(full).size };
@@ -131,7 +131,7 @@ function normalizeAndRepairImages(placeholderSourcePath) {
 
     // 1. 统一将手工上传的大写 .JPG 重命名为小写 .jpg（保留 placeholder.JPG 原名）
     if (/\.JPG$/.test(file) && !/^placeholder\.JPG$/.test(file)) {
-      const lowerName = file.replace(/\.JPG\$/, ".jpg");
+      const lowerName = file.replace(/\.JPG$/, ".jpg");
       const lowerPath = path.join(IMAGES_DIR, lowerName);
       if (!fs.existsSync(lowerPath)) {
         fs.renameSync(fullPath, lowerPath);
@@ -144,7 +144,7 @@ function normalizeAndRepairImages(placeholderSourcePath) {
   if (placeholderSourcePath) {
     const refreshedFiles = fs.readdirSync(IMAGES_DIR);
     for (const file of refreshedFiles) {
-      if (!/\.jpe?g\$/i.test(file) || /^placeholder\./i.test(file)) continue;
+      if (!/\.jpe?g$/i.test(file) || /^placeholder\./i.test(file)) continue;
       const fullPath = path.join(IMAGES_DIR, file);
       const size = fs.statSync(fullPath).size;
       if (size < MIN_VALID_IMAGE_BYTES) {
@@ -221,7 +221,7 @@ function getNextArticleId(titlesData) {
   if (fs.existsSync(NEWS_DIR)) {
     const mdFiles = fs.readdirSync(NEWS_DIR);
     for (const file of mdFiles) {
-      const match = file.match(/^news-(\d+)\.md\$/i);
+      const match = file.match(/^news-(\d+)\.md$/i);
       if (match) {
         const num = parseInt(match[1], 10);
         if (num > maxId) maxId = num;
@@ -234,7 +234,7 @@ function getNextArticleId(titlesData) {
       maxId = item.id;
     }
     if (typeof item.slug === "string") {
-      const match = item.slug.match(/^news-(\d+)\$/i);
+      const match = item.slug.match(/^news-(\d+)$/i);
       if (match) {
         const num = parseInt(match[1], 10);
         if (num > maxId) maxId = num;
@@ -299,27 +299,36 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
 }`;
 }
 
-// ==================== 模型调用与重试 ====================
+// 调用 Gemini API（主力模型 gemini-4-hydrogen 与兜底模型 gemini-3.8-flash 均显式开启 HIGH 思考等级）
 async function callGemini(model, prompt) {
   if (!GEMINI_API_KEY) {
-    throw new Error("缺少环境变量 GEMINI_API_KEY");
+    throw new Error('缺少环境变量 GEMINI_API_KEY');
   }
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model
-  )}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+  const generationConfig = {
+    temperature: 0.7,
+    maxOutputTokens: 16384,
+  };
 
+  // gemini-4-hydrogen 与 gemini-3.8-flash 均开启 HIGH 思考等级
+  if (model === 'gemini-4-hydrogen' || model === 'gemini-3.8-flash') {
+    generationConfig.thinkingConfig = {
+      thinkingLevel: 'HIGH',
+    };
+  }
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': GEMINI_API_KEY,
+    },
     body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.65,
-        maxOutputTokens: 8192,
-        responseMimeType: "application/json",
-      },
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig,
     }),
+    signal: AbortSignal.timeout(120000),
   });
 
   if (!response.ok) {
@@ -328,9 +337,14 @@ async function callGemini(model, prompt) {
   }
 
   const data = await response.json();
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  const text = data?.candidates?.[0]?.content?.parts
+    ?.filter((part) => !part.thought)
+    .map((part) => part.text || '')
+    .join('')
+    .trim();
+
   if (!text) {
-    throw new Error("Gemini 返回内容为空");
+    throw new Error('Gemini 返回内容为空');
   }
   return text;
 }
