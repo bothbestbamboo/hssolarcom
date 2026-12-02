@@ -26,10 +26,13 @@
     "date": "2026-12-02 08:04:07"
   },
   {
-    "title": "How Temperature Affects Solar Panel Output Through the Seasons",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 88,
+    "title": "Solar Panel Temperature Effects: How Seasonal Heat and Cold Impact PV Output",
+    "slug": "news-88",
+    "image": "/Uploads/images/2026/solar-panel-temperature-effects-seasonal-heat.jpg",
+    "published": true,
+    "model": "gemini-4-hydrogen",
+    "date": "2026-12-03 05:42:39"
   },
   {
     "title": "PID‑Free Modules: How They Protect Your Investment",
