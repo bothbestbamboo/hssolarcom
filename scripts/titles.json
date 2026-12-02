@@ -17,10 +17,13 @@
     "date": "2026-12-01 01:16:22"
   },
   {
-    "title": "The Difference Between Tier‑1 and Non‑Tier‑1 Solar Panels",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 87,
+    "title": "Tier-1 vs. Non-Tier-1 Solar Panels: Engineering, Bankability, and Procurement Differences",
+    "slug": "news-87",
+    "image": "/Uploads/images/2026/tier-vs-non-solar-panels-engineering.jpg",
+    "published": true,
+    "model": "gemini-4-hydrogen",
+    "date": "2026-12-02 08:04:07"
   },
   {
     "title": "How Temperature Affects Solar Panel Output Through the Seasons",
