@@ -44,10 +44,13 @@
     "date": "2026-12-04 14:11:19"
   },
   {
-    "title": "Solar Pumping Systems for Farms and Irrigation Explained",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 90,
+    "title": "Solar Pumping Systems for Farms and Irrigation: Engineering Design and PV Selection",
+    "slug": "news-90",
+    "image": "/Uploads/images/2026/solar-pumping-systems-farms-irrigation-engineering.jpg",
+    "published": true,
+    "model": "gemini-4-hydrogen",
+    "date": "2026-12-04 21:39:15"
   },
   {
     "title": "N-Type PV Modules in Hot Climates: Specs, Pros & Buying Guide",
