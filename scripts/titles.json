@@ -35,10 +35,13 @@
     "date": "2026-12-03 05:42:39"
   },
   {
-    "title": "PID‑Free Modules: How They Protect Your Investment",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 89,
+    "title": "PID-Free Solar Modules: How Anti-PID Engineering Protects PV Investments",
+    "slug": "news-89",
+    "image": "/Uploads/images/2026/pid-free-solar-modules-anti-engineering.jpg",
+    "published": true,
+    "model": "gemini-4-hydrogen",
+    "date": "2026-12-04 14:11:19"
   },
   {
     "title": "Solar Pumping Systems for Farms and Irrigation Explained",
