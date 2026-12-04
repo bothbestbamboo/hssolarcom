@@ -1,10 +1,15 @@
 import fs from "node:fs";
+import fsp from "node:fs/promises";
 import path from "node:path";
 
 // ==================== 基础配置 ====================
 const SITE_DOMAIN = "https://www.hssolar.com";
 const START_AFTER_ID = 84; // 已发到84篇，从85篇开始自动递增
 const MIN_VALID_IMAGE_BYTES = 5 * 1024; // 真实图片最小体积阈值 (5KB)，彻底杜绝1x1空白图
+
+const PHANTOM_API = process.env.PHANTOM_API_URL || "http://localhost:8420";
+const PHANTOM_POLL_INTERVAL_MS = 3000;
+const PHANTOM_MAX_POLLS = 100; // 最多轮询约 5 分钟
 
 const NEWS_DIR = path.resolve("src/content/news");
 const IMAGES_DIR = path.resolve("public/Uploads/images/2026");
@@ -188,7 +193,89 @@ function buildKeywordImageFilename(title, keywords, articleId) {
   return filename;
 }
 
-// 复制真实 placeholder.jpg 到目标关键词图片路径，并强制验证文件非空
+// 通过 phantom-canvas HTTP 服务生成图片并保存到 outputDir
+async function generateImageViaPhantom(prompt, outputDir, targetFilename) {
+  const baseUrl = PHANTOM_API.replace(/\/+$/, "");
+
+  // 1. 提交生成任务
+  const submitRes = await fetch(`${baseUrl}/generate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt, type: "image" }),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!submitRes.ok) {
+    throw new Error(`提交任务失败: ${submitRes.status}`);
+  }
+
+  const submitData = await submitRes.json();
+  const taskId = submitData?.task_id;
+  if (!taskId) {
+    throw new Error("提交任务成功但未返回 task_id");
+  }
+
+  console.log(`[Phantom 任务已创建] task_id=${taskId}`);
+
+  // 2. 轮询任务状态（phantom-canvas 为串行队列，带最大次数和超时保护）
+  let imageUrl = null;
+  for (let i = 0; i < PHANTOM_MAX_POLLS; i++) {
+    await sleep(PHANTOM_POLL_INTERVAL_MS);
+
+    const statusRes = await fetch(`${baseUrl}/task/${taskId}`, {
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!statusRes.ok) {
+      throw new Error(`查询任务状态失败: ${statusRes.status}`);
+    }
+
+    const data = await statusRes.json();
+    const status = data?.status;
+
+    if (status === "completed") {
+      imageUrl = data?.images?.[0]?.url || null;
+      if (!imageUrl) {
+        throw new Error(`任务 ${taskId} 已完成但未返回图片地址`);
+      }
+      break;
+    }
+
+    if (status === "failed" || status === "error" || status === "cancelled") {
+      throw new Error(`图片生成失败（状态: ${status}），任务 ID: ${taskId}`);
+    }
+  }
+
+  if (!imageUrl) {
+    throw new Error(`轮询超时（已等待 ${PHANTOM_MAX_POLLS * (PHANTOM_POLL_INTERVAL_MS / 1000)} 秒），任务 ID: ${taskId}`);
+  }
+
+  // 3. 下载图片到目标目录
+  const fullImageUrl = /^https?:\/\//i.test(imageUrl)
+    ? imageUrl
+    : `${baseUrl}${imageUrl.startsWith("/") ? "" : "/"}${imageUrl}`;
+
+  const imageRes = await fetch(fullImageUrl, {
+    signal: AbortSignal.timeout(60000),
+  });
+  if (!imageRes.ok) {
+    throw new Error(`下载生成图片失败: ${imageRes.status}`);
+  }
+
+  const buffer = Buffer.from(await imageRes.arrayBuffer());
+  if (buffer.length < MIN_VALID_IMAGE_BYTES) {
+    throw new Error(`下载图片体积过小（${buffer.length} bytes），疑似空白或损坏图片`);
+  }
+
+  await fsp.mkdir(outputDir, { recursive: true });
+  const localPath = path.join(outputDir, targetFilename);
+  await fsp.writeFile(localPath, buffer);
+
+  console.log(
+    `[Phantom 封面就绪] 已保存 ${localPath} (${Math.round(buffer.length / 1024)} KB)`
+  );
+  return `/Uploads/images/2026/${targetFilename}`;
+}
+
+// 复制真实 placeholder.jpg 到目标关键词图片路径，并强制验证文件非空（兜底用）
 function createCoverFromPlaceholder(placeholderSourcePath, targetFilename) {
   if (!placeholderSourcePath || !fs.existsSync(placeholderSourcePath)) {
     throw new Error(
@@ -207,11 +294,33 @@ function createCoverFromPlaceholder(placeholderSourcePath, targetFilename) {
   }
 
   console.log(
-    `[封面就绪] 已复制 ${placeholderSourcePath} -> public/Uploads/images/2026/${targetFilename} (${Math.round(
+    `[占位封面就绪] 已复制 ${placeholderSourcePath} -> public/Uploads/images/2026/${targetFilename} (${Math.round(
       copiedSize / 1024
     )} KB)`
   );
   return `/Uploads/images/2026/${targetFilename}`;
+}
+
+// 在博文正文中插入封面图（放在首个 ## 标题之后；若无 ## 则放在开头）
+function injectImageIntoMarkdownBody(markdownBody, imageWebPath, altText) {
+  const safeAlt = String(altText || "Solar PV Engineering").replace(/"/g, "").trim();
+  const imgSnippet = `![${safeAlt}](${imageWebPath})`;
+
+  if (markdownBody.includes(imageWebPath)) {
+    return markdownBody;
+  }
+
+  const firstH2Match = markdownBody.match(/^##\s+.*$/m);
+  if (firstH2Match && typeof firstH2Match.index === "number") {
+    const insertPos = firstH2Match.index + firstH2Match[0].length;
+    return (
+      markdownBody.slice(0, insertPos) +
+      `\n\n${imgSnippet}` +
+      markdownBody.slice(insertPos)
+    );
+  }
+
+  return `${imgSnippet}\n\n${markdownBody}`;
 }
 
 // 计算下一篇文章编号（自动扫描现有最大编号，确保不覆盖）
@@ -302,7 +411,7 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
 // 调用 Gemini API（主力模型 gemini-4-hydrogen 与兜底模型 gemini-3.8-flash 均显式开启 HIGH 思考等级）
 async function callGemini(model, prompt) {
   if (!GEMINI_API_KEY) {
-    throw new Error('缺少环境变量 GEMINI_API_KEY');
+    throw new Error("缺少环境变量 GEMINI_API_KEY");
   }
 
   const generationConfig = {
@@ -310,22 +419,21 @@ async function callGemini(model, prompt) {
     maxOutputTokens: 16384,
   };
 
-  // gemini-4-hydrogen 与 gemini-3.8-flash 均开启 HIGH 思考等级
-  if (model === 'gemini-4-hydrogen' || model === 'gemini-3.8-flash') {
+  if (model === "gemini-4-hydrogen" || model === "gemini-3.8-flash") {
     generationConfig.thinkingConfig = {
-      thinkingLevel: 'HIGH',
+      thinkingLevel: "HIGH",
     };
   }
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const response = await fetch(url, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': GEMINI_API_KEY,
+      "Content-Type": "application/json",
+      "x-goog-api-key": GEMINI_API_KEY,
     },
     body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
       generationConfig,
     }),
     signal: AbortSignal.timeout(120000),
@@ -339,12 +447,12 @@ async function callGemini(model, prompt) {
   const data = await response.json();
   const text = data?.candidates?.[0]?.content?.parts
     ?.filter((part) => !part.thought)
-    .map((part) => part.text || '')
-    .join('')
+    .map((part) => part.text || "")
+    .join("")
     .trim();
 
   if (!text) {
-    throw new Error('Gemini 返回内容为空');
+    throw new Error("Gemini 返回内容为空");
   }
   return text;
 }
@@ -491,12 +599,6 @@ async function main() {
   console.log(`[占位图源] ${placeholderSourcePath || "未找到"}`);
   normalizeAndRepairImages(placeholderSourcePath);
 
-  if (!placeholderSourcePath) {
-    throw new Error(
-      `未在仓库中找到大于 5KB 的 placeholder.jpg！请检查 public/Uploads/images/2026/placeholder.jpg 是否已提交到 Git。`
-    );
-  }
-
   // 2. 读取 titles.json 并确定下一篇文章编号
   let titlesData = [];
   if (fs.existsSync(TITLES_FILE)) {
@@ -535,15 +637,37 @@ async function main() {
 
   const { structured, usedModel } = await generateWithFallback(prompt);
 
-  // 4. 根据新博文标题提取关键词生成图片文件名，并从真实 placeholder.jpg 复制占位
+  // 4. 根据新博文标题提取关键词生成文件名，优先通过 phantom-canvas 生成，失败则回退到 placeholder.jpg
   const imageFilename = buildKeywordImageFilename(
     structured.rawTitle,
     structured.keywords,
     nextId
   );
-  const imageWebPath = createCoverFromPlaceholder(
-    placeholderSourcePath,
-    imageFilename
+
+  let imageWebPath;
+  let imageSourceLabel;
+  try {
+    imageWebPath = await generateImageViaPhantom(
+      structured.imagePrompt,
+      IMAGES_DIR,
+      imageFilename
+    );
+    imageSourceLabel = `phantom-canvas (${PHANTOM_API})`;
+  } catch (phantomErr) {
+    console.warn(
+      `[Phantom 降级] 图片生成失败（${phantomErr.message}），回退使用占位图...`
+    );
+    imageWebPath = createCoverFromPlaceholder(
+      placeholderSourcePath,
+      imageFilename
+    );
+    imageSourceLabel = "placeholder-fallback";
+  }
+
+  const finalBodyContent = injectImageIntoMarkdownBody(
+    structured.content,
+    imageWebPath,
+    structured.rawTitle
   );
   const beijingDate = getBeijingTimestamp();
 
@@ -560,7 +684,7 @@ description: "${structured.description}"
 keywords: "${structured.keywords}"
 ---
 
-${structured.content}
+${finalBodyContent}
 `;
 
   fs.writeFileSync(mdFilePath, markdownOutput, "utf8");
@@ -599,6 +723,7 @@ ${structured.content}
 - **Slug**: \`${slug}\` (\`${mdFilename}\`)
 - **Image Filename**: \`${imageFilename}\`
 - **Image Path**: \`public${imageWebPath}\`
+- **Image Source**: \`${imageSourceLabel}\`
 - **Generated By Model**: \`${usedModel}\`
 - **Created At (CST)**: ${beijingDate}
 - **16:9 English Prompt**:
