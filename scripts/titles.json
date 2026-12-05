@@ -53,10 +53,13 @@
     "date": "2026-12-04 21:39:15"
   },
   {
-    "title": "N-Type PV Modules in Hot Climates: Specs, Pros & Buying Guide",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 91,
+    "title": "N-Type PV Modules in Hot Climates: Technical Specs, Pros & B2B Buying Guide",
+    "slug": "news-91",
+    "image": "/Uploads/images/2026/type-pv-modules-hot-climates-technical.jpg",
+    "published": true,
+    "model": "gemini-4-hydrogen",
+    "date": "2026-12-05 22:36:06"
   },
   {
     "title": "MC4 PV Connectors Guide: IP68 Ratings & Cross-Mating Risks",
