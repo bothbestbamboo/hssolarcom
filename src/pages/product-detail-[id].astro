@@ -93,15 +93,18 @@ const relatedProducts = allProducts
                 type="button"
                 class="hs-pd-zoom-btn"
                 id="hsZoomTrigger"
+                title="Enlarge image"
                 aria-label="Enlarge product image"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-                <span>Zoom</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
               </button>
             </div>
 
             {gallery.length > 1 && (
-              <div class="swiper hs-pd-thumb-swiper" id="pro_img_thumbs">
+              <div
+                class={`swiper hs-pd-thumb-swiper ${gallery.length <= 4 ? 'is-fit-row' : ''}`}
+                id="pro_img_thumbs"
+              >
                 <div class="swiper-wrapper">
                   {gallery.map((img: string, idx: number) => (
                     <div class="swiper-slide">
@@ -416,6 +419,7 @@ const relatedProducts = allProducts
     margin-bottom: 12px;
   }
 
+  /* 严格匹配 800×600 (4:3) 主图比例 */
   .hs-pd-stage {
     aspect-ratio: 4 / 3;
     padding: 0;
@@ -439,21 +443,22 @@ const relatedProducts = allProducts
     transform: scale(1.03);
   }
 
+  /* 纯图标圆形放大镜按钮 */
   .hs-pd-zoom-btn {
     position: absolute;
     right: 12px;
     bottom: 12px;
     z-index: 6;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 6px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 999px;
-    background: rgba(15, 23, 42, 0.68);
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.56);
     color: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
     cursor: pointer;
     backdrop-filter: blur(6px);
     transition: background-color 0.18s ease, transform 0.18s ease;
@@ -461,14 +466,28 @@ const relatedProducts = allProducts
 
   .hs-pd-zoom-btn:hover {
     background: #2596d1;
-    transform: translateY(-1px);
+    transform: scale(1.06);
   }
 
+  /* 缩略图严格按 800×600 (4:3) 比例铺满 */
   .hs-pd-thumb-swiper {
     width: 100%;
   }
 
+  .hs-pd-thumb-swiper.is-fit-row .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    transform: none !important;
+  }
+
+  .hs-pd-thumb-swiper.is-fit-row .swiper-slide {
+    width: 100% !important;
+    margin-right: 0 !important;
+  }
+
   .hs-pd-thumb-swiper .swiper-slide {
+    box-sizing: border-box;
     cursor: pointer;
     border-radius: 8px;
     border: 2px solid #e2e8f0;
@@ -483,12 +502,15 @@ const relatedProducts = allProducts
   }
 
   .hs-pd-thumb {
-    height: 68px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
     padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    background: #ffffff;
   }
 
   .hs-pd-thumb img {
