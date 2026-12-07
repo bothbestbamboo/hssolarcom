@@ -6,20 +6,20 @@ tags: ["Hybrid", "Solar Inverter", "10.2kW", "48V", "MPPT"]
 isHot: false
 image: "/Uploads/images/product2026/sy102-0.jpg"
 gallery: ["/Uploads/images/product2026/sy102-1.jpg", "/Uploads/images/product2026/sy102-2.jpg", "/Uploads/images/product2026/sy102-3.jpg", "/Uploads/images/product2026/sy102-4.jpg"]
-summary: "The Homesun SY102 (SY-10.2KW-48V) is a 10.2kW single-phase on/off-grid pure sine wave hybrid solar inverter featuring dual 5,400W PV inputs (90–500VDC), a built-in 160A MPPT solar charger, dual AC load outputs, and batteryless operation with up to 98% efficiency."
+summary: "High-capacity single-phase pure sine wave hybrid solar inverter engineered for residential solar storage, commercial backup, and off-grid power systems, supporting dual AC load outputs and batteryless operation."
 specs:
-  - label: "Model / Phase"
+  - label: "Model & Phase"
     value: "SY-10.2KW-48V / 1-Phase"
-  - label: "Rated Output Power"
+  - label: "Rated Output"
     value: "10,200W / 10,200VA (PF 1.0)"
-  - label: "Max PV Input Power"
-    value: "10,800W (5,400W + 5,400W Dual PV)"
-  - label: "MPPT / Max PV Voltage"
-    value: "90–450VDC / 500VDC (2 × 18A)"
-  - label: "Battery & Max Charge"
-    value: "48VDC / 160A Solar (140A AC)"
-  - label: "Dimensions & Weight"
-    value: "530 × 390 × 130 mm / 14.7 kg"
+  - label: "Max PV Input"
+    value: "10,800W (2 × 5,400W Dual PV)"
+  - label: "Battery & Charge"
+    value: "48VDC / 160A Solar, 140A AC (160A Max)"
+  - label: "Max Efficiency"
+    value: "98% (Grid-Tie) / 94% (Battery Mode)"
+  - label: "Build & Safety"
+    value: "530 × 390 × 130 mm / 14.7 kg / CE"
 seoTitle: "Homesun SY102 10.2kW 48V On/Off-Grid Hybrid Solar Inverter - Homesun: China Solar Supplier"
 description: "Homesun SY102 (SY-10.2KW-48V) 10.2kW 48V single-phase on/off-grid hybrid solar inverter with dual MPPT (5400W+5400W, 90-500VDC), 160A solar charger, dual AC output, 98% efficiency, and WiFi/GPRS/BMS support."
 keywords: "Hybrid Solar Inverter, 10.2kW Solar Inverter, 48V On/Off Grid Inverter, Dual MPPT Inverter, SY-10.2KW-48V"
@@ -52,59 +52,42 @@ reviews:
     content: "Ordered 20 units for commercial backup installations. Consistent build quality, high 160A charging speed, and responsive touch-screen controls. Solid value for a 10.2kW hybrid inverter."
 ---
 
-The **Homesun SY102 (SY-10.2KW-48V)** is a 10.2kW single-phase on/off-grid pure sine wave hybrid solar inverter rated at 10,200W / 10,200VA with a 1.0 output power factor and up to 98% DC/AC conversion efficiency. Supporting dual 5,400W PV inputs (90–500VDC), a built-in 160A MPPT solar charger, dual AC outputs, and batteryless operation, it provides reliable power management for residential solar storage, commercial backup, and off-grid energy systems.
+The **Homesun SY102** unifies on-grid export, off-grid backup, and hybrid self-consumption in a single wall-mounted inverter. With independent dual PV tracking, programmable dual AC load separation, and automatic lithium battery activation, it minimizes balance-of-system components while maintaining clean pure sine wave power for sensitive appliances and commercial loads.
 
 ## Key Features
 
-* **On/Off-Grid Pure Sine Wave:** Supports seamless on-grid, off-grid, and hybrid work modes with clean pure sine wave output and a 1.0 output power factor.
-* **Dual PV Input & High Voltage Range:** Accepts two independent PV strings (5,400W + 5,400W) across a wide 90–500VDC input voltage range with a built-in 160A MPPT solar charger.
-* **Dual AC Output:** Independently manages main loads (up to 10,200W) and secondary loads (up to 3,400W in battery mode) with programmable cut-off and return voltages.
-* **Batteryless & Smart Battery Management:** Capable of running directly without a battery, featuring built-in lithium battery automatic activation and smart charging design to optimize battery life.
-* **Dual Communication & App Monitoring:** Equipped with dedicated communication ports for battery BMS (RS485) and WiFi/GPRS monitoring modules compatible with iOS and Android apps.
-* **User-Friendly Control & Protection:** Features responsive touch-button operation, one-key restoration to factory settings, and a built-in anti-dust kit for harsh environments.
+* **On/Off-Grid Work Modes:** Delivers clean pure sine wave output across grid-tie, off-grid, and hybrid modes with unity output power factor.
+* **Dual PV Input & High Voltage Window:** Tracks two independent solar strings across a 90–500VDC PV input range with a built-in 160A MPPT solar charger.
+* **Smart Dual AC Output:** Separates critical and secondary circuits with automatic battery-voltage cut-off and recovery to protect backup runtime.
+* **Batteryless & Smart Charging:** Runs directly from solar and grid power without batteries, or optimizes 48V battery lifespan with built-in lithium automatic activation.
+* **Dual Communication & App Control:** Dedicated BMS and WiFi/GPRS communication ports support real-time monitoring via iOS and Android apps.
+* **Harsh-Environment Ready:** Equipped with touch-button LCD controls, one-key factory settings restoration, and a built-in anti-dust kit.
 
-## Core Specifications
+## Electrical & Mode Parameters
 
-| Parameter | Specification (SY-10.2KW-48V) |
-| :--- | :--- |
-| Model | SY-10.2KW-48V |
-| Phase | 1-Phase |
-| Maximum PV Input Power | 10,800W (5,400W + 5,400W Dual PV) |
-| Rated Output Power | 10,200W / 10,200VA |
-| Maximum Solar Charging Current | 160A |
-| Full Load / Maximum Main Load | 10,200W / 10,200W |
-| Maximum Second Load (Battery Mode) | 3,400W |
-| Main Load Cut-Off / Return Voltage | 52VDC / 54VDC |
-| Battery Nominal DC Voltage | 48VDC |
-| Max Solar / AC / Combined Charge Current | 160A / 140A / 160A |
-
-## Operation Mode Specs
-
-| Parameter | Grid-Tie Mode | Off-Grid Mode | Hybrid Mode |
+| Subsystem | Parameter | Specification | Applicable Modes |
 | :--- | :--- | :--- | :--- |
-| PV Nominal / Max DC Voltage | 360VDC / 500VDC | 360VDC / 500VDC | 360VDC / 500VDC |
-| PV Start-Up / Initial Feeding Voltage | 90VDC / 120VDC | — | 90VDC / 120VDC |
-| MPPT Voltage Range | 90–450VDC | 90–450VDC | 90–450VDC |
-| Max PV Input Current | 2 × 18A | 2 × 18A | 2 × 18A |
-| Nominal AC Output Voltage | 220 / 230 / 240VAC | 220 / 230 / 240VAC | 220 / 230 / 240VAC |
-| AC Output Voltage Range | 195–253VAC | — | 195–253VAC |
-| Nominal AC Output Current | 44.3A | — | 44.3A |
-| Output Waveform / Power Factor | Power Factor >0.99 | Pure Sine Wave | — |
-| Max Efficiency (DC to AC) | 98% | 94% (Battery Mode) | — |
-| AC Start-Up / Auto Restart Voltage | — | 120–140VAC / 180VAC | 120–140VAC / 180VAC |
-| Acceptable AC Input Voltage Range | — | 90–280VAC or 170–280VAC | 90–280VAC or 170–280VAC |
-| AC Input Frequency Range | — | 59–61 ±1Hz | — |
-| Max AC Input Current | — | 60A | 60A |
-| Max AC Charging Current | — | 140A | 140A |
+| PV Input (DC) | Nominal / Max DC Voltage | 360VDC / 500VDC | All Modes |
+| PV Input (DC) | Start-Up / Initial Feeding Voltage | 90VDC / 120VDC | Grid-Tie, Hybrid |
+| PV Input (DC) | MPPT Voltage Range | 90–450VDC | All Modes |
+| PV Input (DC) | Max PV Input Current | 2 × 18A | All Modes |
+| AC Output | Nominal Output Voltage & Waveform | 220 / 230 / 240VAC, Pure Sine Wave | All Modes |
+| AC Output | Grid Output Voltage Range | 195–253VAC | Grid-Tie, Hybrid |
+| AC Output | Nominal Output Current / Grid PF | 44.3A / >0.99 | Grid-Tie, Hybrid |
+| Dual Load Output | Full Load / Max Main Load | 10,200W / 10,200W | Dual Output |
+| Dual Load Output | Max Second Load (Battery Mode) | 3,400W | Battery Mode |
+| Dual Load Output | Main Load Cut-Off / Return Voltage | 52VDC / 54VDC | Dual Output |
+| AC Input | AC Start-Up / Auto Restart Voltage | 120–140VAC / 180VAC | Off-Grid, Hybrid |
+| AC Input | Acceptable Input Voltage Range | 90–280VAC or 170–280VAC | Off-Grid, Hybrid |
+| AC Input | Frequency Range | 59–61 ±1Hz | Off-Grid |
+| AC Input | Max AC Input Current | 60A | Off-Grid, Hybrid |
 
-## Physical & Environment
+## Packaging, Ports & Environment
 
 | Parameter | Specification |
 | :--- | :--- |
-| Product Dimensions (D × W × H) | 530 × 390 × 130 mm |
 | Carton Dimensions (D × W × H) | 620 × 465 × 205 mm |
-| Net Weight / Gross Weight | 14.7 kg / 16.2 kg |
+| Gross Weight | 16.2 kg |
 | Communication Interfaces | RS232 / RS485 / WiFi / GPRS / Lithium Battery |
 | Relative Humidity | 5% to 95% (Non-condensing) |
 | Operating Temperature | -10°C to 50°C |
-| Safety Compliance | CE |
