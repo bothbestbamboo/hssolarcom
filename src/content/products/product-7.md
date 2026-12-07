@@ -1,7 +1,7 @@
 ---
 id: 7
 title: "10.2kW 48V On/Off-Grid Hybrid Solar Inverter Dual MPPT SY102"
-categoryIds: [1, 3]
+categoryIds: [3, 13]
 tags: ["Hybrid", "Solar Inverter", "10.2kW", "48V", "MPPT"]
 isHot: false
 image: "/Uploads/images/product2026/sy102-0.jpg"

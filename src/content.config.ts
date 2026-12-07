@@ -33,6 +33,22 @@ const products = defineCollection({
     seoTitle: z.string().optional(),
     description: z.string().optional(),
     keywords: z.string().optional(),
+    sku: z.string().optional(),
+    brand: z.string().optional(),
+    price: z.union([z.string(), z.number()]).transform(String).optional(),
+    currency: z.string().optional(),
+    availability: z.string().optional(),
+    condition: z.string().optional(),
+    reviews: z
+      .array(
+        z.object({
+          author: z.string(),
+          rating: z.number(),
+          date: dateField,
+          content: z.string(),
+        })
+      )
+      .optional(),
   }),
 });
 

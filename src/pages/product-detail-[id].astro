@@ -21,10 +21,17 @@ const gallery = product.data.gallery?.length
   ? product.data.gallery
   : [product.data.image];
 
-const primaryCatId = product.data.categoryIds?.[0];
-const primaryCat = CATEGORIES.find((c) => c.id === primaryCatId);
-const activeSubCatId =
-  product.data.categoryIds?.find((cid: number) => cid !== 1) || primaryCatId;
+const matchedCats = (product.data.categoryIds || [])
+  .map((cid: number) => CATEGORIES.find((c) => c.id === cid))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const subCat = matchedCats.find((c) => Boolean(c.parentId));
+const topCat =
+  matchedCats.find((c) => !c.parentId) ||
+  (subCat?.parentId ? CATEGORIES.find((c) => c.id === subCat.parentId) : undefined);
+
+const primaryCat = topCat || matchedCats[0];
+const activeSubCatId = subCat?.id || primaryCat?.id;
 
 const relatedProducts = allProducts
   .filter((p) => p.data.id !== product.data.id)
@@ -44,6 +51,9 @@ const relatedProducts = allProducts
     breadcrumbs={[
       { label: 'Products', href: '/category.html' },
       ...(primaryCat ? [{ label: primaryCat.name, href: `/category-${primaryCat.id}.html` }] : []),
+      ...(subCat && subCat.id !== primaryCat?.id
+        ? [{ label: subCat.name, href: `/category-${subCat.id}.html` }]
+        : []),
       { label: product.data.title },
     ]}
   />
