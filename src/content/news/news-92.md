@@ -12,11 +12,11 @@ keywords: "MC4 PV connectors IP68 cross-mating"
 
 ## What an IP68 MC4 Rating Really Certifies
 
-![MC4 PV Connectors: IP68 Ratings and Cross-Mating Risks Explained](/Uploads/images/2026/mc4-pv-connectors-ip68-ratings-cross.jpg)
-
 A PV connector rated IP68 does not automatically protect a string. The rating applies to a mated pair that was tested, crimped and assembled as one qualified system. Under IEC 62852, a connector pair carrying that claim is typically verified at 1 m immersion for 24 hours (some vendors test 1.5 m for 30 minutes) while the mated contact resistance stays at or below 0.5 mΩ and the temperature rise at rated current stays within the standard's limit. Break the pair, or re-terminate it with the wrong crimp die, and none of those numbers are verified anymore. Field thermography on mixed-brand joints routinely shows 5–15 K higher temperature rise than on matched pairs at the same current, which on a 1500 V DC string is the start of a slow thermal failure rather than a cosmetic detail.
 
 That is the engineering reality behind the two topics buyers ask about most: what the IP68 number actually covers, and why mating a genuine MC4 with an MC4-compatible plug from another factory is a risk no datasheet can absorb.
+
+![MC4 PV Connectors: IP68 Ratings and Cross-Mating Risks Explained](/Uploads/images/2026/mc4-pv-connectors-ip68-ratings-cross.jpg)
 
 ## Reading the IP Code on a PV Connector
 

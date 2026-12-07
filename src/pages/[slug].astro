@@ -106,16 +106,112 @@ const breadcrumbs = isAboutGroup
     margin: 0 auto;
   }
 
-  /* 关于我们：工厂实力指标条 + 图片网格 */
+  /* =========================================================
+     About Us：现代国际光伏 B2B 模块体系
+     ========================================================= */
+  .hs-page-content .hs-about-section + .hs-about-section {
+    margin-top: 56px;
+    padding-top: 48px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .hs-page-content .hs-eyebrow {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1a7bb9;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .hs-page-content .hs-eyebrow-light {
+    background: rgba(255, 255, 255, 0.14);
+    color: #bae6fd;
+  }
+
+  .hs-page-content .hs-section-head {
+    max-width: 780px;
+    margin-bottom: 28px;
+  }
+
+  .hs-page-content .hs-section-head h2 {
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: 28px !important;
+    line-height: 1.28 !important;
+    color: #0f172a !important;
+  }
+
+  .hs-page-content .hs-section-head p {
+    margin: 0 !important;
+    font-size: 15px;
+    line-height: 1.72 !important;
+    color: #64748b;
+  }
+
+  /* 1. 首屏企业介绍双栏 */
+  .hs-page-content .hs-about-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 36px;
+    align-items: center;
+  }
+
+  .hs-page-content .hs-about-hero-copy h2 {
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: 28px !important;
+    line-height: 1.28 !important;
+    color: #0f172a !important;
+  }
+
+  .hs-page-content .hs-about-hero-copy p {
+    margin: 0 0 14px !important;
+    color: #334155;
+  }
+
+  .hs-page-content .hs-about-quote {
+    margin-top: 18px;
+    padding: 15px 18px;
+    border-radius: 0 12px 12px 0;
+    background: #f8fafc;
+    border-left: 4px solid #2596d1;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: #334155;
+  }
+
+  .hs-page-content .hs-about-hero-media {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  }
+
+  .hs-page-content .hs-about-hero-media img {
+    margin: 0 !important;
+    width: 100% !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0 !important;
+  }
+
+  /* 工厂实力指标条 + 图片网格 */
   .hs-page-content .hs-about-metrics {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    margin: 26px 0 30px;
+    margin: 30px 0 0;
   }
 
   .hs-page-content .hs-about-metric {
-    padding: 18px 16px;
+    padding: 20px 18px;
     border-radius: 12px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -124,30 +220,437 @@ const breadcrumbs = isAboutGroup
 
   .hs-page-content .hs-about-metric strong {
     display: block;
-    font-size: 26px;
-    line-height: 1.2;
+    font-size: 28px;
+    line-height: 1.15;
     color: #0f172a;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
+    font-variant-numeric: tabular-nums;
   }
 
   .hs-page-content .hs-about-metric span {
     font-size: 13px;
     color: #64748b;
+    font-weight: 500;
   }
 
   .hs-page-content .hs-about-gallery {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
-    margin-top: 26px;
+    margin-top: 8px;
   }
 
   .hs-page-content .hs-about-gallery img {
     margin: 0 !important;
-    width: 100%;
-    height: 100%;
+    width: 100% !important;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 14px !important;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* 2. 六大产品线导流网格 */
+  .hs-page-content .hs-capability-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .hs-page-content .hs-capability-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    text-decoration: none !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  }
+
+  .hs-page-content .hs-capability-card:hover {
+    transform: translateY(-3px);
+    background: #ffffff;
+    border-color: #93c5fd;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.07);
+  }
+
+  .hs-page-content .hs-cap-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    transition: background-color 0.2s ease;
+  }
+
+  .hs-page-content .hs-capability-card:hover .hs-cap-tag {
+    background: #2596d1;
+  }
+
+  .hs-page-content .hs-capability-card h3 {
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: 17.5px !important;
+    color: #0f172a !important;
+  }
+
+  .hs-page-content .hs-capability-card p {
+    margin: 0 0 16px !important;
+    font-size: 14px;
+    line-height: 1.66 !important;
+    color: #475569;
+  }
+
+  .hs-page-content .hs-cap-link {
+    margin-top: auto;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2596d1;
+  }
+
+  /* 3. 13 步自动化生产工艺卡片（12 宫格 + Step 13 通栏收尾卡） */
+  .hs-page-content .hs-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .hs-page-content .hs-process-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .hs-page-content .hs-process-card:hover {
+    transform: translateY(-3px);
+    border-color: #93c5fd;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+  }
+
+  .hs-page-content .hs-process-media {
+    position: relative;
+    overflow: hidden;
+    background: #0f172a;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hs-page-content .hs-process-media img {
+    margin: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0 !important;
+    transition: transform 0.4s ease;
+  }
+
+  .hs-page-content .hs-process-card:hover .hs-process-media img {
+    transform: scale(1.04);
+  }
+
+  .hs-page-content .hs-step-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(6px);
+  }
+
+  .hs-page-content .hs-process-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+
+  .hs-page-content .hs-process-body h3 {
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: 16.5px !important;
+    line-height: 1.35 !important;
+    color: #0f172a !important;
+  }
+
+  .hs-page-content .hs-process-body p {
+    margin: 0 !important;
+    font-size: 13.8px;
+    line-height: 1.65 !important;
+    color: #475569;
+  }
+
+  /* 第 13 步：通栏横版高亮收尾卡，彻底解决 13 张图单张落单 */
+  .hs-page-content .hs-process-card.hs-process-finale {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    background: #f8fafc;
+  }
+
+  .hs-page-content .hs-process-finale .hs-process-media {
+    height: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hs-page-content .hs-process-finale .hs-process-body {
+    padding: 28px 32px;
+    justify-content: center;
+  }
+
+  .hs-page-content .hs-finale-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #1a7bb9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+
+  .hs-page-content .hs-process-finale .hs-process-body h3 {
+    font-size: 21px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .hs-page-content .hs-process-finale .hs-process-body p {
+    font-size: 14.5px;
+    margin-bottom: 14px !important;
+  }
+
+  .hs-page-content .hs-finale-list {
+    margin: 0 !important;
+    padding-left: 18px !important;
+  }
+
+  .hs-page-content .hs-finale-list li {
+    margin-bottom: 5px !important;
+    font-size: 13.8px;
+    line-height: 1.6 !important;
+    color: #334155;
+  }
+
+  /* 4. 国际认证与极端环境实测矩阵 */
+  .hs-page-content .hs-cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .hs-page-content .hs-cert-card {
+    padding: 22px 22px 20px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #2596d1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hs-page-content .hs-cert-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hs-page-content .hs-cert-body {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .hs-page-content .hs-cert-code {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a7bb9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hs-page-content .hs-cert-card h3 {
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: 17px !important;
+    color: #0f172a !important;
+  }
+
+  .hs-page-content .hs-cert-card p {
+    margin: 0 0 14px !important;
+    font-size: 13.8px;
+    line-height: 1.64 !important;
+    color: #475569;
+  }
+
+  .hs-page-content .hs-cert-specs {
+    margin: auto 0 0 !important;
+    padding: 12px 0 0 !important;
+    border-top: 1px dashed #cbd5e1;
+    list-style: none !important;
+  }
+
+  .hs-page-content .hs-cert-specs li {
+    list-style: none !important;
+    margin-bottom: 4px !important;
+    font-size: 13px;
+    line-height: 1.55 !important;
+    color: #334155;
+  }
+
+  .hs-page-content .hs-cert-specs li:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .hs-page-content .hs-cert-bar {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border-radius: 14px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .hs-page-content .hs-cert-bar-text strong {
+    display: block;
+    font-size: 15.5px;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .hs-page-content .hs-cert-bar-text span {
+    display: block;
+    font-size: 13.8px;
+    line-height: 1.55;
+    color: #475569;
+  }
+
+  .hs-page-content .hs-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: #2596d1;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .hs-page-content .hs-btn-outline:hover {
+    background: #1a7bb9;
+    transform: translateY(-1px);
+  }
+
+  /* 5. 底部深海蓝 B2B 转化横幅 */
+  .hs-page-content .hs-about-cta {
+    margin-top: 56px;
+    padding: 36px 40px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #0f172a 0%, #163a5f 55%, #1a7bb9 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .hs-page-content .hs-about-cta-copy {
+    max-width: 680px;
+  }
+
+  .hs-page-content .hs-about-cta-copy h2 {
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: 25px !important;
+    line-height: 1.3 !important;
+    color: #ffffff !important;
+  }
+
+  .hs-page-content .hs-about-cta-copy p {
+    margin: 0 !important;
+    font-size: 14.5px;
+    line-height: 1.68 !important;
+    color: rgba(226, 232, 240, 0.92);
+  }
+
+  .hs-page-content .hs-about-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .hs-page-content .hs-cta-primary,
+  .hs-page-content .hs-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .hs-page-content .hs-cta-primary {
+    background: #ffffff;
+    color: #0f172a !important;
+  }
+
+  .hs-page-content .hs-cta-primary:hover {
+    background: #e0f2fe;
+    color: #1a7bb9 !important;
+    transform: translateY(-1px);
+  }
+
+  .hs-page-content .hs-cta-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #ffffff !important;
+  }
+
+  .hs-page-content .hs-cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
   }
 
   /* Why We Are Different：现代图文交替行（免疫旧版 747px 写死宽度） */
@@ -260,6 +763,25 @@ const breadcrumbs = isAboutGroup
     color: #475569;
   }
 
+  /* 响应式适配 */
+  @media (max-width: 1024px) {
+    .hs-page-content .hs-capability-grid,
+    .hs-page-content .hs-process-grid,
+    .hs-page-content .hs-cert-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hs-page-content .hs-about-hero-grid,
+    .hs-page-content .hs-process-card.hs-process-finale {
+      grid-template-columns: 1fr;
+    }
+
+    .hs-page-content .hs-about-cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
   @media (max-width: 991px) {
     .hs-page-content .hs-about-metrics {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -275,6 +797,26 @@ const breadcrumbs = isAboutGroup
     }
     .hs-page-content .hs-feature-row.is-reverse .hs-feature-text {
       order: 2;
+    }
+    .hs-page-content .hs-cert-bar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hs-page-content .hs-capability-grid,
+    .hs-page-content .hs-process-grid,
+    .hs-page-content .hs-cert-grid {
+      grid-template-columns: 1fr;
+    }
+    .hs-page-content .hs-section-head h2,
+    .hs-page-content .hs-about-hero-copy h2 {
+      font-size: 23px !important;
+    }
+    .hs-page-content .hs-process-finale .hs-process-body,
+    .hs-page-content .hs-about-cta {
+      padding: 24px 20px;
     }
   }
 </style>
