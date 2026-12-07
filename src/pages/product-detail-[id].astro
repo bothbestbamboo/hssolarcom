@@ -121,20 +121,22 @@ const relatedProducts = allProducts
             )}
 
             {product.data.specs && product.data.specs.length > 0 && (
-              <table class="hs-pd-specs">
-                <tbody>
-                  {product.data.specs.map((spec: { label: string; value: string }) => (
-                    <tr>
-                      <th>{spec.label}</th>
-                      <td>{spec.value}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div class="hs-pd-specs-card">
+                <table class="hs-pd-specs">
+                  <tbody>
+                    {product.data.specs.map((spec: { label: string; value: string }) => (
+                      <tr>
+                        <th>{spec.label}</th>
+                        <td>{spec.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
 
             <div class="hs-pd-highlights">
-              <span>TÜV &amp; Intertek Certified</span>
+              <span>CE / TÜV Certified</span>
               <span>Factory Direct Supply</span>
               <span>Worldwide Export</span>
             </div>
@@ -142,7 +144,7 @@ const relatedProducts = allProducts
             <div class="hs-pd-actions">
               <a href="#product-inquiry" class="hs-pd-btn-primary">
                 Request Factory Quote
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
               {product.data.datasheet ? (
                 <a href={product.data.datasheet} target="_blank" class="hs-pd-btn-outline">
@@ -270,13 +272,15 @@ const relatedProducts = allProducts
 
   .hs-pd-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-    gap: 34px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+    gap: 30px;
     align-items: start;
   }
 
   .hs-pd-gallery {
     min-width: 0;
+    position: sticky;
+    top: 108px;
   }
 
   .hs-pd-main-swiper {
@@ -288,8 +292,8 @@ const relatedProducts = allProducts
   }
 
   .hs-pd-stage {
-    aspect-ratio: 4 / 3;
-    padding: 20px;
+    aspect-ratio: 5 / 4;
+    padding: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -335,12 +339,12 @@ const relatedProducts = allProducts
   .hs-pd-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 6px;
+    margin-bottom: 10px;
   }
 
   .hs-pd-tag {
-    padding: 4px 12px;
+    padding: 3px 11px;
     border-radius: 999px;
     background: #eff6ff;
     color: #1a7bb9;
@@ -349,8 +353,8 @@ const relatedProducts = allProducts
   }
 
   .hs-pd-title {
-    margin: 0 0 14px;
-    font-size: 26px;
+    margin: 0 0 10px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.3;
     color: #0f172a;
@@ -358,74 +362,116 @@ const relatedProducts = allProducts
   }
 
   .hs-pd-summary {
-    margin: 0 0 18px;
-    font-size: 15px;
-    line-height: 1.72;
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.65;
     color: #475569;
+  }
+
+  /* 升级后的圆角核心参数卡 */
+  .hs-pd-specs-card {
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 0 0 16px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
   }
 
   .hs-pd-specs {
     width: 100%;
     border-collapse: collapse;
-    margin: 0 0 18px;
-    font-size: 14px;
+    margin: 0;
   }
 
   .hs-pd-specs th,
   .hs-pd-specs td {
-    padding: 10px 12px;
-    border: 1px solid #e2e8f0;
+    padding: 9px 14px;
+    border: none;
+    border-bottom: 1px solid #e6edf5;
     text-align: left;
+    line-height: 1.45;
+    vertical-align: middle;
+  }
+
+  .hs-pd-specs tr:last-child th,
+  .hs-pd-specs tr:last-child td {
+    border-bottom: none;
   }
 
   .hs-pd-specs th {
-    width: 42%;
-    background: #f8fafc;
-    color: #0f172a;
+    width: 38%;
+    background: #f3f6fa;
+    border-right: 1px solid #e6edf5;
+    color: #475569;
+    font-size: 13px;
     font-weight: 600;
+    white-space: nowrap;
   }
 
   .hs-pd-specs td {
-    color: #334155;
     background: #ffffff;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.15s ease;
+  }
+
+  .hs-pd-specs tr:hover td {
+    background: #f8fbff;
   }
 
   .hs-pd-highlights {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
 
   .hs-pd-highlights span {
-    padding: 5px 12px;
-    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 7px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     color: #334155;
+    white-space: nowrap;
+  }
+
+  .hs-pd-highlights span::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2596d1;
+    flex-shrink: 0;
   }
 
   .hs-pd-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
   .hs-pd-btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 24px;
+    gap: 7px;
+    height: 42px;
+    padding: 0 20px;
     border-radius: 999px;
     border: none;
     background: linear-gradient(135deg, #2596d1 0%, #1a7bb9 100%);
     color: #ffffff;
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(37, 150, 209, 0.24);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -441,14 +487,15 @@ const relatedProducts = allProducts
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 44px;
-    padding: 0 22px;
+    height: 42px;
+    padding: 0 18px;
     border-radius: 999px;
     border: 1px solid #cbd5e1;
     background: #ffffff;
     color: #0f172a;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
+    white-space: nowrap;
     transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
   }
 
@@ -551,6 +598,9 @@ const relatedProducts = allProducts
       grid-template-columns: 1fr;
       gap: 24px;
     }
+    .hs-pd-gallery {
+      position: static;
+    }
     .hs-pd-related-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -561,7 +611,17 @@ const relatedProducts = allProducts
       grid-template-columns: 1fr;
     }
     .hs-pd-title {
-      font-size: 22px;
+      font-size: 21px;
+    }
+    .hs-pd-specs th {
+      width: 42%;
+      white-space: normal;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .hs-pd-specs td {
+      padding: 8px 10px;
+      font-size: 12.5px;
     }
   }
 </style>
