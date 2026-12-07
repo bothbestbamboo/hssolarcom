@@ -71,10 +71,13 @@
     "date": "2026-12-06 22:42:46"
   },
   {
-    "title": "Solar Panel Cleaning Guide for Dusty & Desert Environments",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 93,
+    "title": "Solar Panel Cleaning Guide for Dusty & Desert Environments: Frequency, Water, and Module Format",
+    "slug": "news-93",
+    "image": "/Uploads/images/2026/solar-panel-cleaning-guide-dusty-desert.jpg",
+    "published": true,
+    "model": "deepseek-flash",
+    "date": "2026-12-08 01:20:44"
   },
   {
     "title": "Commercial Solar Carports: Design, Shade & ROI in Hot Climates",
