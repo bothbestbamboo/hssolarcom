@@ -73,66 +73,6 @@ const {
     <slot />
     <Footer isHome={isHome} />
 
-    <!-- 全局产品图文点击放大灯箱 -->
-    <div id="hs-lightbox" class="hs-lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
-      <button type="button" id="hs-lightbox-close" class="hs-lightbox-close" aria-label="Close">&times;</button>
-      <div class="hs-lightbox-content">
-        <img id="hs-lightbox-img" src="" alt="" />
-        <div id="hs-lightbox-caption" class="hs-lightbox-caption"></div>
-      </div>
-    </div>
-
-    <script is:inline>
-      (function () {
-        var lightbox = document.getElementById("hs-lightbox");
-        var lightboxImg = document.getElementById("hs-lightbox-img");
-        var lightboxCaption = document.getElementById("hs-lightbox-caption");
-        var closeBtn = document.getElementById("hs-lightbox-close");
-        if (!lightbox || !lightboxImg) return;
-
-        function openLightbox(src, caption, alt) {
-          lightboxImg.src = src;
-          lightboxImg.alt = alt || caption || "";
-          lightboxCaption.textContent = caption || alt || "";
-          lightbox.classList.add("hs-open");
-          document.body.style.overflow = "hidden";
-        }
-
-        function closeLightbox() {
-          lightbox.classList.remove("hs-open");
-          lightboxImg.src = "";
-          document.body.style.overflow = "";
-        }
-
-        document.addEventListener("click", function (e) {
-          var target = e.target;
-          if (target && target.classList && target.classList.contains("hs-zoomable")) {
-            openLightbox(
-              target.getAttribute("src"),
-              target.getAttribute("data-caption"),
-              target.getAttribute("alt")
-            );
-          }
-        });
-
-        if (closeBtn) {
-          closeBtn.addEventListener("click", closeLightbox);
-        }
-
-        lightbox.addEventListener("click", function (e) {
-          if (e.target === lightbox) {
-            closeLightbox();
-          }
-        });
-
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && lightbox.classList.contains("hs-open")) {
-            closeLightbox();
-          }
-        });
-      })();
-    </script>
-
     <style is:global>
   /* 1. 替代原头部 jQuery UA 判断脚本 */
   @media (max-width: 768px) {
