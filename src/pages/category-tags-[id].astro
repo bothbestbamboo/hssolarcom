@@ -7,6 +7,13 @@ import { POPULAR_TAGS } from '../data/site';
 export async function getStaticPaths() {
   const allProducts = await getCollection('products');
 
+  const sortProducts = (
+    a: (typeof allProducts)[number],
+    b: (typeof allProducts)[number]
+  ) =>
+    Number(Boolean(b.data.isHot)) - Number(Boolean(a.data.isHot)) ||
+    b.data.id - a.data.id;
+
   return POPULAR_TAGS.map((tag) => {
     const matched = allProducts
       .filter((p) => {
@@ -16,7 +23,7 @@ export async function getStaticPaths() {
         const inTitle = p.data.title.toLowerCase().includes(tag.name.toLowerCase());
         return inTags || inTitle;
       })
-      .sort((a, b) => a.data.id - b.data.id);
+      .sort(sortProducts);
 
     return {
       params: { id: String(tag.id) },
@@ -67,6 +74,8 @@ const { tag, products } = Astro.props;
                   <img
                     src={item.data.image}
                     alt={item.data.title}
+                    width="800"
+                    height="600"
                     loading="lazy"
                     decoding="async"
                   />

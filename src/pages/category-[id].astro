@@ -8,6 +8,13 @@ import { CATEGORIES } from '../data/categories';
 export async function getStaticPaths() {
   const allProducts = await getCollection('products');
 
+  const sortProducts = (
+    a: (typeof allProducts)[number],
+    b: (typeof allProducts)[number]
+  ) =>
+    Number(Boolean(b.data.isHot)) - Number(Boolean(a.data.isHot)) ||
+    b.data.id - a.data.id;
+
   return CATEGORIES.map((cat) => {
     const subCategories = CATEGORIES.filter((c) => c.parentId === cat.id && !c.hidden);
     const childIds = subCategories.map((c) => c.id);
@@ -15,10 +22,29 @@ export async function getStaticPaths() {
 
     const filteredProducts =
       cat.id === 31
-        ? [...allProducts].sort((a, b) => a.data.id - b.data.id)
+        ? [...allProducts].sort(sortProducts)
         : allProducts
             .filter((p) => p.data.categoryIds.some((cid: number) => matchIds.includes(cid)))
-            .sort((a, b) => a.data.id - b.data.id);
+            .sort(sortProducts);
+
+    // 提取当前分类下的高频标签用于原地快筛
+    const tagMap = new Map<string, { label: string; count: number }>();
+    for (const item of filteredProducts) {
+      for (const rawTag of item.data.tags || []) {
+        const label = String(rawTag).trim();
+        if (!label) continue;
+        const key = label.toLowerCase();
+        const prev = tagMap.get(key);
+        if (prev) {
+          prev.count += 1;
+        } else {
+          tagMap.set(key, { label, count: 1 });
+        }
+      }
+    }
+    const availableTags = Array.from(tagMap.values())
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+      .slice(0, 12);
 
     const parentCat = cat.parentId
       ? CATEGORIES.find((c) => c.id === cat.parentId)
@@ -26,12 +52,12 @@ export async function getStaticPaths() {
 
     return {
       params: { id: String(cat.id) },
-      props: { cat, parentCat, subCategories, products: filteredProducts },
+      props: { cat, parentCat, subCategories, products: filteredProducts, availableTags },
     };
   });
 }
 
-const { cat, parentCat, subCategories, products } = Astro.props;
+const { cat, parentCat, subCategories, products, availableTags } = Astro.props;
 
 const breadcrumbs =
   cat.id === 31
@@ -61,21 +87,48 @@ const breadcrumbs =
 
       <!-- 右侧产品网格 -->
       <div class="hs-main-col">
-        {subCategories.length > 0 && (
-          <div class="hs-subcat-bar" aria-label="Subcategories">
-            <span class="hs-subcat-label">Subcategories:</span>
-            {subCategories.map((sub) => (
-              <a href={`/category-${sub.id}.html`} class="hs-subcat-pill">
-                {sub.name}
-              </a>
-            ))}
+        {(subCategories.length > 0 || availableTags.length > 0) && (
+          <div class="hs-filter-panel">
+            {subCategories.length > 0 && (
+              <div class="hs-filter-row" aria-label="Subcategories">
+                <span class="hs-subcat-label">Subcategories:</span>
+                {subCategories.map((sub) => (
+                  <a href={`/category-${sub.id}.html`} class="hs-subcat-pill">
+                    {sub.name}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {availableTags.length > 0 && (
+              <div class="hs-filter-row hs-tag-filter-row" aria-label="Filter by tag">
+                <span class="hs-subcat-label">Filter by Tag:</span>
+                <button type="button" class="hs-tag-btn is-active" data-filter-tag="all">
+                  All ({products.length})
+                </button>
+                {availableTags.map((t) => (
+                  <button
+                    type="button"
+                    class="hs-tag-btn"
+                    data-filter-tag={t.label.toLowerCase()}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
         {products.length > 0 ? (
-          <div class="hs-pro-grid">
+          <div class="hs-pro-grid" id="cat-product-grid">
             {products.map((item) => (
-              <article class="hs-pro-card">
+              <article
+                class="hs-pro-card"
+                data-tag-list={JSON.stringify(
+                  (item.data.tags || []).map((t: string) => String(t).trim().toLowerCase())
+                )}
+              >
                 <a href={`/product-detail-${item.data.id}.html`} class="hs-pro-media">
                   {item.data.tags && item.data.tags.length > 0 && (
                     <span class="hs-pro-badge">{item.data.tags[0]}</span>
@@ -84,6 +137,8 @@ const breadcrumbs =
                     <img
                       src={item.data.image}
                       alt={item.data.title}
+                      width="800"
+                      height="600"
                       loading="lazy"
                       decoding="async"
                     />
@@ -110,19 +165,71 @@ const breadcrumbs =
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      const buttons = document.querySelectorAll('.hs-tag-btn[data-filter-tag]');
+      const cards = document.querySelectorAll('#cat-product-grid .hs-pro-card');
+      if (!buttons.length || !cards.length) return;
+
+      function applyFilter(selectedTag) {
+        buttons.forEach((btn) => {
+          btn.classList.toggle(
+            'is-active',
+            btn.getAttribute('data-filter-tag') === selectedTag
+          );
+        });
+
+        cards.forEach((card) => {
+          if (selectedTag === 'all') {
+            card.style.display = '';
+            return;
+          }
+          let list = [];
+          try {
+            list = JSON.parse(card.getAttribute('data-tag-list') || '[]');
+          } catch (_) {
+            list = [];
+          }
+          card.style.display = list.includes(selectedTag) ? '' : 'none';
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-filter-tag') || 'all';
+          const alreadyActive = btn.classList.contains('is-active') && target !== 'all';
+          applyFilter(alreadyActive ? 'all' : target);
+        });
+      });
+    })();
+  </script>
 </BaseLayout>
 
 <style>
-  .hs-subcat-bar {
+  .hs-filter-panel {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    gap: 12px;
     padding: 14px 18px;
     margin-bottom: 24px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
+  }
+  .hs-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .hs-tag-filter-row {
+    padding-top: 10px;
+    border-top: 1px dashed #e2e8f0;
+  }
+  .hs-filter-panel > .hs-tag-filter-row:first-child {
+    padding-top: 0;
+    border-top: none;
   }
   .hs-subcat-label {
     font-size: 13px;
@@ -130,7 +237,8 @@ const breadcrumbs =
     color: #0f172a;
     margin-right: 4px;
   }
-  .hs-subcat-pill {
+  .hs-subcat-pill,
+  .hs-tag-btn {
     display: inline-flex;
     align-items: center;
     padding: 5px 14px;
@@ -139,10 +247,14 @@ const breadcrumbs =
     border: 1px solid #e2e8f0;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.4;
     color: #334155;
+    cursor: pointer;
     transition: all 0.18s ease;
   }
-  .hs-subcat-pill:hover {
+  .hs-subcat-pill:hover,
+  .hs-tag-btn:hover,
+  .hs-tag-btn.is-active {
     background: #2596d1;
     border-color: #2596d1;
     color: #ffffff;

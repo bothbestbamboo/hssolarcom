@@ -3,8 +3,13 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InnerBanner from '../components/InnerBanner.astro';
 import ProductSidebar from '../components/ProductSidebar.astro';
+import { POPULAR_TAGS } from '../data/site';
 
-const products = (await getCollection('products')).sort((a, b) => a.data.id - b.data.id);
+const products = (await getCollection('products')).sort(
+  (a, b) =>
+    Number(Boolean(b.data.isHot)) - Number(Boolean(a.data.isHot)) ||
+    b.data.id - a.data.id
+);
 ---
 
 <BaseLayout
@@ -25,9 +30,21 @@ const products = (await getCollection('products')).sort((a, b) => a.data.id - b.
 
       <!-- 右侧产品网格 -->
       <div class="hs-main-col">
+        {POPULAR_TAGS.length > 0 && (
+          <div class="hs-quick-tags" aria-label="Popular Tags">
+            <span class="hs-quick-tags-label">Popular Tags:</span>
+            {POPULAR_TAGS.map((tag) => (
+              <a href={`/category-tags-${tag.id}.html`} class="hs-quick-tag-pill">
+                {tag.name}
+              </a>
+            ))}
+          </div>
+        )}
+
         <div id="search-notice" class="hs-search-banner" hidden>
           <div>
-            Search results for: <strong id="search-keyword"></strong>
+            <span id="search-mode-label">Search results for:</span>{' '}
+            <strong id="search-keyword"></strong>
             <span id="search-count" class="hs-search-count"></span>
           </div>
           <a href="/category.html" class="hs-search-clear">Clear Filter</a>
@@ -39,6 +56,9 @@ const products = (await getCollection('products')).sort((a, b) => a.data.id - b.
               class="hs-pro-card product-card"
               data-title={item.data.title.toLowerCase()}
               data-tags={(item.data.tags || []).join(' ').toLowerCase()}
+              data-tag-list={JSON.stringify(
+                (item.data.tags || []).map((t: string) => String(t).trim().toLowerCase())
+              )}
             >
               <a href={`/product-detail-${item.data.id}.html`} class="hs-pro-media">
                 {item.data.tags && item.data.tags.length > 0 && (
@@ -48,6 +68,8 @@ const products = (await getCollection('products')).sort((a, b) => a.data.id - b.
                   <img
                     src={item.data.image}
                     alt={item.data.title}
+                    width="800"
+                    height="600"
                     loading="lazy"
                     decoding="async"
                   />
@@ -77,20 +99,40 @@ const products = (await getCollection('products')).sort((a, b) => a.data.id - b.
   <script is:inline>
     (function () {
       const params = new URLSearchParams(window.location.search);
-      const raw = (params.get('labels') || '').trim();
+      const rawTag = (params.get('tag') || '').trim();
+      const rawSearch = (params.get('labels') || '').trim();
+      const isTagMode = Boolean(rawTag);
+      const raw = rawTag || rawSearch;
       const q = raw.toLowerCase();
       if (!q) return;
 
       const notice = document.getElementById('search-notice');
+      const modeEl = document.getElementById('search-mode-label');
       const kwEl = document.getElementById('search-keyword');
       const countEl = document.getElementById('search-count');
       const noRes = document.getElementById('no-result');
 
       const cards = document.querySelectorAll('.product-card');
       let visibleCount = 0;
+
       cards.forEach((card) => {
-        const text = (card.dataset.title || '') + ' ' + (card.dataset.tags || '');
-        if (text.includes(q)) {
+        const title = card.dataset.title || '';
+        const tagsStr = card.dataset.tags || '';
+        let matched = false;
+
+        if (isTagMode) {
+          let tagList = [];
+          try {
+            tagList = JSON.parse(card.dataset.tagList || '[]');
+          } catch (_) {
+            tagList = [];
+          }
+          matched = tagList.includes(q) || title.includes(q);
+        } else {
+          matched = (title + ' ' + tagsStr).includes(q);
+        }
+
+        if (matched) {
           card.style.display = '';
           visibleCount++;
         } else {
@@ -99,18 +141,53 @@ const products = (await getCollection('products')).sort((a, b) => a.data.id - b.
       });
 
       if (notice && kwEl) {
+        if (modeEl) modeEl.textContent = isTagMode ? 'Filtered by tag:' : 'Search results for:';
         kwEl.textContent = raw;
         if (countEl) countEl.textContent = `(${visibleCount} found)`;
         notice.hidden = false;
       }
-      if (noRes && visibleCount === 0) {
-        noRes.hidden = false;
+      if (noRes) {
+        noRes.hidden = visibleCount > 0;
       }
     })();
   </script>
 </BaseLayout>
 
 <style>
+  .hs-quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+  .hs-quick-tags-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-right: 4px;
+  }
+  .hs-quick-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    transition: all 0.18s ease;
+  }
+  .hs-quick-tag-pill:hover {
+    background: #2596d1;
+    border-color: #2596d1;
+    color: #ffffff;
+  }
   .hs-search-banner {
     display: flex;
     align-items: center;

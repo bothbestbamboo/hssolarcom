@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import InnerBanner from '../components/InnerBanner.astro';
 import ProductSidebar from '../components/ProductSidebar.astro';
 import { CATEGORIES } from '../data/categories';
-import { SITE } from '../data/site';
+import { SITE, POPULAR_TAGS } from '../data/site';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -35,9 +35,23 @@ const topCat =
 const primaryCat = topCat || matchedCats[0];
 const activeSubCatId = subCat?.id || primaryCat?.id;
 
+function getTagHref(tagName: string): string {
+  const clean = tagName.trim();
+  const matched = POPULAR_TAGS.find(
+    (pt) => pt.name.toLowerCase() === clean.toLowerCase()
+  );
+  return matched
+    ? `/category-tags-${matched.id}.html`
+    : `/category.html?tag=${encodeURIComponent(clean)}`;
+}
+
 const relatedProducts = allProducts
   .filter((p) => p.data.id !== product.data.id)
-  .sort((a, b) => a.data.id - b.data.id)
+  .sort(
+    (a, b) =>
+      Number(Boolean(b.data.isHot)) - Number(Boolean(a.data.isHot)) ||
+      b.data.id - a.data.id
+  )
   .slice(0, 4);
 
 // 客户评价统计
@@ -217,7 +231,7 @@ if (reviewCount > 0 && avgRating) {
             {product.data.tags && product.data.tags.length > 0 && (
               <div class="hs-pd-tags">
                 {product.data.tags.map((t: string) => (
-                  <span class="hs-pd-tag">{t}</span>
+                  <a href={getTagHref(t)} class="hs-pd-tag">{t}</a>
                 ))}
               </div>
             )}
@@ -812,13 +826,22 @@ if (reviewCount > 0 && avgRating) {
   }
 
   .hs-pd-tag {
-    padding: 3px 11px;
-    border-radius: 999px;
-    background: #eff6ff;
-    color: #1a7bb9;
-    font-size: 12px;
-    font-weight: 700;
-  }
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1a7bb9;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.hs-pd-tag:hover {
+  background: #2596d1;
+  color: #ffffff;
+}
 
   .hs-pd-title {
     margin: 0 0 8px;
