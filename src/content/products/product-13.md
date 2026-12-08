@@ -147,16 +147,18 @@ All electrical, mechanical, thermal, and packaging specifications below are extr
 | :--- | :---: | :---: | :---: |
 | **40' High Cube (40' HC)** | 37 pcs | 20 pallets | 740 pcs |
 
-### Engineering Drawings
+### Engineering Drawings & I-V / P-V Curves
 
-<div class="hs-single-media">
-  <img src="/Uploads/images/product2026/18n-72ht-5.jpg" alt="HN18N-72HT 575W-600W Solar Module Mechanical Engineering Drawing Front and Back View" class="hs-zoomable" data-caption="Engineering Drawings (Unit: mm) — 2278 × 1134 × 30 mm with 1400/990/400 mm Mounting Pitch" loading="lazy" />
+<div class="hs-dual-media">
+  <div class="hs-media-card">
+    <img src="/Uploads/images/product2026/18n-72ht-5.jpg" alt="HN18N-72HT 575W-600W Solar Module Mechanical Engineering Drawing Front and Back View" class="hs-zoomable" data-caption="Engineering Drawings (Unit: mm) — 2278 × 1134 × 30 mm with 1400/990/400 mm Mounting Pitch" loading="lazy" />
   <p class="hs-media-caption">Click image to enlarge — Mechanical engineering drawings (Unit: mm) showing front view, back view, mounting holes, and frame cross-sections.</p>
-</div>
-<div class="hs-media-card">
-    <img src="/Uploads/images/product2026/HS-182-B108DS-425-450W-data.jpg" alt="HN18N-72HT 575W-600W Solar Module I-V and P-V Performance Curves under 200 to 1000 W/m2 Irradiance" class="hs-zoomable" data-caption="Current-Voltage (I-V) and Power-Voltage (P-V) Curves at 200–1000 W/m² (HS-182-B108DS)" loading="lazy" />
-    <div class="hs-media-card-label">I-V &amp; P-V Performance Curves (HS-182-B108DS)</div>
   </div>
+  <div class="hs-media-card">
+    <img src="/Uploads/images/product2026/HS-182-B108DS-425-450W-data.jpg" alt="HS-182-B108DS 425W-450W I-V and P-V Performance Curves under 200 to 1000 W/m2 Irradiance" class="hs-zoomable" data-caption="Current-Voltage (I-V) and Power-Voltage (P-V) Curves at 200–1000 W/m² (HS-182-B108DS)" loading="lazy" />
+    <div class="hs-media-card-label">I-V &amp; P-V Performance Curves (HN18N-72HT)</div>
+  </div>
+</div>
 
 ---
 
