@@ -80,10 +80,13 @@
     "date": "2026-12-08 01:20:44"
   },
   {
-    "title": "Commercial Solar Carports: Design, Shade & ROI in Hot Climates",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 94,
+    "title": "Commercial Solar Carports: Design, Shade and ROI in Hot Climates",
+    "slug": "news-94",
+    "image": "/Uploads/images/2026/commercial-solar-carports-design-shade-roi.jpg",
+    "published": true,
+    "model": "deepseek-flash",
+    "date": "2026-12-09 00:57:57"
   },
   {
     "title": "JinkoSolar PV Modules Overview: N-Type Series & Buyer Tips",
