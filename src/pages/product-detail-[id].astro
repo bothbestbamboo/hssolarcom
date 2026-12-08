@@ -21,6 +21,8 @@ const gallery = product.data.gallery?.length
   ? product.data.gallery
   : [product.data.image];
 
+const thumbCols = Math.max(3, Math.min(gallery.length, 4));
+
 const matchedCats = (product.data.categoryIds || [])
   .map((cid: number) => CATEGORIES.find((c) => c.id === cid))
   .filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -65,7 +67,7 @@ const relatedProducts = allProducts
 
       <!-- 右侧详情主内容 -->
       <div class="hs-main-col hs-pd-stack">
-        <!-- 1. 顶部主图与核心参数卡 -->
+        <!-- 1. 顶部主图与核心参数卡（全产品双向自适应等高） -->
         <div class="hs-surface-card hs-pd-hero">
           <div class="hs-pd-gallery">
             <div class="swiper hs-pd-main-swiper" id="pro_img_gallery">
@@ -104,6 +106,7 @@ const relatedProducts = allProducts
               <div
                 class={`swiper hs-pd-thumb-swiper ${gallery.length <= 4 ? 'is-fit-row' : ''}`}
                 id="pro_img_thumbs"
+                style={`--thumb-cols: ${thumbCols};`}
               >
                 <div class="swiper-wrapper">
                   {gallery.map((img: string, idx: number) => (
@@ -280,18 +283,15 @@ const relatedProducts = allProducts
     </div>
   </section>
 
-  <!-- 全屏图片放大灯箱 -->
+  <!-- 统一全屏图片放大灯箱（同时支持顶部主图库 + 正文 .hs-zoomable 图片） -->
   <div class="hs-lb-modal" id="hsLightbox" role="dialog" aria-modal="true" aria-label="Product Image Preview" hidden>
     <button type="button" class="hs-lb-close" id="hsLbClose" aria-label="Close preview">×</button>
-    {gallery.length > 1 && (
-      <>
-        <button type="button" class="hs-lb-nav hs-lb-prev" id="hsLbPrev" aria-label="Previous image">‹</button>
-        <button type="button" class="hs-lb-nav hs-lb-next" id="hsLbNext" aria-label="Next image">›</button>
-      </>
-    )}
+    <button type="button" class="hs-lb-nav hs-lb-prev" id="hsLbPrev" aria-label="Previous image">‹</button>
+    <button type="button" class="hs-lb-nav hs-lb-next" id="hsLbNext" aria-label="Next image">›</button>
     <div class="hs-lb-body" id="hsLbBackdrop">
       <img id="hsLbImg" src="" alt={product.data.title} />
-      {gallery.length > 1 && <div class="hs-lb-counter" id="hsLbCounter">1 / {gallery.length}</div>}
+      <div class="hs-lb-caption" id="hsLbCaption" hidden></div>
+      <div class="hs-lb-counter" id="hsLbCounter" hidden></div>
     </div>
   </div>
 
@@ -299,6 +299,7 @@ const relatedProducts = allProducts
     (function () {
       const modal = document.getElementById('hsLightbox');
       const imgEl = document.getElementById('hsLbImg');
+      const captionEl = document.getElementById('hsLbCaption');
       const counterEl = document.getElementById('hsLbCounter');
       const closeBtn = document.getElementById('hsLbClose');
       const prevBtn = document.getElementById('hsLbPrev');
@@ -307,20 +308,56 @@ const relatedProducts = allProducts
       const zoomTrigger = document.getElementById('hsZoomTrigger');
       const galleryWrap = document.getElementById('pro_img_gallery');
 
-      if (!modal || !imgEl || !Array.isArray(galleryImages) || !galleryImages.length) return;
+      if (!modal || !imgEl) return;
 
+      const galleryList = Array.isArray(galleryImages)
+        ? galleryImages.map((src, i) => ({
+            src,
+            alt: `${productTitle} - ${i + 1}`,
+            caption: '',
+          }))
+        : [];
+
+      const contentImgs = Array.from(document.querySelectorAll('.markdown-body .hs-zoomable'));
+      const contentList = contentImgs.map((el) => ({
+        src: el.getAttribute('src') || '',
+        alt: el.getAttribute('alt') || '',
+        caption: el.getAttribute('data-caption') || el.getAttribute('alt') || '',
+      }));
+
+      let activeList = galleryList;
       let currentIndex = 0;
 
       function renderImage() {
-        imgEl.src = galleryImages[currentIndex];
-        imgEl.alt = `${productTitle} - ${currentIndex + 1}`;
+        const item = activeList[currentIndex];
+        if (!item) return;
+
+        imgEl.src = item.src;
+        imgEl.alt = item.alt || productTitle;
+
+        if (captionEl) {
+          if (item.caption) {
+            captionEl.textContent = item.caption;
+            captionEl.hidden = false;
+          } else {
+            captionEl.textContent = '';
+            captionEl.hidden = true;
+          }
+        }
+
+        const hasMultiple = activeList.length > 1;
+        if (prevBtn) prevBtn.hidden = !hasMultiple;
+        if (nextBtn) nextBtn.hidden = !hasMultiple;
         if (counterEl) {
-          counterEl.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+          counterEl.textContent = `${currentIndex + 1} / ${activeList.length}`;
+          counterEl.hidden = !hasMultiple;
         }
       }
 
-      function openLightbox(idx) {
-        currentIndex = ((idx % galleryImages.length) + galleryImages.length) % galleryImages.length;
+      function openLightbox(list, idx) {
+        if (!list.length) return;
+        activeList = list;
+        currentIndex = ((idx % activeList.length) + activeList.length) % activeList.length;
         renderImage();
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
@@ -332,20 +369,21 @@ const relatedProducts = allProducts
       }
 
       function step(delta) {
-        currentIndex = (currentIndex + delta + galleryImages.length) % galleryImages.length;
+        if (activeList.length <= 1) return;
+        currentIndex = (currentIndex + delta + activeList.length) % activeList.length;
         renderImage();
       }
 
       document.querySelectorAll('.hs-pd-stage[data-zoom-index]').forEach((stage) => {
         stage.addEventListener('click', () => {
           const idx = Number(stage.getAttribute('data-zoom-index') || 0);
-          openLightbox(idx);
+          openLightbox(galleryList, idx);
         });
         stage.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             const idx = Number(stage.getAttribute('data-zoom-index') || 0);
-            openLightbox(idx);
+            openLightbox(galleryList, idx);
           }
         });
       });
@@ -355,9 +393,15 @@ const relatedProducts = allProducts
           e.stopPropagation();
           const activeStage = galleryWrap?.querySelector('.swiper-slide-active .hs-pd-stage');
           const idx = activeStage ? Number(activeStage.getAttribute('data-zoom-index') || 0) : 0;
-          openLightbox(idx);
+          openLightbox(galleryList, idx);
         });
       }
+
+      contentImgs.forEach((el, idx) => {
+        el.addEventListener('click', () => {
+          openLightbox(contentList, idx);
+        });
+      });
 
       closeBtn?.addEventListener('click', closeLightbox);
       prevBtn?.addEventListener('click', (e) => {
@@ -376,8 +420,8 @@ const relatedProducts = allProducts
       document.addEventListener('keydown', (e) => {
         if (modal.hidden) return;
         if (e.key === 'Escape') closeLightbox();
-        if (galleryImages.length > 1 && e.key === 'ArrowLeft') step(-1);
-        if (galleryImages.length > 1 && e.key === 'ArrowRight') step(1);
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
       });
     })();
   </script>
@@ -409,9 +453,14 @@ const relatedProducts = allProducts
     flex-direction: column;
   }
 
+  /* 左侧主图框自适应填充剩余高度，消除任意产品的中间留白 */
   .hs-pd-main-swiper {
     position: relative;
     width: 100%;
+    flex: 1 1 auto;
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
     background: #ffffff;
@@ -419,21 +468,34 @@ const relatedProducts = allProducts
     margin-bottom: 12px;
   }
 
-  /* 严格匹配 800×600 (4:3) 主图比例 */
-  .hs-pd-stage {
-    aspect-ratio: 4 / 3;
-    padding: 0;
+  .hs-pd-main-swiper > .swiper-wrapper {
+    flex: 1 1 auto;
+    height: 100% !important;
+    align-items: stretch;
+  }
+
+  .hs-pd-main-swiper > .swiper-wrapper > .swiper-slide {
+    height: auto !important;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: stretch;
+  }
+
+  .hs-pd-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
     background: #ffffff;
     cursor: zoom-in;
     overflow: hidden;
   }
 
+  /* 绝对定位防高图撑爆行高，同时在任意高度下完美居中铺展 */
   .hs-pd-stage img {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
     object-fit: contain;
     display: block;
     transition: transform 0.28s ease;
@@ -469,14 +531,16 @@ const relatedProducts = allProducts
     transform: scale(1.06);
   }
 
-  /* 缩略图严格按 800×600 (4:3) 比例铺满 */
+  /* 缩略图行：自动适配 3 或 4 列，紧贴主图与底部保障条 */
   .hs-pd-thumb-swiper {
     width: 100%;
+    flex-shrink: 0;
+    margin-bottom: 14px;
   }
 
   .hs-pd-thumb-swiper.is-fit-row .swiper-wrapper {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--thumb-cols, 4), minmax(0, 1fr));
     gap: 10px;
     transform: none !important;
   }
@@ -520,13 +584,13 @@ const relatedProducts = allProducts
     display: block;
   }
 
-  /* 移至左侧缩略图下方的三列保障条 */
+  /* 左侧底部三列保障条：锁定 44px 与右侧双按钮齐平 */
   .hs-pd-highlights {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    margin-top: auto;
-    padding-top: 14px;
+    flex-shrink: 0;
+    margin-top: 0;
   }
 
   .hs-pd-highlights span {
@@ -534,7 +598,7 @@ const relatedProducts = allProducts
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 42px;
+    min-height: 44px;
     padding: 6px 8px;
     border-radius: 9px;
     background: #f8fafc;
@@ -560,6 +624,7 @@ const relatedProducts = allProducts
     flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 10px;
+    flex-shrink: 0;
   }
 
   .hs-pd-tag {
@@ -578,6 +643,7 @@ const relatedProducts = allProducts
     line-height: 1.3;
     color: #0f172a;
     letter-spacing: -0.015em;
+    flex-shrink: 0;
   }
 
   .hs-pd-summary {
@@ -585,20 +651,25 @@ const relatedProducts = allProducts
     font-size: 14px;
     line-height: 1.62;
     color: #475569;
+    flex-shrink: 0;
   }
 
-  /* 圆角核心参数卡 */
+  /* 右侧参数卡自适应延展，确保参数少的产品右侧也不出现留白 */
   .hs-pd-specs-card {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
     border: 1px solid #dbe4ee;
     border-radius: 12px;
     overflow: hidden;
-    margin: 0 0 16px;
+    margin: 0 0 14px;
     background: #ffffff;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
   }
 
   .hs-pd-specs {
     width: 100%;
+    height: 100%;
     border-collapse: collapse;
     margin: 0;
   }
@@ -641,10 +712,12 @@ const relatedProducts = allProducts
     background: #f8fbff;
   }
 
+  /* 右侧双按钮铺满对齐参数表宽度，与左侧 44px 保障条严格齐平 */
   .hs-pd-actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
     gap: 10px;
+    flex-shrink: 0;
     margin-top: auto;
   }
 
@@ -653,8 +726,8 @@ const relatedProducts = allProducts
     align-items: center;
     justify-content: center;
     gap: 7px;
-    height: 42px;
-    padding: 0 20px;
+    height: 44px;
+    padding: 0 16px;
     border-radius: 999px;
     border: none;
     background: linear-gradient(135deg, #2596d1 0%, #1a7bb9 100%);
@@ -677,8 +750,8 @@ const relatedProducts = allProducts
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 42px;
-    padding: 0 18px;
+    height: 44px;
+    padding: 0 14px;
     border-radius: 999px;
     border: 1px solid #cbd5e1;
     background: #ffffff;
@@ -693,6 +766,13 @@ const relatedProducts = allProducts
     border-color: #2596d1;
     color: #2596d1;
     background: #f0f9ff;
+  }
+
+  .hs-pd-actions .hs-pd-btn-primary,
+  .hs-pd-actions .hs-pd-btn-outline {
+    width: 100%;
+    padding: 0 12px;
+    font-size: 13px;
   }
 
   .hs-card-bar {
@@ -812,7 +892,7 @@ const relatedProducts = allProducts
 
   .hs-lb-body img {
     max-width: 100%;
-    max-height: 84vh;
+    max-height: 78vh;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -821,8 +901,23 @@ const relatedProducts = allProducts
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   }
 
-  .hs-lb-counter {
+  .hs-lb-caption {
     margin-top: 14px;
+    max-width: 780px;
+    color: #f8fafc;
+    font-size: 14.5px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .hs-lb-caption[hidden],
+  .hs-lb-counter[hidden],
+  .hs-lb-nav[hidden] {
+    display: none;
+  }
+
+  .hs-lb-counter {
+    margin-top: 10px;
     padding: 4px 14px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.14);
@@ -885,9 +980,20 @@ const relatedProducts = allProducts
       grid-template-columns: 1fr;
       gap: 24px;
     }
-    .hs-pd-highlights {
-      margin-top: 14px;
-      padding-top: 0;
+    .hs-pd-main-swiper {
+      flex: none;
+      min-height: 0;
+    }
+    .hs-pd-stage {
+      min-height: 0;
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+    .hs-pd-specs-card {
+      flex: none;
+    }
+    .hs-pd-specs {
+      height: auto;
     }
     .hs-pd-actions {
       margin-top: 4px;
@@ -909,8 +1015,11 @@ const relatedProducts = allProducts
       flex-wrap: wrap;
     }
     .hs-pd-highlights span {
-      min-height: 34px;
+      min-height: 36px;
       padding: 5px 10px;
+    }
+    .hs-pd-actions {
+      grid-template-columns: 1fr;
     }
     .hs-pd-specs th {
       width: 40%;

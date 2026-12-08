@@ -5,7 +5,7 @@ categoryIds: [1, 11]
 tags: ["Solar Module", "HJT", "Bifacial", "Double-Glass", "575W-600W", "144 Half-Cell"]
 isHot: false
 image: "/Uploads/images/product2026/182-B144.jpg"
-gallery: ["/Uploads/images/product2026/HS-182-B144DS-575-600W-drawing.jpg", "/Uploads/images/product2026/HS-182-B144DS-575-600W-data.jpg", "/Uploads/images/product2026/more-power-generation.jpg"]
+gallery: ["/Uploads/images/product2026/182-B144.jpg", "/Uploads/images/product2026/HS-182-B144DS-575-600W-data.jpg", "/Uploads/images/product2026/HS-182-B144DS-575-600W-drawing.jpg"]
 summary: "High-efficiency 144 half-cell bifacial N-type HJT double-glass solar module delivering 575W to 600W front-side output (up to 672W BSTC) and up to 23.2% conversion efficiency, engineered for utility-scale power plants, C&I rooftops, and high-temperature environments."
 specs:
   - label: "Model & Cell Type"
