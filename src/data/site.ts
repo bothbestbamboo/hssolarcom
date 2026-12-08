@@ -41,6 +41,11 @@ export const POPULAR_TAGS = [
   { id: 5, name: 'Monofacial' },
   { id: 6, name: 'Bifacial' },
   { id: 7, name: '730W' },
+  { id: 8, name: 'HJT' },
+  { id: 9, name: 'TOPCon' },
+  { id: 10, name: 'Hybrid' },
+  { id: 11, name: 'Off-Grid' },
+  { id: 12, name: 'MPPT' },
 ];
 
 // 后期更换无文字高清 Banner 图（建议 1920x720 或 1920x800），只需在此修改 img 和文案
