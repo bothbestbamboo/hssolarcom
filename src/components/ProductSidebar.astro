@@ -76,13 +76,15 @@ const newProducts = (await getCollection('products'))
           <li>
             <a href={`/product-detail-${item.data.id}.html`} class="hs-mini-pro">
               <span class="hs-mini-pro-img">
-                <img
-                  src={item.data.image}
-                  alt={item.data.title}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
+  <img
+    src={item.data.image}
+    alt={item.data.title}
+    width="800"
+    height="600"
+    loading="lazy"
+    decoding="async"
+  />
+</span>
               <span class="hs-mini-pro-info">
                 <span class="hs-mini-pro-title">{item.data.title}</span>
                 <span class="hs-mini-pro-cta">View Specs →</span>
