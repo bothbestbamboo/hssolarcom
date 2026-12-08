@@ -19,7 +19,7 @@ specs:
   - label: "Dimensions & Build"
     value: "2278 × 1134 × 30 mm / 30.9 kg Dual 2.0mm Glass"
   - label: "Warranty & Compliance"
-    value: "15-Year Product / 30-Year Linear (87.4%) / TÜV, CE, Intertek, CEC, Kiwa, JPEA"
+    value: "15-Year Product / 30-Year Linear (87.4%) / TÜV, CE, Intertek, CEC"
 seoTitle: "575W-600W Bifacial N-Type TOPCon Double-Glass Solar Module - Homesun: China Solar Supplier"
 description: "Homesun HN18N-72HT (Hitouch 5N Series) 575W-600W 144 half-cell bifacial N-type TOPCon double-glass solar module with 23.2% efficiency, 80±5% bifaciality, -0.28%/°C temperature coefficient, 1500V DC rating, 5400 Pa snow load, and 30-year power warranty."
 keywords: "N-TOPCon Solar Module, 575W 600W Solar Panel, Bifacial Double-Glass Solar Module, 144 Half-Cell Solar Panel, HN18N-72HT, Hitouch 5N, Homesun Solar"
@@ -152,10 +152,10 @@ All electrical, mechanical, thermal, and packaging specifications below are extr
 <div class="hs-dual-media">
   <div class="hs-media-card">
     <img src="/Uploads/images/product2026/18n-72ht-5.jpg" alt="HN18N-72HT 575W-600W Solar Module Mechanical Engineering Drawing Front and Back View" class="hs-zoomable" data-caption="Engineering Drawings (Unit: mm) — 2278 × 1134 × 30 mm with 1400/990/400 mm Mounting Pitch" loading="lazy" />
-  <p class="hs-media-caption">Click image to enlarge — Mechanical engineering drawings (Unit: mm) showing front view, back view, mounting holes, and frame cross-sections.</p>
+  <div class="hs-media-card-label">Mechanical Engineering Drawings (Unit: mm)</div>
   </div>
   <div class="hs-media-card">
-    <img src="/Uploads/images/product2026/HS-182-B108DS-425-450W-data.jpg" alt="HS-182-B108DS 425W-450W I-V and P-V Performance Curves under 200 to 1000 W/m2 Irradiance" class="hs-zoomable" data-caption="Current-Voltage (I-V) and Power-Voltage (P-V) Curves at 200–1000 W/m² (HS-182-B108DS)" loading="lazy" />
+    <img src="/Uploads/images/product2026/HS-182-B108DS-425-450W-data.jpg" alt="HN18N-72HT 575W-600W I-V and P-V Performance Curves under 200 to 1000 W/m2 Irradiance" class="hs-zoomable" data-caption="Current-Voltage (I-V) and Power-Voltage (P-V) Curves at 200–1000 W/m² (HN18N-72HT)" loading="lazy" />
     <div class="hs-media-card-label">I-V &amp; P-V Performance Curves (HN18N-72HT)</div>
   </div>
 </div>
