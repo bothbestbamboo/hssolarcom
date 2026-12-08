@@ -20,7 +20,7 @@ specs:
     value: "1722 × 1134 × 30 mm / 24.2 kg (2.0mm) or 21.2 kg (1.6mm) Dual Glass"
   - label: "Warranty & Compliance"
     value: "15-Year Product / 30-Year Linear (90.3%) / IEC, TÜV, CQC, CE"
-seoTitle: "HS-182-B108DS 425W-450W Bifacial HJT Double-Glass Solar Module - Homesun: China Solar Supplier"
+seoTitle: "425W-450W Bifacial HJT Double-Glass Solar Module - Homesun: China Solar Supplier"
 description: "Homesun HS-182-B108DS (Himalaya G10 Series) 425W-450W 108 half-cell bifacial N-type HJT double-glass solar module with 23.0% efficiency, HJT-0BB technology, up to 95% bifaciality, -0.24%/°C temperature coefficient, PIB sealing, 1500V DC rating, and 30-year power warranty."
 keywords: "HJT Solar Module, 425W 450W Solar Panel, Bifacial Double-Glass Solar Module, 108 Half-Cell Solar Panel, HS-182-B108DS, Homesun Solar"
 sku: "HS-182-B108DS"
@@ -51,8 +51,6 @@ reviews:
     date: "2026-11-30"
     content: "Our installation crews appreciate the standard 1250 mm output cables and 1400 mm / 400 mm mounting hole layout, which fit both portrait and landscape rooftop rails smoothly. The ~34V Vmp and 13A Imp match residential hybrid inverters cleanly."
 ---
-
-## Executive Overview
 
 The **Homesun HS-182-B108DS (Himalaya G10 Series)** is a compact 108 half-cell N-type Heterojunction (HJT) bifacial double-glass solar module rated from **425W to 450W under STC** (and **476W to 504W under BSTC**), delivering a peak module conversion efficiency of **23.0%**. Combining **HJT-0BB (zero-busbar) cell interconnection**, gettering processes, and microcrystalline silicon (μc-Si) technology inside a **1722 × 1134 × 30 mm** footprint, this module is purpose-built for residential solar rooftops, commercial and industrial (C&I) roofs, solar carports, and harsh coastal climates.
 
@@ -418,13 +416,17 @@ Homesun high-efficiency HJT bifacial solar modules are field-proven across utili
 ## Frequently Asked Questions (FAQ)
 
 **1. What is the maximum power output and efficiency of the Homesun HS-182-B108DS solar module?**
+
 The HS-182-B108DS series delivers **425W to 450W front-side rated power under STC** with a peak conversion efficiency of **23.0%**. Under Bifacial STC (BSTC, 135 W/m² rear irradiance), total output reaches **476W to 504W**.
 
 **2. Why is the HS-182-B108DS well suited for residential and commercial rooftops?**
+
 Its compact **1722 × 1134 × 30 mm** dimensions, available **21.2 kg (1.6 mm dual glass)** or **24.2 kg (2.0 mm dual glass)** builds, and **1250 mm output cables** simplify installation across pitched and flat roofs. With a **-0.24%/°C** temperature coefficient, **PIB edge sealing**, and **IEC Salt-Mist Test Level 8** compliance, it maintains strong output in hot, humid, and coastal regions.
 
 **3. How many HS-182-B108DS modules fit into a standard 40HQ shipping container?**
+
 Each pallet holds **36 modules**, and a standard **40' High Cube (40HQ)** container accommodates **26 pallets**, totaling **936 modules** (397.8 kW to 421.2 kW per container depending on wattage bin).
 
 **4. What warranty and certifications cover the Homesun HS-182-B108DS?**
+
 Homesun provides a **15-year product warranty** and a **30-year linear power warranty** guaranteeing ≤1% first-year degradation, <0.3% annual degradation from year 2 to year 30, and **≥90.3% rated output at year 30**, backed by Ariel Re reinsurance and certified to **IEC 61215, IEC 61730, TÜV, CQC, and CE**.
