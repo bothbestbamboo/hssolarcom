@@ -3,7 +3,7 @@ id: 18
 title: "51.2V 100Ah Wall-Mounted Home Energy Storage Battery (F01)"
 categoryIds: [4, 15]
 tags: ["Home Storage", "51.2V LiFePO4", "5.12kWh", "AI BMS"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/512100-1.jpg"
 gallery: ["/Uploads/images/product2026/512100-1.jpg", "/Uploads/images/product2026/512100-2.jpg", "/Uploads/images/product2026/512100-3.jpg", "/Uploads/images/product2026/512100-4.jpg"]
 summary: "Ultra-slim 148 mm 51.2V 100Ah (5.12kWh) LiFePO4 wall battery with REPT Grade A+ cells, 43.2 kg lightweight chassis, AI Smart BMS diagnostics, and on-screen LCD inverter setup."

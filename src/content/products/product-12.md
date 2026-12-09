@@ -3,7 +3,7 @@ id: 12
 title: "425W-450W Bifacial HJT Double-Glass Solar Module (HS-182-B108DS)"
 categoryIds: [1, 11]
 tags: ["425W-450W", "N-Type HJT", "Bifacial", "108 Half-Cell"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/182-B108.jpg"
 gallery: ["/Uploads/images/product2026/182-B108.jpg", "/Uploads/images/product2026/182-B144-1.jpg", "/Uploads/images/product2026/182-B144-2.jpg", "/Uploads/images/product2026/182-B144-3.jpg"]
 summary: "Compact 108 half-cell N-type HJT dual-glass rooftop module with HJT-0BB interconnection, lightweight 1.6mm/2.0mm glass options, and coastal salt-mist durability."

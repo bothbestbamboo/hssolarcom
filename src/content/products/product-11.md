@@ -3,7 +3,7 @@ id: 11
 title: "575W-600W Bifacial HJT Double-Glass Solar Module (HS-182-B144DS)"
 categoryIds: [1, 11]
 tags: ["575W-600W", "N-Type HJT", "Bifacial", "144 Half-Cell"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/182-B144.jpg"
 gallery: ["/Uploads/images/product2026/182-B144.jpg", "/Uploads/images/product2026/182-B144-1.jpg", "/Uploads/images/product2026/182-B144-2.jpg", "/Uploads/images/product2026/182-B144-3.jpg"]
 summary: "Utility and C&I 144 half-cell N-type HJT dual-glass module featuring symmetrical bifacial cells, PIB waterproof edge sealing, and superior hot-climate energy yield."

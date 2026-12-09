@@ -3,7 +3,7 @@ id: 17
 title: "51.2V 200Ah Wall-Mounted Home Energy Storage Battery (F01)"
 categoryIds: [4, 15]
 tags: ["Home Storage", "51.2V LiFePO4", "10.24kWh", "AI BMS"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/512200-1.jpg"
 gallery: ["/Uploads/images/product2026/512200-1.jpg", "/Uploads/images/product2026/512200-2.jpg", "/Uploads/images/product2026/512200-3.jpg", "/Uploads/images/product2026/512200-4.jpg"]
 summary: "Space-saving 51.2V 200Ah (10.24kWh) LiFePO4 residential storage battery built with REPT Grade A+ cells, combining AI Smart BMS diagnostics with direct on-screen LCD inverter pairing."
