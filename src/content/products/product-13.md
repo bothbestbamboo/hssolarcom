@@ -1,25 +1,25 @@
 ---
 id: 13
-title: "575W-600W Bifacial N-Type TOPCon Double-Glass Solar Module 144 Half-Cell HN18N-72HT"
+title: "575W-600W Bifacial N-Type TOPCon Solar Module (HN18N-72HT)"
 categoryIds: [1, 2]
-tags: ["Solar Module", "N-TOPCon", "Bifacial", "Double-Glass", "575W-600W", "144 Half-Cell"]
+tags: ["575W-600W", "N-TOPCon", "Bifacial", "144 Half-Cell"]
 isHot: true
 image: "/Uploads/images/product2026/18n-72ht-1.jpg"
 gallery: ["/Uploads/images/product2026/18n-72ht-1.jpg", "/Uploads/images/product2026/18n-72ht-2.jpg", "/Uploads/images/product2026/18n-72ht-3.jpg", "/Uploads/images/product2026/18n-72ht-4.jpg"]
-summary: "High-efficiency 144 half-cell bifacial N-type TOPCon double-glass solar module delivering 575W to 600W front-side output (up to 665W BNPI) and up to 23.2% conversion efficiency, engineered for utility-scale solar farms, C&I rooftops, and demanding climates."
+summary: "Utility and C&I 144 half-cell N-type TOPCon dual-glass module built on 182mm wafers with MBB cell design, UL Type 29 fire rating, and low-LID 30-year output stability."
 specs:
-  - label: "Model & Cell Type"
-    value: "HN18N-72HT / 144 [2×(12×6)] N-Type TOPCon Half-Cell (182mm)"
-  - label: "Rated Power Range"
-    value: "575W - 600W (STC) / 637W - 665W (BNPI)"
-  - label: "Module Efficiency"
-    value: "22.3% - 23.2% (Max 23.2%)"
-  - label: "Bifaciality & Temp. Coeff."
-    value: "80±5% / -0.28%/°C (Pmax)"
-  - label: "Dimensions & Build"
-    value: "2278 × 1134 × 30 mm / 30.9 kg Dual 2.0mm Glass"
-  - label: "Warranty & Compliance"
-    value: "15-Year Product / 30-Year Linear (87.4%) / TÜV, CE, Intertek, CEC"
+  - label: "Model & Cells"
+    value: "HN18N-72HT | 144 N-TOPCon (182mm)"
+  - label: "Power Output"
+    value: "575–600W (STC) | 637–665W (BNPI)"
+  - label: "Eff. & Bifaciality"
+    value: "Max 23.2% | 80±5% Bifaciality"
+  - label: "Temp. Coeff."
+    value: "-0.28%/°C (Pmax) | 1500V DC"
+  - label: "Size & Weight"
+    value: "2278 × 1134 × 30 mm | 30.9 kg"
+  - label: "Warranty & Certs"
+    value: "15Y / 30Y (87.4%) | TÜV, CE, CEC"
 seoTitle: "575W-600W Bifacial N-Type TOPCon Double-Glass Solar Module - Homesun: China Solar Supplier"
 description: "Homesun HN18N-72HT (Hitouch 5N Series) 575W-600W 144 half-cell bifacial N-type TOPCon double-glass solar module with 23.2% efficiency, 80±5% bifaciality, -0.28%/°C temperature coefficient, 1500V DC rating, 5400 Pa snow load, and 30-year power warranty."
 keywords: "N-TOPCon Solar Module, 575W 600W Solar Panel, Bifacial Double-Glass Solar Module, 144 Half-Cell Solar Panel, HN18N-72HT, Hitouch 5N, Homesun Solar"
@@ -52,14 +52,13 @@ reviews:
     content: "Selected the HN18N-72HT600W for a snowy industrial warehouse project specifically for its 5400 Pa front snow load and 2400 Pa wind load rating. Bankability documentation with Munich RE and IEC/TÜV certificates cleared project financing quickly."
 ---
 
-The **Homesun HN18N-72HT (Hitouch 5N Series)** is a 144 half-cell N-type TOPCon bifacial double-glass solar module rated from **575W to 600W under STC** (and **637W to 665W under BNPI**), achieving a peak module conversion efficiency of **23.2%**. Built with **182 mm N-type monocrystalline wafers**, half-cell circuit architecture, and **multi-busbar (MBB)** cell interconnection inside a **2278 × 1134 × 30 mm** dual-glass frame, this module is engineered for utility-scale solar plants, commercial and industrial (C&I) rooftops, and high-albedo ground-mount projects.
+Built under the **Homesun Hitouch 5N Series**, the **HN18N-72HT** combines **182 mm N-type TOPCon** monocrystalline wafers, half-cell circuit architecture, and **multi-busbar (MBB)** current collection inside a standard **1134 mm** dual-glass frame—delivering high energy density and low balance-of-system (BOS) costs for utility-scale solar farms, single-axis trackers, and commercial and industrial (C&I) rooftops.
 
-**Core Performance Verdict:**
-- **Higher Power Output & Bifacial Gain:** Combines **182 mm large wafers**, half-cell layout, and MBB technology to cut series resistance, delivering **575W–600W STC** front power, **up to 23.2% efficiency**, and **80 ± 5% bifaciality** (up to **665W BNPI**).
-- **Excellent Temperature Coefficient:** A **-0.28%/°C** power temperature coefficient and lower operating heat sustain higher energy generation during peak summer heat compared to conventional P-type panels.
-- **Lower Hot Spot & Micro-Crack Risk:** Optimized half-cell circuit design, reduced operating current, and MBB cell structure minimize localized hot spots and hidden micro-crack power loss.
-- **Long-Term Structural Reliability:** Dual **2.0 mm anti-reflection front glass and 2.0 mm heat-strengthened rear glass** paired with an anodized aluminum alloy frame withstand **5400 Pa front snow loads**, **2400 Pa rear wind loads**, **UL Type 29** fire standards, and harsh anti-PID operating climates.
-- **Bankable 30-Year Performance Assurance:** Backed by a **15-year product warranty**, **30-year linear power warranty** (**≤1.0% Year 1** degradation, **≤0.4%/year** from Years 2–30, retaining **≥87.4%** at Year 30), **Munich RE** reinsurance support, **BloombergNEF Tier 1** recognition, and **TÜV, CE, Intertek, CEC, Kiwa, and JPEA** certifications.
+**Key Engineering Highlights:**
+- **Lower Hot-Spot & Micro-Crack Losses:** Half-cell circuit partitioning and MBB interconnection reduce internal series resistance and operating current, limiting localized heating and hidden micro-crack power drops.
+- **Anti-LID & Hot-Weather Yield Stability:** Boron-free N-type silicon suppresses light-induced degradation (**≤1.0% Year 1**, **≤0.4%/year** thereafter), while improved thermal behavior preserves midday generation on hot commercial roofs and desert arrays.
+- **Rugged Dual-Glass & Fire Protection:** Dual **2.0 mm anti-reflection front glass and 2.0 mm heat-strengthened rear glass** with an anodized aluminum alloy frame meet **UL Type 29** fire standards, resist PID, and sustain **5400 Pa front snow loads** and **2400 Pa rear wind loads**.
+- **Bankable Global Compliance:** Supported by **Munich RE** warranty reinsurance, **BloombergNEF Tier 1** recognition, and complete **TÜV, CE, Intertek, CEC, Kiwa, and JPEA** certifications.
 
 ---
 
@@ -152,7 +151,7 @@ All electrical, mechanical, thermal, and packaging specifications below are extr
 <div class="hs-dual-media">
   <div class="hs-media-card">
     <img src="/Uploads/images/product2026/18n-72ht-5.jpg" alt="HN18N-72HT 575W-600W Solar Module Mechanical Engineering Drawing Front and Back View" class="hs-zoomable" data-caption="Engineering Drawings (Unit: mm) — 2278 × 1134 × 30 mm with 1400/990/400 mm Mounting Pitch" loading="lazy" />
-  <div class="hs-media-card-label">Mechanical Engineering Drawings (Unit: mm)</div>
+    <div class="hs-media-card-label">Mechanical Engineering Drawings (Unit: mm)</div>
   </div>
   <div class="hs-media-card">
     <img src="/Uploads/images/product2026/HS-182-B108DS-425-450W-data.jpg" alt="HN18N-72HT 575W-600W I-V and P-V Performance Curves under 200 to 1000 W/m2 Irradiance" class="hs-zoomable" data-caption="Current-Voltage (I-V) and Power-Voltage (P-V) Curves at 200–1000 W/m² (HN18N-72HT)" loading="lazy" />
@@ -397,18 +396,18 @@ Homesun high-efficiency bifacial solar modules are field-proven across utility-s
 
 ## Frequently Asked Questions (FAQ)
 
-**1. What is the maximum power output and efficiency of the Homesun HN18N-72HT solar module?**
+**1. How does the HN18N-72HT outperform legacy P-type PERC modules on C&I roofs and solar farms?**
 
-The HN18N-72HT series delivers **575W to 600W front-side rated power under STC** with a peak conversion efficiency of **23.2%**. Under Bifacial Nameplate Irradiance (BNPI, 1000 W/m² front + 135 W/m² rear), total power output reaches **637W to 665W**.
+Its N-type TOPCon cell structure eliminates boron-oxygen LID (**≤1.0% Year 1**, **≤0.40%/year** thereafter), improves bifacial light capture (**80 ± 5%** vs. ~70%), and lowers thermal power loss (**-0.28%/°C** vs. -0.35%/°C)—raising lifetime kWh/kWp and extending guaranteed output to **≥87.4% at Year 30**.
 
-**2. What applications are best suited for the HN18N-72HT 144 half-cell bifacial module?**
+**2. How cleanly does the 182 mm 144 half-cell format match 1500V inverters and trackers?**
 
-Its **2278 × 1134 × 30 mm** format, **1500V DC** maximum system voltage, **30A** series fuse rating, and **1400 / 990 / 400 mm** mounting hole layout make it ideal for utility-scale ground-mount arrays, single-axis trackers, and large commercial and industrial rooftops. With **80 ± 5% bifaciality**, a **-0.28%/°C** temperature coefficient, and **5400 Pa snow / 2400 Pa wind** load ratings, it performs reliably across hot deserts and high-snow-load regions.
+Operating currents of **13.38A–13.64A (Imp)** and a **30A** series fuse rating align smoothly with mainstream 1500V string inverters without clipping. Standard **1400 / 990 / 400 mm** mounting hole pitches, **IP68** split junction boxes, and **300/300 mm** cables fit single-axis tracker rails and C&I racking directly.
 
-**3. How many HN18N-72HT modules fit into a standard 40' HC shipping container?**
+**3. What structural and fire-safety ratings protect the module in harsh climates?**
 
-Each pallet holds **37 modules**, and a standard **40' High Cube (40' HC)** container loads **20 pallets**, totaling **740 modules** (425.5 kW to 444.0 kW per container depending on wattage bin).
+Dual **2.0 mm anti-reflection front and heat-strengthened rear glass** inside a **30 mm** anodized frame meet **UL Type 29** fire compliance and sustain **5400 Pa front snow** and **2400 Pa rear wind** static loads across a **-40°C to +70°C** operating range.
 
-**4. What warranty and certifications cover the Homesun HN18N-72HT?**
+**4. What is the 40' HC container loading volume and bankability package for project orders?**
 
-The module is backed by a **15-year product warranty** and a **30-year linear power output warranty** guaranteeing **≤1.0%** first-year degradation (99.0% retained), **≤0.4%** maximum annual decline from year 2 to year 30, and **≥87.4%** guaranteed output at year 30, with **Munich RE** warranty support and **TÜV, CE, Intertek, CEC, Kiwa, and JPEA** certifications.
+Each **40' HC container** loads **20 pallets × 37 modules = 740 modules** (**425.5 kW to 444.0 kW** per container). Shipments carry **0 to +3% positive power tolerance**, **Munich RE** warranty backing, **BloombergNEF Tier 1** recognition, and full **TÜV, CE, Intertek, CEC, Kiwa, and JPEA** certificates.

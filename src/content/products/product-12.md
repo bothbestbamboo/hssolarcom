@@ -1,25 +1,25 @@
 ---
 id: 12
-title: "425W-450W Bifacial HJT Double-Glass Solar Module 108 Half-Cell HS-182-B108DS"
+title: "425W-450W Bifacial HJT Double-Glass Solar Module (HS-182-B108DS)"
 categoryIds: [1, 11]
-tags: ["Solar Module", "HJT", "Bifacial", "Double-Glass", "425W-450W", "108 Half-Cell"]
+tags: ["425W-450W", "N-Type HJT", "Bifacial", "108 Half-Cell"]
 isHot: true
 image: "/Uploads/images/product2026/182-B108.jpg"
 gallery: ["/Uploads/images/product2026/182-B108.jpg", "/Uploads/images/product2026/182-B144-1.jpg", "/Uploads/images/product2026/182-B144-2.jpg", "/Uploads/images/product2026/182-B144-3.jpg"]
-summary: "High-efficiency 108 half-cell bifacial N-type HJT double-glass solar module delivering 425W to 450W front-side output (up to 504W BSTC) and up to 23.0% conversion efficiency, engineered as an ideal high-yield solution for residential rooftops, C&I roofs, and coastal environments."
+summary: "Compact 108 half-cell N-type HJT dual-glass rooftop module with HJT-0BB interconnection, lightweight 1.6mm/2.0mm glass options, and coastal salt-mist durability."
 specs:
-  - label: "Model & Cell Type"
-    value: "HS-182-B108DS / 108 (6×18) N-Type HJT Half-Cell"
-  - label: "Rated Power Range"
-    value: "425W - 450W (STC) / 476W - 504W (BSTC)"
-  - label: "Module Efficiency"
-    value: "21.8% - 23.0% (Max 23.0%)"
-  - label: "Bifaciality & Temp. Coeff."
-    value: "90±5% (Up to 95%) / -0.24%/°C (Pmax)"
-  - label: "Dimensions & Build"
-    value: "1722 × 1134 × 30 mm / 24.2 kg (2.0mm) or 21.2 kg (1.6mm) Dual Glass"
-  - label: "Warranty & Compliance"
-    value: "15-Year Product / 30-Year Linear (90.3%) / IEC, TÜV, CQC, CE"
+  - label: "Model & Cells"
+    value: "HS-182-B108DS | 108 N-Type HJT"
+  - label: "Power Output"
+    value: "425–450W (STC) | 476–504W (BSTC)"
+  - label: "Eff. & Bifaciality"
+    value: "Max 23.0% | 90±5% (Up to 95%)"
+  - label: "Temp. Coeff."
+    value: "-0.24%/°C (Pmax) | 1500V DC"
+  - label: "Size & Weight"
+    value: "1722 × 1134 × 30 mm | 21.2 / 24.2 kg"
+  - label: "Warranty & Certs"
+    value: "15Y / 30Y (90.3%) | IEC, TÜV, CE"
 seoTitle: "425W-450W Bifacial HJT Double-Glass Solar Module - Homesun: China Solar Supplier"
 description: "Homesun HS-182-B108DS (Himalaya G10 Series) 425W-450W 108 half-cell bifacial N-type HJT double-glass solar module with 23.0% efficiency, HJT-0BB technology, up to 95% bifaciality, -0.24%/°C temperature coefficient, PIB sealing, 1500V DC rating, and 30-year power warranty."
 keywords: "HJT Solar Module, 425W 450W Solar Panel, Bifacial Double-Glass Solar Module, 108 Half-Cell Solar Panel, HS-182-B108DS, Homesun Solar"
@@ -52,20 +52,19 @@ reviews:
     content: "Our installation crews appreciate the standard 1250 mm output cables and 1400 mm / 400 mm mounting hole layout, which fit both portrait and landscape rooftop rails smoothly. The ~34V Vmp and 13A Imp match residential hybrid inverters cleanly."
 ---
 
-The **Homesun HS-182-B108DS (Himalaya G10 Series)** is a compact 108 half-cell N-type Heterojunction (HJT) bifacial double-glass solar module rated from **425W to 450W under STC** (and **476W to 504W under BSTC**), delivering a peak module conversion efficiency of **23.0%**. Combining **HJT-0BB (zero-busbar) cell interconnection**, gettering processes, and microcrystalline silicon (μc-Si) technology inside a **1722 × 1134 × 30 mm** footprint, this module is purpose-built for residential solar rooftops, commercial and industrial (C&I) roofs, solar carports, and harsh coastal climates.
+Built under the **Homesun Himalaya G10 Series**, the **HS-182-B108DS** combines **HJT-0BB (zero-busbar)** cell interconnection, gettering processes, and microcrystalline silicon (μc-Si) passivation in a rooftop-ready format purpose-built for residential pitched roofs, flat C&I membranes, solar carports, and marine environments.
 
-**Core Performance Verdict:**
-- **Higher Real-World Energy Yield:** Up to **95% bifaciality** (90±5%) paired with a **-0.24%/°C** power temperature coefficient and HJT-0BB low-light harvesting generates **+2% to +5% more annual electricity** than comparable N-type TOPCon rooftop modules.
-- **Rooftop-Optimized Format & Weight Options:** The compact **1722 × 1134 × 30 mm** frame with **1250 mm UV-resistant cables** and choice of **2.0 mm (24.2 kg)** or lightweight **1.6 mm (21.2 kg)** dual glass simplifies rooftop handling and matches residential and C&I string or hybrid inverters.
-- **Ultra-Low Long-Term Degradation:** N-type monocrystalline silicon wafers contain no boron-oxygen (B-O) complexes to eliminate LID, while conductive TCO layers block PID. Guaranteed output remains **≥90.3% after 30 years**.
-- **Built for Coastal & Severe Weather:** **PIB waterproof edge sealing** and integrated coated anodized aluminum frames pass **IEC Salt-Mist Test Level 8** and sustain **5400 Pa front snow loads** and **2400 Pa rear wind loads**.
-- **Bankable Quality Assurance:** Backed by a **15-year product warranty**, **30-year linear power warranty**, Ariel Re reinsurance, and complete **IEC 61215 / IEC 61730 / ISO 9001 / ISO 14001 / ISO 45001 / IEC 62941** certifications.
+**Key Engineering Highlights:**
+- **Higher Rooftop Energy Harvest:** Symmetrical rear-side capture and shorter **HJT-0BB** current paths generate **+2% to +5% more annual kWh** than comparable N-type TOPCon rooftop modules, with stronger dawn, dusk, and overcast responsiveness.
+- **Flexible Dual-Glass Weight Options:** Choose **2.0 mm (24.2 kg)** dual glass for maximum structural rigidity or lightweight **1.6 mm (21.2 kg)** dual glass for easier roof lifting—both paired with **1250 mm UV-resistant cables** for portrait or landscape wiring.
+- **Zero-LID & Coastal Weather Protection:** Boron-free N-type wafers and conductive TCO layers block LID and PID (retaining **≥90.3%** output at Year 30), while **PIB waterproof edge sealing** and coated frames pass **IEC Salt-Mist Test Level 8** and sustain **5400 Pa front snow** and **2400 Pa rear wind** loads.
+- **Bankable Quality & Reinsurance:** Backed by **Ariel Re** reinsurance alongside full **IEC 61215, IEC 61730, CQC, ISO 9001/14001/45001, and IEC 62941** quality certifications.
 
 ---
 
 ## Why Choose Homesun N-Type HJT Technology?
 
-Heterojunction Technology (HJT) deposits ultra-thin amorphous silicon (a-Si) passivation films and transparent conductive oxide (TCO) layers symmetrically on both sides of an N-type monocrystalline silicon wafer. By combining **HJT-0BB** shorter current transport paths with gettering processes and microcrystalline silicon (μc-Si) technology, Homesun achieves superior carrier lifetime, elevated open-circuit voltage, and stronger low-light responsiveness during dawn, dusk, and overcast weather.
+Heterojunction Technology (HJT) deposits ultra-thin amorphous silicon (a-Si) passivation films and transparent conductive oxide (TCO) layers symmetrically on both sides of an N-type monocrystalline silicon wafer. Pairing **HJT-0BB** shorter current transport paths with gettering processes and microcrystalline silicon (μc-Si) delivers longer carrier lifetime, elevated open-circuit voltage, and lower thermal derating on sun-baked rooftops.
 
 | Performance Metric | Homesun HJT (HS-182-B108DS) | Conventional N-Type TOPCon | Engineering Advantage |
 | :--- | :--- | :--- | :--- |
@@ -415,18 +414,18 @@ Homesun high-efficiency HJT bifacial solar modules are field-proven across utili
 
 ## Frequently Asked Questions (FAQ)
 
-**1. What is the maximum power output and efficiency of the Homesun HS-182-B108DS solar module?**
+**1. How does HJT-0BB technology improve rooftop energy yield over N-type TOPCon?**
 
-The HS-182-B108DS series delivers **425W to 450W front-side rated power under STC** with a peak conversion efficiency of **23.0%**. Under Bifacial STC (BSTC, 135 W/m² rear irradiance), total output reaches **476W to 504W**.
+Eliminating thick busbars shortens internal current transport paths and reduces shading losses. Combined with **-0.24%/°C** thermal stability and **up to 95% bifaciality**, the HS-182-B108DS generates **+2% to +5% more annual kWh/kWp**, with standout early-morning and overcast performance.
 
-**2. Why is the HS-182-B108DS well suited for residential and commercial rooftops?**
+**2. Should installers select the 1.6 mm (21.2 kg) or 2.0 mm (24.2 kg) dual-glass version?**
 
-Its compact **1722 × 1134 × 30 mm** dimensions, available **21.2 kg (1.6 mm dual glass)** or **24.2 kg (2.0 mm dual glass)** builds, and **1250 mm output cables** simplify installation across pitched and flat roofs. With a **-0.24%/°C** temperature coefficient, **PIB edge sealing**, and **IEC Salt-Mist Test Level 8** compliance, it maintains strong output in hot, humid, and coastal regions.
+Choose the **1.6 mm (21.2 kg)** dual-glass build for residential tile roofs and lightweight commercial structures where fast manual roof handling and lower dead load matter most. Choose **2.0 mm (24.2 kg)** for elevated coastal wind zones, solar carports, or heavy-snow areas requiring maximum glass stiffness.
 
-**3. How many HS-182-B108DS modules fit into a standard 40HQ shipping container?**
+**3. Does the 108 half-cell electrical profile fit residential hybrid inverters and optimizers?**
 
-Each pallet holds **36 modules**, and a standard **40' High Cube (40HQ)** container accommodates **26 pallets**, totaling **936 modules** (397.8 kW to 421.2 kW per container depending on wattage bin).
+Yes. With **33.23V–34.51V (Vmp)** and **12.79A–13.04A (Imp)** under STC, the module aligns cleanly with mainstream residential hybrid inverters, microinverters, and rapid-shutdown optimizers without MPPT current clipping. Standard **1250 mm cables** simplify both portrait and landscape roof layouts.
 
-**4. What warranty and certifications cover the Homesun HS-182-B108DS?**
+**4. What container loading density and bankability coverage apply to wholesale orders?**
 
-Homesun provides a **15-year product warranty** and a **30-year linear power warranty** guaranteeing ≤1% first-year degradation, <0.3% annual degradation from year 2 to year 30, and **≥90.3% rated output at year 30**, backed by Ariel Re reinsurance and certified to **IEC 61215, IEC 61730, TÜV, CQC, and CE**.
+Each **40HQ container** holds **26 pallets × 36 modules = 936 modules** (**397.8 kW to 421.2 kW** per container). Every batch ships with **0 to +5W positive binning**, **Ariel Re** warranty reinsurance, and complete **IEC 61215 / 61730, TÜV, CQC, and CE** documentation.
