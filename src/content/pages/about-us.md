@@ -85,7 +85,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 01</span>
-        <img src="/Uploads/images/product2026/1.jpg" alt="Step 01 Automated Solar Cell Soldering" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-1.jpg" alt="Step 01 Automated Solar Cell Soldering" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Precision Cell Soldering</h3>
@@ -95,7 +95,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 02</span>
-        <img src="/Uploads/images/product2026/2.jpg" alt="Step 02 Robotic Cell String Layup" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-2.jpg" alt="Step 02 Robotic Cell String Layup" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Robotic String Layup</h3>
@@ -105,7 +105,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 03</span>
-        <img src="/Uploads/images/product2026/3.jpg" alt="Step 03 Automated Busbar Stitch Welding" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-3.jpg" alt="Step 03 Automated Busbar Stitch Welding" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Automated Stitch Welding</h3>
@@ -115,7 +115,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 04</span>
-        <img src="/Uploads/images/product2026/4.jpg" alt="Step 04 Automated Glass and Encapsulant Layup" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-4.jpg" alt="Step 04 Automated Glass and Encapsulant Layup" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Glass &amp; Encapsulant Layup</h3>
@@ -125,7 +125,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 05</span>
-        <img src="/Uploads/images/product2026/5.jpg" alt="Step 05 Pre-Lamination EL1 Electroluminescence Inspection" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-5.jpg" alt="Step 05 Pre-Lamination EL1 Electroluminescence Inspection" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Pre-Lamination EL1 Inspection</h3>
@@ -135,7 +135,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 06</span>
-        <img src="/Uploads/images/product2026/6.jpg" alt="Step 06 Cleanroom Vacuum Lamination Lines" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-6.jpg" alt="Step 06 Cleanroom Vacuum Lamination Lines" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Vacuum Lamination</h3>
@@ -145,7 +145,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 07</span>
-        <img src="/Uploads/images/product2026/7.jpg" alt="Step 07 Post-Lamination EL2 Electroluminescence Inspection" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-7.jpg" alt="Step 07 Post-Lamination EL2 Electroluminescence Inspection" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Post-Lamination EL2 Inspection</h3>
@@ -155,7 +155,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 08</span>
-        <img src="/Uploads/images/product2026/8.jpg" alt="Step 08 Automated Aluminum Framing" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-8.jpg" alt="Step 08 Automated Aluminum Framing" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Automated Framing</h3>
@@ -165,7 +165,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 09</span>
-        <img src="/Uploads/images/product2026/9.jpg" alt="Step 09 Climate-Controlled Solidification and Curing" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-9.jpg" alt="Step 09 Climate-Controlled Solidification and Curing" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Solidification &amp; Curing</h3>
@@ -175,7 +175,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 10</span>
-        <img src="/Uploads/images/product2026/10.jpg" alt="Step 10 Solar Simulator IV Curve Testing" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-10.jpg" alt="Step 10 Solar Simulator IV Curve Testing" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>IV Flash Test &amp; Binning</h3>
@@ -185,7 +185,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 11</span>
-        <img src="/Uploads/images/product2026/11.jpg" alt="Step 11 Final Visual and Quality Control Inspection" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-11.jpg" alt="Step 11 Final Visual and Quality Control Inspection" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Final Visual Inspection</h3>
@@ -195,7 +195,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 12</span>
-        <img src="/Uploads/images/product2026/13.jpg" alt="Step 12 Automated Robotic Sorting and Transfer" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-13.jpg" alt="Step 12 Automated Robotic Sorting and Transfer" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <h3>Robotic Sorting &amp; Transfer</h3>
@@ -205,7 +205,7 @@ keywords: "Homesun Solar, China solar panel manufacturer, HJT solar panels, N-Ty
     <article class="hs-process-card hs-process-finale">
       <div class="hs-process-media">
         <span class="hs-step-badge">STEP 13</span>
-        <img src="/Uploads/images/product2026/12.jpg" alt="Step 13 Export-Grade Packaging and Global Warehousing" loading="lazy" decoding="async" />
+        <img src="/Uploads/images/product2026/process-12.jpg" alt="Step 13 Export-Grade Packaging and Global Warehousing" loading="lazy" decoding="async" />
       </div>
       <div class="hs-process-body">
         <span class="hs-finale-tag">EXPORT LOGISTICS READY</span>
