@@ -3,7 +3,7 @@ id: 22
 title: "1.5kW / 3.2kW 24V US Split-Phase Low-Frequency Solar Inverter (F01)"
 categoryIds: [3, 13]
 tags: ["Split-Phase Inverter", "Low Frequency", "24V 1.5/3.2kW", "US 115/230V"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/2415-1.jpg"
 gallery: ["/Uploads/images/product2026/2415-1.jpg", "/Uploads/images/product2026/2415-2.jpg", "/Uploads/images/product2026/2415-3.jpg", "/Uploads/images/product2026/2415-4.jpg"]
 summary: "US-standard 115/230V 60Hz split-phase low-frequency off-grid solar inverter built with an isolation transformer, 0 ms transfer time, 2HP motor starting, and AI smart app monitoring."

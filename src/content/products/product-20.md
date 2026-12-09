@@ -3,7 +3,7 @@ id: 20
 title: "6.5kW 48V Single-Phase Off-Grid Solar Inverter (PV9000-48 S6.5)"
 categoryIds: [3, 13]
 tags: ["Off-Grid Inverter", "6.5kW 48V", "120A MPPT", "IP54"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/pv9000.jpg"
 gallery: ["/Uploads/images/product2026/pv9000.jpg", "/Uploads/images/product2026/pv5000-2.jpg", "/Uploads/images/product2026/pv5000-3.jpg", "/Uploads/images/product2026/pv5000-4.jpg"]
 summary: "Single-phase 6.5kW 48V pure sine wave off-grid solar inverter with IP54 dust-protected housing, 9,000W / 27A wide-voltage MPPT charger, 5-inch LCD display, dual AC outputs, and BMS lithium activation."

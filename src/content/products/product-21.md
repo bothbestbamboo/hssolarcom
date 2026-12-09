@@ -3,7 +3,7 @@ id: 21
 title: "12kW 48V Dual-MPPT Single-Phase Off-Grid Solar Inverter (PV15000-48 S12.0)"
 categoryIds: [3, 13]
 tags: ["Off-Grid Inverter", "12kW 48V", "Dual MPPT", "IP54"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/pv15000.jpg"
 gallery: ["/Uploads/images/product2026/pv15000.jpg", "/Uploads/images/product2026/pv5000-2.jpg", "/Uploads/images/product2026/pv5000-3.jpg", "/Uploads/images/product2026/pv5000-4.jpg"]
 summary: "High-capacity 12kW 48V pure sine wave off-grid solar inverter featuring IP54 dust-protected housing, dual MPPT 15kW (27A+27A) solar input, 160A charger, dual AC smart outputs, and BMS lithium activation."
