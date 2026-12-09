@@ -124,34 +124,6 @@ All electrical, mechanical, environmental, and safety parameters below are extra
 
 ---
 
-## Hardware Architecture & Product Gallery
-
-Designed with a minimalist matte-white wall-mounted arc cabinet, the F01 Series integrates cleanly into garages, utility rooms, and residential hallways. Dual recessed side handles simplify two-person wall mounting, high-density side louver vents support silent fanless thermal dissipation, and bottom color-coded DC power terminals keep wiring clean and accessible. Click any image below to enlarge.
-
-<div class="hs-dual-media">
-  <div class="hs-media-card">
-    <img src="/Uploads/images/product2026/512200-1.jpg" alt="Homesun Wall-Mounted LiFePO4 Home Energy Storage Battery with AI Smart Analysis App, REPT BATTERO A+ Cells, 5-Year Warranty, and UN38.3 CE MSDS Certifications" class="hs-zoomable" data-caption="Homesun F01 Series Overview — 5-Year Warranty, REPT BATTERO A+ Cells, UN38.3/CE/MSDS &amp; AI Smart Analysis App" loading="lazy" />
-    <div class="hs-media-card-label">Front Panel &amp; Homesun AI Smart Energy App</div>
-  </div>
-  <div class="hs-media-card">
-    <img src="/Uploads/images/product2026/512200-2.jpg" alt="Homesun F01 Wall-Mounted 51.2V Home Energy Storage Battery Left Three-Quarter View Showing Circular LCD Display and Side Venting" class="hs-zoomable" data-caption="Left 3/4 View — Rounded Arc Enclosure, Circular Backlit LCD Screen, Recessed Handle &amp; Side Cooling Louvers" loading="lazy" />
-    <div class="hs-media-card-label">Left 3/4 View — Front LCD &amp; Side Cooling Louvers</div>
-  </div>
-</div>
-
-<div class="hs-dual-media">
-  <div class="hs-media-card">
-    <img src="/Uploads/images/product2026/512200-3.jpg" alt="Homesun F01 Wall-Mounted 51.2V LiFePO4 Battery Right Three-Quarter View Showing ON/OFF Switch and Bottom Red Black DC Terminals" class="hs-zoomable" data-caption="Right 3/4 View — Symmetrical Carry Handle, Central ON/OFF Button &amp; Bottom Color-Coded Power Terminals" loading="lazy" />
-    <div class="hs-media-card-label">Right 3/4 View — Ergonomic Handle &amp; Bottom DC Terminals</div>
-  </div>
-  <div class="hs-media-card">
-    <img src="/Uploads/images/product2026/512200-4.jpg" alt="Homesun F01 Wall-Mounted Home Energy Storage Battery Side Profile Showing Ultra-Slim 148mm Depth and Wall-Mount Hooks" class="hs-zoomable" data-caption="Side Profile — Ultra-Slim Wall-Mount Chassis, Rear Mounting Bracket Hooks &amp; Natural Convection Vents" loading="lazy" />
-    <div class="hs-media-card-label">Side Profile — Slim Wall-Mount Chassis &amp; Convection Vents</div>
-  </div>
-</div>
-
----
-
 ## AI Smart Analysis BMS & Intelligent Energy Control
 
 Every F01 Series battery module integrates an intelligent Battery Management System paired with the **Homesun Smart Energy App** over **Bluetooth** and **Wi-Fi**, turning raw pack telemetry into actionable diagnostics:
