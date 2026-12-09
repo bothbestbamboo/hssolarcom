@@ -89,10 +89,13 @@
     "date": "2026-12-09 00:57:57"
   },
   {
-    "title": "JinkoSolar PV Modules Overview: N-Type Series & Buyer Tips",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 95,
+    "title": "JinkoSolar PV Modules: N-Type Series Overview and Buyer Tips",
+    "slug": "news-95",
+    "image": "/Uploads/images/2026/jinkosolar-pv-modules-type-series-overview.jpg",
+    "published": true,
+    "model": "deepseek-flash",
+    "date": "2026-12-10 03:19:18"
   },
   {
     "title": "P-Type vs N-Type Solar Panels: Which Fits Budget EPC Projects?",
