@@ -1,28 +1,28 @@
 ---
 id: 17
-title: "51.2V 100/200Ah Wall-Mounted Home Energy Storage Battery (F01)"
+title: "51.2V 200Ah Wall-Mounted Home Energy Storage Battery (F01)"
 categoryIds: [4, 15]
 tags: ["Home Storage", "51.2V LiFePO4", "10.24kWh", "AI BMS"]
 isHot: true
 image: "/Uploads/images/product2026/512200-1.jpg"
 gallery: ["/Uploads/images/product2026/512200-1.jpg", "/Uploads/images/product2026/512200-2.jpg", "/Uploads/images/product2026/512200-3.jpg", "/Uploads/images/product2026/512200-4.jpg"]
-summary: "Space-saving 51.2V LiFePO4 residential storage battery built with REPT Grade A+ cells, combining AI Smart BMS diagnostics with direct on-screen LCD inverter pairing."
+summary: "Space-saving 51.2V 200Ah (10.24kWh) LiFePO4 residential storage battery built with REPT Grade A+ cells, combining AI Smart BMS diagnostics with direct on-screen LCD inverter pairing."
 specs:
   - label: "Models & Cells"
-    value: "F01-51.2100 / 2200 / 2200-B | REPT A+ LiFePO4"
+    value: "F01-51.2200 / F01-51.2200-B | REPT A+ LiFePO4"
   - label: "Voltage & Capacity"
-    value: "51.2V | 100Ah (5.12kWh) & 200Ah (10.24kWh)"
+    value: "51.2V | 200Ah (10.24kWh)"
   - label: "Max Charge / Discharge"
-    value: "50A (F01-51.2100) | 100A (200Ah Models)"
+    value: "100A / 100A (~5.12kW)"
   - label: "Cycle Life & Parallel"
     value: "6,000 Cycles (90% DOD) | Up to 20 Units"
   - label: "Communication"
     value: "CAN / RS485 / Bluetooth / Wi-Fi"
   - label: "Warranty & Certs"
     value: "5-Year Warranty | UN38.3, CE, MSDS"
-seoTitle: "51.2V 100Ah 200Ah Wall-Mounted Home Energy Storage LiFePO4 Battery - Homesun: China Solar Supplier"
-description: "Homesun F01 Series 51.2V wall-mounted home energy storage LiFePO4 battery in 5.12kWh (F01-51.2100) and 10.24kWh (F01-51.2200 / F01-51.2200-B) configurations with REPT BATTERO A+ cells, 6,000-cycle lifespan, AI Smart Analysis BMS, CAN/RS485/Bluetooth/Wi-Fi, 20-unit parallel support, UN38.3/CE/MSDS certification, and 5-year warranty."
-keywords: "Home Energy Storage Battery, Wall-Mounted LiFePO4 Battery, 51.2V 200Ah Battery, 51.2V 100Ah Battery, 10.24kWh Home Battery, 5.12kWh Solar Battery, REPT A+ LiFePO4, AI Smart BMS, F01-51.2200, Homesun Smart Energy"
+seoTitle: "51.2V 200Ah 10.24kWh Wall-Mounted Home Energy Storage LiFePO4 Battery - Homesun: China Solar Supplier"
+description: "Homesun F01 Series 51.2V 200Ah (10.24kWh) wall-mounted home energy storage LiFePO4 battery in F01-51.2200 and F01-51.2200-B configurations with REPT BATTERO A+ cells, 100A max charge/discharge, 6,000-cycle lifespan, AI Smart Analysis BMS, CAN/RS485/Bluetooth/Wi-Fi, 20-unit parallel support up to 204.8kWh, UN38.3/CE/MSDS certification, and 5-year warranty."
+keywords: "Home Energy Storage Battery, Wall-Mounted LiFePO4 Battery, 51.2V 200Ah Battery, 10.24kWh Home Battery, 10.24kWh Solar Battery, REPT A+ LiFePO4, AI Smart BMS, F01-51.2200, F01-51.2200-B, Homesun Smart Energy"
 sku: "F01-51.2200"
 brand: "Homesun"
 price: "1180.00"
@@ -45,18 +45,18 @@ reviews:
   - author: "Priya Nair"
     rating: 5
     date: "2026-11-23"
-    content: "Our residential rooftop system runs on one F01-51.2100 (5.12kWh) pack now with plans to add two more units next year. Having 20-unit parallel support, Bluetooth monitoring, and full UN38.3, CE, and MSDS documentation made both shipping and local inspection hassle-free."
+    content: "Our residential rooftop system runs on one F01-51.2200-B (10.24kWh) pack now with plans to add two more units next year. Having 20-unit parallel support, Bluetooth monitoring, and full UN38.3, CE, and MSDS documentation made both shipping and local inspection hassle-free."
   - author: "David Alvarez"
     rating: 5
     date: "2026-12-04"
     content: "After six months of daily solar self-consumption cycling between 15% and 98% SOC, the F01-51.2200 holds steady capacity with zero alarms. The matte white rounded cabinet looks like a modern home appliance rather than industrial hardware."
 ---
 
-Designed for residential solar self-consumption, time-of-use tariff arbitrage, and whole-home outage backup, the **Homesun F01 Series** offers three tailored wall-mounted form factors inside a minimalist matte-white arc enclosure—letting homeowners match both daily kWh demand and exact wall-clearance constraints without sacrificing floor space.
+Designed for residential solar self-consumption, time-of-use tariff arbitrage, and whole-home outage backup, the **Homesun F01 200Ah Series** offers two tailored **51.2V 200Ah (10.24kWh)** wall-mounted form factors inside a minimalist matte-white arc enclosure—letting homeowners match exact wall-width and corridor-clearance constraints without sacrificing floor space.
 
 **Key Engineering Highlights:**
-- **Three Wall-Fit Chassis Options:** Select **F01-51.2100** (**380 × 148 × 615 mm**, **46 kg**) for compact apartments, **F01-51.2200** (**430 × 240 × 630 mm**, **85 kg**) for narrow utility closets, or **F01-51.2200-B** (**550 × 148 × 780 mm**, **83 kg**) for ultra-slim **148 mm** corridor clearance.
-- **Zero-Cobalt Thermal Safety:** Built on a **16S REPT BATTERO Grade A+ 100Ah** cell architecture rated for **6,000 cycles (0.5C, 90% DOD, 25°C)**, delivering consistent capacity retention without acid maintenance or thermal runaway risk.
+- **Two Wall-Fit 10.24kWh Chassis Options:** Select **F01-51.2200** (**430 × 240 × 630 mm**, **85 kg**) for narrow utility closets, or **F01-51.2200-B** (**550 × 148 × 780 mm**, **81.5 kg**) for ultra-slim **148 mm** corridor clearance.
+- **Zero-Cobalt Thermal Safety:** Built on a **16S2P REPT BATTERO Grade A+ LiFePO4** cell architecture rated for **6,000 cycles (0.5C, 90% DOD, 25°C)**, delivering consistent 200Ah capacity retention without acid maintenance or thermal runaway risk.
 - **Zero-PC Inverter Commissioning:** A massive built-in protocol library lets installers match mainstream hybrid and off-grid inverters directly on the front circular **LCD screen**—eliminating laptop cables and DIP-switch guesswork.
 - **Silent Indoor Operation & Modular Growth:** Fanless **natural air cooling** keeps indoor installations completely quiet while multi-level BMS fault isolation protects parallel banks scaling up to **204.8kWh**.
 
@@ -64,13 +64,13 @@ Designed for residential solar self-consumption, time-of-use tariff arbitrage, a
 
 ## Why Choose Homesun F01 LiFePO4 Over Lead-Acid Storage?
 
-For daily residential solar cycling, **51.2V LiFePO4 (16S)** architecture delivers lower lifetime cost per kWh, deeper usable storage, and faster midday solar recharge than conventional deep-cycle lead-acid banks.
+For daily residential solar cycling, **51.2V 200Ah LiFePO4** architecture delivers lower lifetime cost per kWh, deeper usable storage, and faster midday solar recharge than conventional deep-cycle lead-acid banks.
 
-| Performance Metric | Homesun F01 Series (LiFePO4) | Deep-Cycle Lead-Acid (AGM / Gel) | Engineering Advantage |
+| Performance Metric | Homesun F01 200Ah (LiFePO4) | Deep-Cycle Lead-Acid (AGM / Gel) | Engineering Advantage |
 | :--- | :--- | :--- | :--- |
 | **Usable Depth of Discharge** | **90% DOD** | 50% DOD | Delivers up to 80% more usable energy per rated kWh |
 | **Service Cycle Life** | **6,000 cycles (0.5C, 90% DOD)** | 500–800 cycles (50% DOD) | 7× to 12× longer asset lifespan lowers cost per cycled kWh |
-| **Continuous Output Rate** | **Up to 100A (~5.12kW)** | Slow absorption & voltage sag | Captures peak midday solar and handles high-draw home appliances |
+| **Continuous Output Rate** | **100A (~5.12kW) continuous** | Slow absorption & voltage sag | Captures peak midday solar and handles high-draw home appliances |
 | **Thermal Safety & Upkeep** | **Cobalt-free LiFePO4, zero fumes** | Acid electrolyte & venting needs | Safe for garages and indoor utility rooms with zero maintenance |
 | **Footprint Efficiency** | **Wall-mounted (from 148 mm slim)** | Heavy floor-standing battery racks | Keeps residential walkways and storage rooms completely clear |
 
@@ -82,25 +82,25 @@ All electrical, mechanical, environmental, and compliance specifications below a
 
 ### Model Comparison — Electrical & Mechanical Specifications
 
-| Parameter | F01-51.2100 | F01-51.2200 | F01-51.2200-B |
-| :--- | :---: | :---: | :---: |
-| **Nominal Voltage (V)** | 51.2 | 51.2 | 51.2 |
-| **Cell Specification (Ah)** | 100 | 100 | 100 |
-| **Nominal Capacity (Ah)** | 100 | 200 | 200 |
-| **Nominal Energy (kWh)** | 5.12 | 10.24 | 10.24 |
-| **Operating Voltage Range (V)** | 44.8–58.4 | 44.8–58.4 | 44.8–58.4 |
-| **Recommended Charging Voltage (V)** | 56.8 | 56.8 | 56.8 |
-| **Recommended Discharge Cut-off Voltage (V)** | 44.8 | 44.8 | 44.8 |
-| **Maximum Charging Current (A)** | 50 | 100 | 100 |
-| **Maximum Discharging Current (A)** | 50 | 100 | 100 |
-| **Cycle Life** | 6,000 times (0.5C, 90% DOD, 25°C) | 6,000 times (0.5C, 90% DOD, 25°C) | 6,000 times (0.5C, 90% DOD, 25°C) |
-| **Chassis Dimensions (W × D × H, mm)** | 380 × 148 × 615 | 430 × 240 × 630 | 550 × 148 × 780 |
-| **Weight (kg)** | 46 | 85 | 83 |
-| **Max Parallel Capacity (20 Units)** | 102.4 kWh | 204.8 kWh | 204.8 kWh |
+| Parameter | F01-51.2200 | F01-51.2200-B |
+| :--- | :---: | :---: |
+| **Nominal Voltage (V)** | 51.2 | 51.2 |
+| **Cell Specification (Ah)** | 100 | 100 |
+| **Nominal Capacity (Ah)** | 200 | 200 |
+| **Nominal Energy (kWh)** | 10.24 | 10.24 |
+| **Operating Voltage Range (V)** | 44.8–58.4 | 44.8–58.4 |
+| **Recommended Charging Voltage (V)** | 56.8 | 56.8 |
+| **Recommended Discharge Cut-off Voltage (V)** | 44.8 | 44.8 |
+| **Maximum Charging Current (A)** | 100 | 100 |
+| **Maximum Discharging Current (A)** | 100 | 100 |
+| **Cycle Life** | 6,000 cycles (0.5C, 90% DOD, 25°C) | 6,000 cycles (0.5C, 90% DOD, 25°C) |
+| **Chassis Dimensions (W × D × H, mm)** | 430 × 240 × 630 | 550 × 148 × 780 |
+| **Weight (kg)** | 85 | 81.5 |
+| **Max Parallel Capacity (20 Units)** | 204.8 kWh | 204.8 kWh |
 
 ### Shared Communication, Environmental & Safety Specifications
 
-| Category | Parameter | Specification (All F01 Models) |
+| Category | Parameter | Specification (F01-51.2200 / -B) |
 | :--- | :--- | :--- |
 | **Connectivity & Expansion** | Communication Method | CAN / RS485 / Bluetooth / Wi-Fi |
 | **Connectivity & Expansion** | Number of Parallel Units | Up to 20 units |
@@ -136,11 +136,10 @@ Paired with the **Homesun Smart Energy App**, the onboard AI BMS converts live b
 
 ## Residential System Sizing Guide
 
-Match the F01 Series configuration to household energy consumption, wall space, and inverter continuous output rating:
+Match the F01 200Ah configuration to household energy consumption, wall space, and inverter continuous output rating:
 
 | Household Scenario | Recommended Setup | Nominal Energy | Max Continuous Discharge |
 | :--- | :--- | :---: | :---: |
-| **Apartment / Essential Backup** | 1 × **F01-51.2100** | **5.12 kWh** | 50A (~2.56 kW) |
 | **Family Solar Storage (Narrow Wall)** | 1 × **F01-51.2200** (430 mm wide) | **10.24 kWh** | 100A (~5.12 kW) |
 | **Family Solar Storage (Slim Walkway)** | 1 × **F01-51.2200-B** (148 mm slim) | **10.24 kWh** | 100A (~5.12 kW) |
 | **Whole-Home Backup & Night EV Charging** | 2–4 × **F01-51.2200 / -B** | **20.48 – 40.96 kWh** | 200A – 400A |
@@ -160,7 +159,7 @@ No. The F01 Series stores a comprehensive **inverter communication protocol libr
 
 **3. Can I start with one battery now and expand capacity later?**
 
-Yes. The modular parallel architecture supports **up to 20 units** on the same system—expanding from a single **5.12kWh** or **10.24kWh** pack up to **102.4kWh** (F01-51.2100) or **204.8kWh** (F01-51.2200 / -B) as household loads or EV charging needs grow.
+Yes. The modular parallel architecture supports **up to 20 units** on the same system—expanding from a single **10.24kWh** pack up to **204.8kWh** as household loads or EV charging needs grow.
 
 **4. Where can the battery be mounted, and does it generate fan noise?**
 
