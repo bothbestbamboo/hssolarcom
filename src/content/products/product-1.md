@@ -3,7 +3,7 @@ id: 1
 title: "Monofacial N-Type 580W 590W 600W144 Cell Half Cut"
 categoryIds: [1, 2]
 tags: ["Monofacial"]
-isHot: true
+isHot: false
 image: "/Uploads/images/20241202/674d6c7f6de7e.jpg"
 gallery: ["/Uploads/images/20241202/674d6c7f6de7e.jpg", "/Uploads/images/20241202/674d6c883e3d8.jpg", "/Uploads/images/20241202/674d6c88b2443.jpg", "/Uploads/images/20241202/674d6c8968d8e.jpg"]
 summary: "Homesun solar products include cell, panels, modules, inverter, mounting system. The modules combine leading TOPCon Technology, MBB and half-cell. The Higon N-type Half-cell Module can reach power output up to 595W."

@@ -3,7 +3,7 @@ id: 14
 title: "680W-705W Bifacial N-Type TOPCon Double-Glass Solar Module 132 Half-Cell HN21N-66HT"
 categoryIds: [1, 2]
 tags: ["Solar Module", "N-TOPCon", "Bifacial", "Double-Glass", "680W-705W", "132 Half-Cell"]
-isHot: false
+isHot: true
 image: "/Uploads/images/product2026/21n-66ht-1.jpg"
 gallery: ["/Uploads/images/product2026/21n-66ht-1.jpg", "/Uploads/images/product2026/21n-66ht-2.jpg", "/Uploads/images/product2026/21n-66ht-3.jpg", "/Uploads/images/product2026/21n-66ht-4.jpg"]
 summary: "High-efficiency 132 half-cell bifacial N-type TOPCon double-glass solar module delivering 680W to 705W front-side output (up to 782W BNPI) and up to 22.7% conversion efficiency, engineered for utility-scale solar farms, single-axis trackers, and large C&I projects."

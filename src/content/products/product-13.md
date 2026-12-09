@@ -3,7 +3,7 @@ id: 13
 title: "575W-600W Bifacial N-Type TOPCon Double-Glass Solar Module 144 Half-Cell HN18N-72HT"
 categoryIds: [1, 2]
 tags: ["Solar Module", "N-TOPCon", "Bifacial", "Double-Glass", "575W-600W", "144 Half-Cell"]
-isHot: false
+isHot: true
 image: "/Uploads/images/product2026/18n-72ht-1.jpg"
 gallery: ["/Uploads/images/product2026/18n-72ht-1.jpg", "/Uploads/images/product2026/18n-72ht-2.jpg", "/Uploads/images/product2026/18n-72ht-3.jpg", "/Uploads/images/product2026/18n-72ht-4.jpg"]
 summary: "High-efficiency 144 half-cell bifacial N-type TOPCon double-glass solar module delivering 575W to 600W front-side output (up to 665W BNPI) and up to 23.2% conversion efficiency, engineered for utility-scale solar farms, C&I rooftops, and demanding climates."

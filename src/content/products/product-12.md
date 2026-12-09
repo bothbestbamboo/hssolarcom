@@ -3,7 +3,7 @@ id: 12
 title: "425W-450W Bifacial HJT Double-Glass Solar Module 108 Half-Cell HS-182-B108DS"
 categoryIds: [1, 11]
 tags: ["Solar Module", "HJT", "Bifacial", "Double-Glass", "425W-450W", "108 Half-Cell"]
-isHot: false
+isHot: true
 image: "/Uploads/images/product2026/182-B108.jpg"
 gallery: ["/Uploads/images/product2026/182-B108.jpg", "/Uploads/images/product2026/182-B144-1.jpg", "/Uploads/images/product2026/182-B144-2.jpg", "/Uploads/images/product2026/182-B144-3.jpg"]
 summary: "High-efficiency 108 half-cell bifacial N-type HJT double-glass solar module delivering 425W to 450W front-side output (up to 504W BSTC) and up to 23.0% conversion efficiency, engineered as an ideal high-yield solution for residential rooftops, C&I roofs, and coastal environments."

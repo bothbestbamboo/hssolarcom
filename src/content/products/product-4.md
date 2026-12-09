@@ -3,7 +3,7 @@ id: 4
 title: "HJT 730W 740W 750W Bifacial Double Glass Half Cell"
 categoryIds: [1, 11]
 tags: ["Bifacial", "730W"]
-isHot: true
+isHot: false
 image: "/Uploads/images/20241122/67407ddcec4b8.jpg"
 gallery: ["/Uploads/images/20241122/67407ddcec4b8.jpg", "/Uploads/images/20241122/67407de9d716f.jpg", "/Uploads/images/20241122/67407de9dd8e1.jpg"]
 summary: "Homesun solar products include cell, panels, modules, inverter, mounting system. Bifacial Double Glass Half Cell Solar Panel"

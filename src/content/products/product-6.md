@@ -3,7 +3,7 @@ id: 6
 title: "Topcon N Type 430W 440W 450W Full Black Bifacial Half Cell"
 categoryIds: [1, 2]
 tags: ["Bifacial"]
-isHot: true
+isHot: false
 image: "/Uploads/images/20241124/67429b3d5c344.png"
 gallery: ["/Uploads/images/20241124/67429b3d5c344.png", "/Uploads/images/20241124/67429b443197d.png", "/Uploads/images/20241124/67429b449be09.png", "/Uploads/images/20241124/67429b44a1536.jpg"]
 summary: "Homesun solar products include cell, panels, modules, inverter, mounting system. Bifacial modules combine leading TOPCon Technology, MBB and half-cell. The Higon N-type Bifacial Half-cell Black Module can reach power output up to 450W."

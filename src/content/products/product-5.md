@@ -3,7 +3,7 @@ id: 5
 title: "TOPCon 430W 440W 450W Full Black Half Cell"
 categoryIds: [1, 2]
 tags: ["Monofacial"]
-isHot: true
+isHot: false
 image: "/Uploads/images/20241124/674293883683d.png"
 gallery: ["/Uploads/images/20241124/674293883683d.png", "/Uploads/images/20241124/6742938e8c264.jpg", "/Uploads/images/20241124/6742938e82c66.jpg", "/Uploads/images/20241124/6742938e974d1.jpg"]
 summary: "Homesun solar products include cell, panels, modules, inverter, mounting system. Modules combine leading TOPCon technology, MBB and half-cell. The Higon N-type Half-cell Black Module can reach power output up to 450W."

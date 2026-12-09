@@ -3,7 +3,7 @@ id: 2
 title: "144 Cells 550W 560W 565W Half Cell PERC Commercial"
 categoryIds: [1, 8]
 tags: ["Monofacial"]
-isHot: true
+isHot: false
 image: "/Uploads/images/20241126/67452d70985a7.png"
 gallery: ["/Uploads/images/20241126/67452d70985a7.png", "/Uploads/images/20241126/67452d7663cb7.png", "/Uploads/images/20241126/67452d76acdd8.png"]
 summary: "Homesun solar products include cell, panels, modules, inverter, mounting system. 144 Cells 550W 560W 565W Half Cell PERC Solar Panel For Commercial"
