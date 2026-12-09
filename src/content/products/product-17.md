@@ -1,7 +1,7 @@
 ---
 id: 17
 title: "51.2V 100/200Ah Wall-Mounted Home Energy Storage Battery (F01)"
-categoryIds: [2, 15]
+categoryIds: [4, 15]
 tags: ["Home Storage", "51.2V LiFePO4", "10.24kWh", "AI BMS"]
 isHot: true
 image: "/Uploads/images/product2026/512200-1.jpg"
