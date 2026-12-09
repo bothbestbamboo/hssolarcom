@@ -144,4 +144,9 @@ const { tag, products } = Astro.props;
   .hs-tag-all:hover {
     color: #1a7bb9;
   }
+  /* 将卡片左上角标签移至右上角，避免遮挡主图左上角数字 */
+  .hs-pro-media .hs-pro-badge {
+    left: auto !important;
+    right: 12px !important;
+  }
 </style>

@@ -207,7 +207,7 @@ const formatDate = (dateStr: string) => {
                       {item.data.tags && item.data.tags.length > 0 && (
                         <span class="hs-product-tag">{item.data.tags[0]}</span>
                       )}
-                                            <picture>
+                      <picture>
                         <img
                           src={item.data.image}
                           alt={item.data.title}
@@ -217,7 +217,6 @@ const formatDate = (dateStr: string) => {
                           decoding="async"
                         />
                       </picture>
-
                     </a>
                     <div class="hs-product-body">
                       <a href={`/product-detail-${item.data.id}.html`} class="hs-product-title">
@@ -1094,7 +1093,7 @@ const formatDate = (dateStr: string) => {
     box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
   }
 
-    main.hs-home .hs-product-media {
+  main.hs-home .hs-product-media {
     position: relative;
     display: block;
     width: 100%;
@@ -1122,15 +1121,16 @@ const formatDate = (dateStr: string) => {
     transition: transform 0.35s ease;
   }
 
-
   main.hs-home .hs-product-card:hover .hs-product-media img {
     transform: scale(1.05);
   }
 
+  /* 将卡片标签移至右上角，避免遮挡主图左上角数字 */
   main.hs-home .hs-product-tag {
     position: absolute;
     top: 12px;
-    left: 12px;
+    left: auto;
+    right: 12px;
     z-index: 2;
     padding: 4px 10px;
     border-radius: 999px;
