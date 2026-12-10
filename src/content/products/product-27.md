@@ -3,7 +3,7 @@ id: 27
 title: "241.2kWh 768V Outdoor Air-Cooled Energy Storage Cabinet (B04-241)"
 categoryIds: [4, 16]
 tags: ["C&I ESS Cabinet", "241.2kWh LFP", "768V 314Ah", "IP54 / C4-M"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/b04-241-1.jpg"
 gallery: ["/Uploads/images/product2026/b04-241-1.jpg", "/Uploads/images/product2026/b04-241-2.jpg", "/Uploads/images/product2026/b04-241-3.jpg", "/Uploads/images/product2026/b04-241-4.jpg"]
 summary: "High-capacity commercial and industrial outdoor all-in-one ESS cabinet integrating 15 series-connected 314Ah Grade A+ LFP modules, hybrid inverter, intelligent air cooling, and HFC-227ea fire suppression."
