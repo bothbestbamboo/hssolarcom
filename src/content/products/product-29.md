@@ -1,7 +1,7 @@
 ---
 id: 29
 title: "12V 38Ah Solar Energy Storage Gel Battery (6-CNJ-38)"
-categoryIds: [4, 15]
+categoryIds: [4, 18]
 tags: ["12V Gel Battery", "38Ah VRLA", "Solar Street Light", "-45°C to +50°C"]
 isHot: false
 image: "/Uploads/images/product2026/6-cnj-38-1.jpg"
