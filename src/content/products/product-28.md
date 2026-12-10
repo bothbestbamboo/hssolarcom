@@ -17,11 +17,11 @@ specs:
   - label: "Temp. Range"
     value: "Discharge -45°C to 50°C | Charge -20°C to 45°C"
   - label: "Size & Weight"
-    value: "166 × 125 × 175 mm | 7.3 kg | ABS Shell"
+    value: "166 × 125 × 175 mm | 7.3 kg | M6 / ABS"
   - label: "Certifications"
     value: "CE, ISO 9001, IEC 61427-2005"
 seoTitle: "12V 24Ah Solar Energy Storage Gel Battery (6-CNJ-24) -45°C to +50°C - Homesun: China Solar Supplier"
-description: "Homesun 6-CNJ-24 12V 24Ah (10hr) maintenance-free valve-regulated solar gel battery with advanced nano-gel electrolyte, 8+ year float design life, -45°C to +50°C discharge range, ≤3%/month self-discharge, flame-retardant ABS shell (166 × 125 × 175 mm, 7.3 kg), and CE / ISO 9001 / IEC 61427 compliance."
+description: "Homesun 6-CNJ-24 12V 24Ah (10hr) maintenance-free valve-regulated solar gel battery with advanced nano-gel electrolyte, 8+ year float design life, -45°C to +50°C discharge range, ≤3%/month self-discharge, M6 terminals, flame-retardant ABS shell (166 × 125 × 175 mm, 7.3 kg), and CE / ISO 9001 / IEC 61427 compliance."
 keywords: "12V 24Ah Gel Battery, Solar Energy Storage Gel Battery, 6-CNJ-24, VRLA Solar Street Light Battery, Deep Cycle 12V Gel Battery, Cold Weather Solar Battery, IEC 61427 Gel Battery, Homesun Smart Energy"
 sku: "6-CNJ-24"
 brand: "Homesun"
@@ -90,12 +90,20 @@ All electrical, thermal, charging, mechanical, and compliance values below are e
 | **Rated Voltage** | 12V |
 | **Nominal Capacity (10hr, 1.80V/Cell)** | 24Ah |
 | **Dimensions (L × W × H)** | 166 × 125 × 175 mm |
+| **Terminal Specification** | M6 Insert Terminal |
 | **Net Weight** | 7.3 kg |
 | **Designed Float Service Life** | 8+ Years |
 | **Max. Discharge Current** | 30 I₁₀A (3 min) [72A for 3 min] |
 | **Max. Charging Current** | ≤0.25 C₁₀ (≤6.0A) |
 | **Self-Discharge (25°C)** | ≤3% / month |
 | **Container / Cover Material** | Flame-Retardant ABS |
+
+### Mechanical Dimensions & M6 Terminal Drawing
+
+<div class="hs-single-media">
+  <img src="/Uploads/images/product2026/6-cnj-24-8.jpg" alt="6-CNJ-24 12V 24Ah Gel Battery Mechanical Outline Dimensions 166x125x175mm and M6 Terminal Layout" class="hs-zoomable" data-caption="6-CNJ-24 Mechanical Outline Dimensions (166 × 125 × 175 mm) &amp; M6 Terminal Layout" loading="lazy" />
+  <p class="hs-media-caption">Click to enlarge — 6-CNJ-24 front, side, and top outline dimensions (mm) with M6 terminal polarity layout.</p>
+</div>
 
 ### Charging Parameters, Temperature Ratings & Compliance
 
