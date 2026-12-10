@@ -20,7 +20,7 @@ specs:
     value: "98% (Grid-Tie) / 94% (Battery Mode)"
   - label: "Build & Safety"
     value: "420 × 350 × 110 mm / 8.0–8.9 kg / CE"
-seoTitle: "SY62 4.2kW / 6.2kW Off-Grid Solar Inverter (24V/48V) - Homesun: China Solar Supplier"
+seoTitle: "4.2kW / 6.2kW Off-Grid Solar Inverter (24V/48V) - Homesun: China Solar Supplier"
 description: "Homesun SY62 series (SY-4.2KW-24V & SY-6.2KW-48V) single-phase pure sine wave off-grid solar inverter with on/off-grid hybrid modes, 120A MPPT (60-500VDC), dual AC output, batteryless mode, 98% efficiency, and WiFi/GPRS/BMS support."
 keywords: "Off-Grid Solar Inverter, 4.2kW 24V Solar Inverter, 6.2kW 48V Solar Inverter, Hybrid Solar Inverter, 120A MPPT Inverter, SY-4.2KW-24V, SY-6.2KW-48V"
 sku: "SY62"

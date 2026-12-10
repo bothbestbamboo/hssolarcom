@@ -3,7 +3,7 @@ id: 25
 title: "64.3kWh 204.8V Outdoor Air-Cooled Energy Storage Cabinet (B04-64)"
 categoryIds: [4, 16]
 tags: ["C&I ESS Cabinet", "64.3kWh LFP", "IP55 / C4-M", "All-in-One"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/b04-64-1.jpg"
 gallery: ["/Uploads/images/product2026/b04-64-1.jpg", "/Uploads/images/product2026/b04-64-2.jpg", "/Uploads/images/product2026/b04-64-3.jpg", "/Uploads/images/product2026/b04-64-4.jpg"]
 summary: "Pre-assembled commercial and industrial all-in-one outdoor ESS cabinet integrating 314Ah Grade A+ LFP batteries, hybrid inverter, intelligent air cooling, and automatic fire suppression."

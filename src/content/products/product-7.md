@@ -20,7 +20,7 @@ specs:
     value: "98% (Grid-Tie) / 94% (Battery Mode)"
   - label: "Build & Safety"
     value: "530 × 390 × 130 mm / 14.2–14.7 kg / CE"
-seoTitle: "SY-8.2KW-48V & SY-10.2KW-48V Hybrid Solar Inverter Dual MPPT - Homesun: China Solar Supplier"
+seoTitle: "8.2KW-48V & SY-10.2KW-48V Hybrid Solar Inverter Dual MPPT - Homesun: China Solar Supplier"
 description: "Homesun SY-8.2KW-48V (8.2kW) and SY-10.2KW-48V (10.2kW) 48V single-phase on/off-grid hybrid solar inverters with dual MPPT (5400W+5400W, 90-500VDC), 160A solar charger, dual AC output, 98% efficiency, and WiFi/GPRS/BMS support."
 keywords: "Hybrid Solar Inverter, 8.2kW Solar Inverter, 10.2kW Solar Inverter, 48V On/Off Grid Inverter, Dual MPPT Inverter, SY-8.2KW-48V, SY-10.2KW-48V"
 sku: "SY-8.2KW-48V / SY-10.2KW-48V"

@@ -20,7 +20,7 @@ specs:
     value: "12VDC or 24VDC / 80A Solar, 60A AC"
   - label: "Build & Safety"
     value: "357 × 273 × 95 mm / 4.6–4.8 kg / CE"
-seoTitle: "SY-2.0KW-12V & SY-3.2KW-24V Off-Grid Solar Inverter 80A MPPT - Homesun: China Solar Supplier"
+seoTitle: "2.0KW-12V & SY-3.2KW-24V Off-Grid Solar Inverter 80A MPPT - Homesun: China Solar Supplier"
 description: "Homesun SY-2.0KW-12V (1600W/2000VA) and SY-3.2KW-24V (3000W/3200VA) off-grid pure sine wave solar inverters with built-in 80A MPPT charger (30-400VDC), 98% peak efficiency, lithium battery compatibility, and WiFi/GPRS monitoring."
 keywords: "Off-Grid Solar Inverter, 12V Solar Inverter, 24V Solar Inverter, 3000W Inverter, 1600W Inverter, 80A MPPT Inverter, SY-2.0KW-12V, SY-3.2KW-24V"
 sku: "SY-2.0KW-12V / SY-3.2KW-24V"

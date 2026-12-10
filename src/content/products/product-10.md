@@ -20,7 +20,7 @@ specs:
     value: "98% (PV to INV) / 94% (Battery to INV)"
   - label: "Build & Safety"
     value: "290 × 240 × 90 mm / 3.5–3.6 kg / CE"
-seoTitle: "SY-1.0K12 & SY-1.5K24 1.0kW / 1.5kW Off-Grid Solar Inverter - Homesun: China Solar Supplier"
+seoTitle: "1.5K24 1.0kW / 1.5kW Off-Grid Solar Inverter - Homesun: China Solar Supplier"
 description: "Homesun SY-1.0K12 (1.0kW 12V) and SY-1.5K24 (1.5kW 24V) pure sine wave off-grid solar inverters with built-in 40A MPPT charger, 80A combined charging, 10 ms transfer time, 98% peak PV efficiency, and anti-dust protection."
 keywords: "Off-Grid Solar Inverter, 1.0kW 12V Solar Inverter, 1.5kW 24V Solar Inverter, 40A MPPT Inverter, SY-1.0K12, SY-1.5K24"
 sku: "SY-1.0K12 / SY-1.5K24"
