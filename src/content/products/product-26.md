@@ -1,7 +1,7 @@
 ---
 id: 26
 title: "112.53kWh 358.4V Outdoor Air-Cooled Energy Storage Cabinet (B04-112)"
-categoryIds: [4, 15]
+categoryIds: [4, 16]
 tags: ["C&I ESS Cabinet", "112.53kWh LFP", "50kW Hybrid", "IP54 / C4-M"]
 isHot: false
 image: "/Uploads/images/product2026/b04-112-1.jpg"
