@@ -98,10 +98,13 @@
     "date": "2026-12-10 03:19:18"
   },
   {
-    "title": "P-Type vs N-Type Solar Panels: Which Fits Budget EPC Projects?",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 96,
+    "title": "P-Type vs N-Type Solar Panels: Budget EPC Engineering Analysis",
+    "slug": "news-96",
+    "image": "/Uploads/images/2026/type-vs-solar-panels-budget-epc.jpg",
+    "published": true,
+    "model": "gemini-3.8-flash",
+    "date": "2026-12-11 05:09:25"
   },
   {
     "title": "How to Choose Solar PV Cables: H1Z2Z2-K Sizing & UV Specs",
