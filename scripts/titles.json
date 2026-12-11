@@ -107,10 +107,13 @@
     "date": "2026-12-11 05:09:25"
   },
   {
-    "title": "How to Choose Solar PV Cables: H1Z2Z2-K Sizing & UV Specs",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 97,
+    "title": "Solar PV Cable Selection: H1Z2Z2-K Sizing, UV Specs & Array Matching",
+    "slug": "news-97",
+    "image": "/Uploads/images/2026/solar-pv-cable-selection-h1z2z2-sizing.jpg",
+    "published": true,
+    "model": "gemini-4-hydrogen",
+    "date": "2026-12-12 06:11:33"
   },
   {
     "title": "Solar Canopy Structures for Resorts, Walkways & Public Plazas",
