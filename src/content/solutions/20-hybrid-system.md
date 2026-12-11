@@ -7,7 +7,7 @@ tags:
   - "Peak Shaving"
 image: "/Uploads/images/solutions/hybrid-grid-system.jpg"
 gallery:
-  - "/Uploads/images/solutions/hybrid-grid-system.jpg"
+  - ["/Uploads/images/solutions/hybrid-grid-system.jpg"]
 summary: "All-in-one grid-tied solar and LiFePO4 battery storage systems delivering 98.6% max hybrid efficiency, <10 ms UPS blackout switchover, 10–30 kWh+ scalable energy storage, and smart time-of-use peak shaving."
 specs:
   - label: "System Capacity"
