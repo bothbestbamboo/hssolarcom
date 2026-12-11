@@ -6,8 +6,7 @@ tags:
   - "Standalone Solar"
   - "Battery Storage"
 image: "/Uploads/images/solutions/off-grid-system.jpg"
-gallery:
-  - ["/Uploads/images/solutions/off-grid-system.jpg"]
+gallery: ["/Uploads/images/solutions/off-grid-system.jpg"]
 summary: "100% grid-independent standalone solar power systems integrating 22.5%+ solar PV, heavy-duty off-grid inverters, 15–30 kWh+ modular LiFePO4 storage, autonomous EV charging, and PV + Battery + Generator multi-source backup."
 specs:
   - label: "Energy Independence"

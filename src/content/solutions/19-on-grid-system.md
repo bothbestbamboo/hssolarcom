@@ -6,8 +6,7 @@ tags:
   - "Grid-Tie PV"
   - "Net Metering"
 image: "/Uploads/images/solutions/on-grid-system.jpg"
-gallery:
-  - ["/Uploads/images/solutions/on-grid-system.jpg"]
+gallery: ["/Uploads/images/solutions/on-grid-system.jpg"]
 summary: "Utility-synchronized grid-tied solar power systems combining 22.5%+ N-Type solar panels, 98.6% max efficiency dual-MPPT string inverters, and bi-directional net metering to maximize daytime self-consumption and feed-in revenue."
 specs:
   - label: "System Capacity"
