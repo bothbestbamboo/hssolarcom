@@ -1,12 +1,29 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InnerBanner from '../components/InnerBanner.astro';
 import ProductSidebar from '../components/ProductSidebar.astro';
+import ProductDetailView from '../components/ProductDetailView.astro';
 import { CATEGORIES } from '../data/categories';
+
+interface ListingCardItem {
+  href: string;
+  title: string;
+  image: string;
+  tags: string[];
+  ctaLabel: string;
+}
+
+interface RelatedItem {
+  href: string;
+  title: string;
+  image: string;
+  ctaLabel?: string;
+}
 
 export async function getStaticPaths() {
   const allProducts = await getCollection('products');
+  const allSolutions = await getCollection('solutions');
 
   const sortProducts = (
     a: (typeof allProducts)[number],
@@ -15,22 +32,131 @@ export async function getStaticPaths() {
     Number(Boolean(b.data.isHot)) - Number(Boolean(a.data.isHot)) ||
     b.data.id - a.data.id;
 
+  const sortedAllProducts = [...allProducts].sort(sortProducts);
+
+  // 为 5 个系统方案单页智能匹配推荐的配套核心设备
+  const preferredCatBySolution: Record<number, number[]> = {
+    19: [12, 2, 11, 1], // On Grid System -> Grid Tie Inverter + Solar Module
+    20: [13, 15, 16, 4], // Hybrid System -> Hybrid Inverter + BESS
+    21: [14, 10, 18, 4], // Off Grid System -> Off Grid Inverter + Off Grid Panel + Battery
+    22: [2, 11, 1, 7], // Roof Mounting -> PV Modules + Accessories
+    23: [2, 11, 1, 7], // Ground Mounting -> PV Modules + Accessories
+  };
+
+  function pickRelatedEquipment(
+    sol: (typeof allSolutions)[number]
+  ): RelatedItem[] {
+    const chosen: (typeof allProducts)[number][] = [];
+    const seen = new Set<number>();
+
+    const pushItem = (p: (typeof allProducts)[number] | undefined) => {
+      if (!p || seen.has(p.data.id)) return;
+      seen.add(p.data.id);
+      chosen.push(p);
+    };
+
+    // 1. 优先使用 Markdown 中手动指定的 relatedProductIds
+    if (sol.data.relatedProductIds?.length) {
+      for (const pid of sol.data.relatedProductIds) {
+        pushItem(allProducts.find((p) => p.data.id === pid));
+      }
+    }
+
+    // 2. 不足 4 个时按方案关联品类智能补齐
+    const prefCats = preferredCatBySolution[sol.data.categoryId] || [];
+    for (const cid of prefCats) {
+      if (chosen.length >= 4) break;
+      const matches = sortedAllProducts.filter((p) =>
+        p.data.categoryIds.includes(cid)
+      );
+      for (const m of matches) {
+        if (chosen.length >= 4) break;
+        pushItem(m);
+      }
+    }
+
+    // 3. 兜底用热门产品补齐到 4 个
+    for (const p of sortedAllProducts) {
+      if (chosen.length >= 4) break;
+      pushItem(p);
+    }
+
+    return chosen.slice(0, 4).map((p) => ({
+      href: `/product-detail-${p.data.id}.html`,
+      title: p.data.title,
+      image: p.data.image,
+      ctaLabel: 'View Specs',
+    }));
+  }
+
   return CATEGORIES.map((cat) => {
-    const subCategories = CATEGORIES.filter((c) => c.parentId === cat.id && !c.hidden);
+    const subCategories = CATEGORIES.filter(
+      (c) => c.parentId === cat.id && !c.hidden
+    );
     const childIds = subCategories.map((c) => c.id);
     const matchIds = [cat.id, ...childIds];
 
+    const parentCat = cat.parentId
+      ? CATEGORIES.find((c) => c.id === cat.parentId)
+      : undefined;
+
+    // 检测当前分类是否配置了单页文档（如 ID 19~23）
+    const matchedSolution = allSolutions.find(
+      (s) => s.data.categoryId === cat.id
+    );
+
+    if (matchedSolution) {
+      return {
+        params: { id: String(cat.id) },
+        props: {
+          cat,
+          parentCat,
+          subCategories,
+          solution: matchedSolution,
+          relatedItems: pickRelatedEquipment(matchedSolution),
+          listingItems: [] as ListingCardItem[],
+          availableTags: [] as { label: string; count: number }[],
+        },
+      };
+    }
+
+    // 普通分类：汇总对应子分类的单页卡片（解决父分类 Solar Solution / Mounting System 空列表问题）
+    const childSolutionCards: ListingCardItem[] = childIds
+      .map((cid) => allSolutions.find((s) => s.data.categoryId === cid))
+      .filter((s): s is (typeof allSolutions)[number] => Boolean(s))
+      .map((s) => ({
+        href: `/category-${s.data.categoryId}.html`,
+        title: s.data.title,
+        image: s.data.image,
+        tags: s.data.tags || [],
+        ctaLabel: 'View Solution',
+      }));
+
+    // 汇总普通产品卡片
     const filteredProducts =
       cat.id === 31
-        ? [...allProducts].sort(sortProducts)
-        : allProducts
-            .filter((p) => p.data.categoryIds.some((cid: number) => matchIds.includes(cid)))
-            .sort(sortProducts);
+        ? sortedAllProducts
+        : sortedAllProducts.filter((p) =>
+            p.data.categoryIds.some((cid: number) => matchIds.includes(cid))
+          );
+
+    const productCards: ListingCardItem[] = filteredProducts.map((p) => ({
+      href: `/product-detail-${p.data.id}.html`,
+      title: p.data.title,
+      image: p.data.image,
+      tags: p.data.tags || [],
+      ctaLabel: 'View Specs & Quote',
+    }));
+
+    const listingItems: ListingCardItem[] = [
+      ...childSolutionCards,
+      ...productCards,
+    ];
 
     // 提取当前分类下的高频标签用于原地快筛
     const tagMap = new Map<string, { label: string; count: number }>();
-    for (const item of filteredProducts) {
-      for (const rawTag of item.data.tags || []) {
+    for (const item of listingItems) {
+      for (const rawTag of item.tags) {
         const label = String(rawTag).trim();
         if (!label) continue;
         const key = label.toLowerCase();
@@ -46,37 +172,140 @@ export async function getStaticPaths() {
       .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
       .slice(0, 12);
 
-    const parentCat = cat.parentId
-      ? CATEGORIES.find((c) => c.id === cat.parentId)
-      : undefined;
-
     return {
       params: { id: String(cat.id) },
-      props: { cat, parentCat, subCategories, products: filteredProducts, availableTags },
+      props: {
+        cat,
+        parentCat,
+        subCategories,
+        solution: undefined,
+        relatedItems: [] as RelatedItem[],
+        listingItems,
+        availableTags,
+      },
     };
   });
 }
 
-const { cat, parentCat, subCategories, products, availableTags } = Astro.props;
+const {
+  cat,
+  parentCat,
+  subCategories,
+  solution,
+  relatedItems,
+  listingItems,
+  availableTags,
+} = Astro.props;
+
+const renderedSolution = solution ? await render(solution) : null;
+const SolutionContent = renderedSolution?.Content;
 
 const breadcrumbs =
   cat.id === 31
     ? [{ label: 'All Products' }]
     : [
         { label: 'Products', href: '/category.html' },
-        ...(parentCat ? [{ label: parentCat.name, href: `/category-${parentCat.id}.html` }] : []),
+        ...(parentCat
+          ? [{ label: parentCat.name, href: `/category-${parentCat.id}.html` }]
+          : []),
         { label: cat.name },
       ];
+
+// 单页模式下的 Schema.org JSON-LD（支持星级评价富媒体展示）
+const siteOrigin = Astro.site ? Astro.site.origin : 'https://www.hssolar.com';
+const toAbsUrl = (path: string) =>
+  path.startsWith('http')
+    ? path
+    : `${siteOrigin}${path.startsWith('/') ? path : `/${path}`}`;
+
+let solutionSchema: Record<string, unknown> | null = null;
+if (solution) {
+  const solGallery = solution.data.gallery?.length
+    ? solution.data.gallery
+    : [solution.data.image];
+  const solReviews = solution.data.reviews || [];
+  const solReviewCount = solReviews.length;
+  const solAvgRating =
+    solReviewCount > 0
+      ? (
+          solReviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) /
+          solReviewCount
+        ).toFixed(1)
+      : null;
+
+  solutionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: solution.data.title,
+    url: `${siteOrigin}/category-${cat.id}.html`,
+    image: solGallery.map(toAbsUrl),
+    description:
+      solution.data.description || solution.data.summary || solution.data.title,
+    ...(solution.data.sku ? { sku: solution.data.sku } : {}),
+    brand: {
+      '@type': 'Brand',
+      name: solution.data.brand || 'Homesun',
+    },
+  };
+
+  if (solReviewCount > 0 && solAvgRating) {
+    solutionSchema.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: solAvgRating,
+      reviewCount: String(solReviewCount),
+      bestRating: '5',
+      worstRating: '1',
+    };
+    solutionSchema.review = solReviews.map((r) => ({
+      '@type': 'Review',
+      author: {
+        '@type': 'Person',
+        name: r.author,
+      },
+      datePublished: r.date,
+      reviewBody: r.content,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: String(r.rating),
+        bestRating: '5',
+        worstRating: '1',
+      },
+    }));
+  }
+}
+
+const pageTitle = solution
+  ? solution.data.seoTitle || `${solution.data.title} - Homesun Solar`
+  : cat.seoTitle || `${cat.name} - Homesun Solar`;
+
+const pageDescription = solution
+  ? solution.data.description || solution.data.summary || solution.data.title
+  : cat.description ||
+    `${cat.name} supplied directly from Homesun Solar China factory.`;
+
+const pageKeywords = solution
+  ? solution.data.keywords || solution.data.tags?.join(', ')
+  : undefined;
 ---
 
 <BaseLayout
-  title={cat.seoTitle || `${cat.name} - Homesun Solar`}
-  description={cat.description || `${cat.name} supplied directly from Homesun Solar China factory.`}
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
 >
+  {solutionSchema && (
+    <script
+      type="application/ld+json"
+      slot="head"
+      set:html={JSON.stringify(solutionSchema)}
+    />
+  )}
+
   <InnerBanner
-    title={cat.name}
-    subtitle={cat.description}
+    title={solution && parentCat ? parentCat.name : cat.name}
+    subtitle={solution ? undefined : cat.description}
     bannerImg={cat.bannerImg || '/Public/theme/default/picture/product.jpg'}
+    isDetail={Boolean(solution)}
     breadcrumbs={breadcrumbs}
   />
 
@@ -85,125 +314,146 @@ const breadcrumbs =
       <!-- 左侧产品分类 -->
       <ProductSidebar activeCategoryId={cat.id === 31 ? undefined : cat.id} />
 
-      <!-- 右侧产品网格 -->
-      <div class="hs-main-col">
-        {(subCategories.length > 0 || availableTags.length > 0) && (
-          <div class="hs-filter-panel">
-            {subCategories.length > 0 && (
-              <div class="hs-filter-row" aria-label="Subcategories">
-                <span class="hs-subcat-label">Subcategories:</span>
-                {subCategories.map((sub) => (
-                  <a href={`/category-${sub.id}.html`} class="hs-subcat-pill">
-                    {sub.name}
-                  </a>
-                ))}
-              </div>
-            )}
-
-            {availableTags.length > 0 && (
-              <div class="hs-filter-row hs-tag-filter-row" aria-label="Filter by tag">
-                <span class="hs-subcat-label">Filter by Tag:</span>
-                <button type="button" class="hs-tag-btn is-active" data-filter-tag="all">
-                  All ({products.length})
-                </button>
-                {availableTags.map((t) => (
-                  <button
-                    type="button"
-                    class="hs-tag-btn"
-                    data-filter-tag={t.label.toLowerCase()}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {products.length > 0 ? (
-          <div class="hs-pro-grid" id="cat-product-grid">
-            {products.map((item) => (
-              <article
-                class="hs-pro-card"
-                data-tag-list={JSON.stringify(
-                  (item.data.tags || []).map((t: string) => String(t).trim().toLowerCase())
-                )}
-              >
-                <a href={`/product-detail-${item.data.id}.html`} class="hs-pro-media">
-                  {item.data.tags && item.data.tags.length > 0 && (
-                    <span class="hs-pro-badge">{item.data.tags[0]}</span>
-                  )}
-                  <picture>
-                    <img
-                      src={item.data.image}
-                      alt={item.data.title}
-                      width="800"
-                      height="600"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
-                </a>
-                <div class="hs-pro-body">
-                  <a href={`/product-detail-${item.data.id}.html`} class="hs-pro-title">
-                    {item.data.title}
-                  </a>
-                  <a href={`/product-detail-${item.data.id}.html`} class="hs-pro-cta">
-                    View Specs &amp; Quote <span>→</span>
-                  </a>
+      {solution && SolutionContent ? (
+        <!-- 单页模式：复用产品详情页完整布局 -->
+        <ProductDetailView
+          mode="solution"
+          title={solution.data.title}
+          image={solution.data.image}
+          gallery={solution.data.gallery}
+          summary={solution.data.summary}
+          specs={solution.data.specs}
+          tags={solution.data.tags}
+          datasheet={solution.data.datasheet}
+          highlights={solution.data.highlights}
+          reviews={solution.data.reviews}
+          relatedItems={relatedItems}
+        >
+          <SolutionContent />
+        </ProductDetailView>
+      ) : (
+        <!-- 普通分类模式：子分类胶囊 + 标签快筛 + 卡片网格 -->
+        <div class="hs-main-col">
+          {(subCategories.length > 0 || availableTags.length > 0) && (
+            <div class="hs-filter-panel">
+              {subCategories.length > 0 && (
+                <div class="hs-filter-row" aria-label="Subcategories">
+                  <span class="hs-subcat-label">Subcategories:</span>
+                  {subCategories.map((sub) => (
+                    <a href={`/category-${sub.id}.html`} class="hs-subcat-pill">
+                      {sub.name}
+                    </a>
+                  ))}
                 </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div class="hs-empty-box">
-            No products listed in this category yet.{' '}
-            <a href="/contact-us.html" style="color: #2596d1; font-weight: 600;">Contact us</a>{' '}
-            for the latest factory catalog.
-          </div>
-        )}
-      </div>
+              )}
+
+              {availableTags.length > 0 && (
+                <div class="hs-filter-row hs-tag-filter-row" aria-label="Filter by tag">
+                  <span class="hs-subcat-label">Filter by Tag:</span>
+                  <button type="button" class="hs-tag-btn is-active" data-filter-tag="all">
+                    All ({listingItems.length})
+                  </button>
+                  {availableTags.map((t) => (
+                    <button
+                      type="button"
+                      class="hs-tag-btn"
+                      data-filter-tag={t.label.toLowerCase()}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {listingItems.length > 0 ? (
+            <div class="hs-pro-grid" id="cat-product-grid">
+              {listingItems.map((item) => (
+                <article
+                  class="hs-pro-card"
+                  data-tag-list={JSON.stringify(
+                    item.tags.map((t: string) => String(t).trim().toLowerCase())
+                  )}
+                >
+                  <a href={item.href} class="hs-pro-media">
+                    {item.tags.length > 0 && (
+                      <span class="hs-pro-badge">{item.tags[0]}</span>
+                    )}
+                    <picture>
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </a>
+                  <div class="hs-pro-body">
+                    <a href={item.href} class="hs-pro-title">
+                      {item.title}
+                    </a>
+                    <a href={item.href} class="hs-pro-cta">
+                      {item.ctaLabel} <span>→</span>
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div class="hs-empty-box">
+              No products listed in this category yet.{' '}
+              <a href="/contact-us.html" style="color: #2596d1; font-weight: 600;">Contact us</a>{' '}
+              for the latest factory catalog.
+            </div>
+          )}
+        </div>
+      )}
     </div>
   </section>
 
-  <script is:inline>
-    (function () {
-      const buttons = document.querySelectorAll('.hs-tag-btn[data-filter-tag]');
-      const cards = document.querySelectorAll('#cat-product-grid .hs-pro-card');
-      if (!buttons.length || !cards.length) return;
+  {!solution && (
+    <script is:inline>
+      (function () {
+        const buttons = document.querySelectorAll('.hs-tag-btn[data-filter-tag]');
+        const cards = document.querySelectorAll('#cat-product-grid .hs-pro-card');
+        if (!buttons.length || !cards.length) return;
 
-      function applyFilter(selectedTag) {
+        function applyFilter(selectedTag) {
+          buttons.forEach((btn) => {
+            btn.classList.toggle(
+              'is-active',
+              btn.getAttribute('data-filter-tag') === selectedTag
+            );
+          });
+
+          cards.forEach((card) => {
+            if (selectedTag === 'all') {
+              card.style.display = '';
+              return;
+            }
+            let list = [];
+            try {
+              list = JSON.parse(card.getAttribute('data-tag-list') || '[]');
+            } catch (_) {
+              list = [];
+            }
+            card.style.display = list.includes(selectedTag) ? '' : 'none';
+          });
+        }
+
         buttons.forEach((btn) => {
-          btn.classList.toggle(
-            'is-active',
-            btn.getAttribute('data-filter-tag') === selectedTag
-          );
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-filter-tag') || 'all';
+            const alreadyActive = btn.classList.contains('is-active') && target !== 'all';
+            applyFilter(alreadyActive ? 'all' : target);
+          });
         });
-
-        cards.forEach((card) => {
-          if (selectedTag === 'all') {
-            card.style.display = '';
-            return;
-          }
-          let list = [];
-          try {
-            list = JSON.parse(card.getAttribute('data-tag-list') || '[]');
-          } catch (_) {
-            list = [];
-          }
-          card.style.display = list.includes(selectedTag) ? '' : 'none';
-        });
-      }
-
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-filter-tag') || 'all';
-          const alreadyActive = btn.classList.contains('is-active') && target !== 'all';
-          applyFilter(alreadyActive ? 'all' : target);
-        });
-      });
-    })();
-  </script>
+      })();
+    </script>
+  )}
 </BaseLayout>
 
 <style>
