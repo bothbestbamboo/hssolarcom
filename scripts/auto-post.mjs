@@ -379,7 +379,8 @@ STRICT CONTENT & GEO REQUIREMENTS:
    - Plan a logical outline internally before writing, then output ONLY the finished article body. Do NOT include the outline in your output.
 3. Clean Formatting:
    - Strictly NO citations or reference markers anywhere in the text (no [1], [2], footnotes, or source tags).
-   - Do NOT put an H1 heading (# Title) in the Markdown body; start sections with H2 (##) and H3 (###) only.
+   - Do NOT put an H1 heading (# Title) anywhere in the Markdown body.
+   - Do NOT start the first line of the Markdown body with an H2 heading (##); always begin the body with an introductory/answer-first paragraph before introducing the first H2 (##) section, and use H2 (##) and H3 (###) for subsequent sections.
    - Do NOT include mathematical equations or formulas in the content.
 4. Natural Human Engineering Tone (Zero AI Clichés):
    - Write with crisp, authoritative, natural engineering prose, varied sentence rhythm, concrete technical details, and high information density.
@@ -404,7 +405,7 @@ Return ONLY a valid JSON object (no markdown fences, no commentary outside JSON)
   "description": "Concise 2-sentence SEO description",
   "keywords": "Core SEO keyword phrase",
   "imagePrompt": "Detailed English 16:9 cover image prompt...",
-  "content": "Full ~1500-word Markdown article body using ## and ### headings, Markdown tables, and clean paragraphs without H1 or citations."
+  "content": "Full ~1500-word Markdown article body starting with an introductory paragraph (NOT an H2 heading), followed by ## and ### headings, Markdown tables, and clean paragraphs without H1 or citations."
 }`;
 }
 

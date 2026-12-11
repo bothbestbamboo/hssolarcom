@@ -10,9 +10,11 @@ description: "N-type TOPCon modules lower total balance-of-system CapEx and LCOE
 keywords: "P-type vs N-type solar panels budget EPC"
 ---
 
-## Direct Engineering Verdict: Capital Expenditure vs Levelized Cost
 
 ![P-Type vs N-Type Solar Panels: Budget EPC Engineering Analysis](/Uploads/images/2026/type-vs-solar-panels-budget-epc.jpg)
+
+
+## Direct Engineering Verdict: Capital Expenditure vs Levelized Cost
 
 For budget-driven engineering, procurement, and construction (EPC) contractors, N-type Tunnel Oxide Passivated Contact (TOPCon) modules have officially replaced P-type Passivated Emitter and Rear Cell (PERC) modules as the lower-cost design choice. While legacy P-type PERC modules may occasionally present a procurement discount of 0.3 to 0.5 cents per watt on factory invoices, that initial saving is immediately wiped out during site construction.
 
