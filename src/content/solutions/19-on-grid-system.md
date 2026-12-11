@@ -5,7 +5,6 @@ tags:
   - "On Grid System"
   - "Grid-Tie PV"
   - "Net Metering"
-  - "Turnkey Solution"
 image: "/Uploads/images/solutions/on-grid-system.jpg"
 gallery:
   - "/Uploads/images/solutions/on-grid-system.jpg"

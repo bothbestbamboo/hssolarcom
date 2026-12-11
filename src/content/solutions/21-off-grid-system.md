@@ -5,7 +5,6 @@ tags:
   - "Off Grid System"
   - "Standalone Solar"
   - "Battery Storage"
-  - "Multi-Source Backup"
 image: "/Uploads/images/solutions/off-grid-system.jpg"
 gallery:
   - "/Uploads/images/solutions/off-grid-system.jpg"

@@ -5,7 +5,6 @@ tags:
   - "Hybrid System"
   - "Solar + BESS"
   - "Peak Shaving"
-  - "UPS Backup"
 image: "/Uploads/images/solutions/hybrid-grid-system.jpg"
 gallery:
   - "/Uploads/images/solutions/hybrid-grid-system.jpg"
