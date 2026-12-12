@@ -116,10 +116,13 @@
     "date": "2026-12-12 06:11:33"
   },
   {
-    "title": "Solar Canopy Structures for Resorts, Walkways & Public Plazas",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 98,
+    "title": "Solar Canopy Structures for Resorts, Walkways & Public Plazas: Architectural Engineering and PV Integration",
+    "slug": "news-98",
+    "image": "/Uploads/images/2026/solar-canopy-structures-resorts-walkways-public.jpg",
+    "published": true,
+    "model": "gemini-3.8-flash",
+    "date": "2026-12-13 05:01:54"
   },
   {
     "title": "10 Solar Inverter Installation Mistakes and How to Avoid Them",
