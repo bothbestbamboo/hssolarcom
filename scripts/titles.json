@@ -134,10 +134,13 @@
     "date": "2026-12-13 20:04:26"
   },
   {
-    "title": "Shingled PV Modules Explained: Shading Performance & Durability",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 100,
+    "title": "Shingled PV Modules Explained: Shading Performance, Durability & B2B Specs",
+    "slug": "news-100",
+    "image": "/Uploads/images/2026/shingled-pv-modules-explained-shading-performance.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-14 01:11:53"
   },
   {
     "title": "LONGi Solar Panels Guide: Hi-MO Technology & Project Fit",
