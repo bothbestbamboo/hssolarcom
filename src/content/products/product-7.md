@@ -5,7 +5,7 @@ categoryIds: [3, 13]
 tags: ["Hybrid", "Solar Inverter", "8.2kW", "10.2kW", "48V", "MPPT"]
 isHot: false
 image: "/Uploads/images/product2026/sy102-0.jpg"
-gallery: ["/Uploads/images/product2026/sy102-1.jpg", "/Uploads/images/product2026/sy102-2.jpg", "/Uploads/images/product2026/sy102-3.jpg", "/Uploads/images/product2026/sy102-4.jpg"]
+gallery: ["/Uploads/images/product2026/sy102-0.jpg", "/Uploads/images/product2026/sy102-2.jpg", "/Uploads/images/product2026/sy102-3.jpg", "/Uploads/images/product2026/sy102-4.jpg"]
 summary: "High-capacity single-phase pure sine wave hybrid solar inverters available in 8.2kW and 10.2kW 48V configurations, engineered for residential solar storage, commercial backup, and off-grid power systems with dual MPPT, dual AC load outputs, and batteryless operation."
 specs:
   - label: "Models & Phase"

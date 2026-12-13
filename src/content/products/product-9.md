@@ -5,7 +5,7 @@ categoryIds: [3, 13]
 tags: ["Off-Grid", "Hybrid", "Solar Inverter", "4.2kW", "6.2kW", "MPPT"]
 isHot: false
 image: "/Uploads/images/product2026/62-0.jpg"
-gallery: ["/Uploads/images/product2026/62-1.jpg", "/Uploads/images/product2026/62-2.jpg", "/Uploads/images/product2026/62-3.jpg", "/Uploads/images/product2026/62-4.jpg"]
+gallery: ["/Uploads/images/product2026/62-0.jpg", "/Uploads/images/product2026/62-2.jpg", "/Uploads/images/product2026/62-3.jpg", "/Uploads/images/product2026/62-4.jpg"]
 summary: "Single-phase pure sine wave off-grid solar inverter available in 4.2kW (24V) and 6.2kW (48V) models, featuring on/off-grid hybrid operation, a 120A MPPT solar charger, dual AC load output, and batteryless capability."
 specs:
   - label: "Models & Phase"

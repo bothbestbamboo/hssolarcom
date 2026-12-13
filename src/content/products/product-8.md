@@ -5,7 +5,7 @@ categoryIds: [3, 14]
 tags: ["Off-Grid", "Solar Inverter", "12V", "24V", "MPPT"]
 isHot: false
 image: "/Uploads/images/product2026/32-0.jpg"
-gallery: ["/Uploads/images/product2026/32-1.jpg", "/Uploads/images/product2026/32-2.jpg", "/Uploads/images/product2026/32-3.jpg", "/Uploads/images/product2026/32-4.jpg"]
+gallery: ["/Uploads/images/product2026/32-0.jpg", "/Uploads/images/product2026/32-2.jpg", "/Uploads/images/product2026/32-3.jpg", "/Uploads/images/product2026/32-4.jpg"]
 summary: "Compact 12V and 24V single-phase pure sine wave off-grid solar inverters delivering 1,600W (2,000VA) or 3,000W (3,200VA) rated output, 80A MPPT solar charging, 30–400VDC PV input range, and 10 ms UPS transfer for residential backup and off-grid solar systems."
 specs:
   - label: "Models & Phase"

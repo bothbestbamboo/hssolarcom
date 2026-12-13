@@ -125,10 +125,13 @@
     "date": "2026-12-13 05:01:54"
   },
   {
-    "title": "10 Solar Inverter Installation Mistakes and How to Avoid Them",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 99,
+    "title": "Solar Inverter Installation Mistakes: 10 Critical Errors and How to Avoid Them",
+    "slug": "news-99",
+    "image": "/Uploads/images/2026/solar-inverter-installation-mistakes-10-critical.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-13 20:04:26"
   },
   {
     "title": "Shingled PV Modules Explained: Shading Performance & Durability",

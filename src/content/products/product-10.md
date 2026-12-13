@@ -5,7 +5,7 @@ categoryIds: [3, 13]
 tags: ["Off-Grid", "Solar Inverter", "1.0kW", "1.5kW", "12V", "24V", "MPPT"]
 isHot: false
 image: "/Uploads/images/product2026/10-0.jpg"
-gallery: ["/Uploads/images/product2026/10-1.jpg", "/Uploads/images/product2026/10-2.jpg", "/Uploads/images/product2026/10-3.jpg", "/Uploads/images/product2026/10-4.jpg"]
+gallery: ["/Uploads/images/product2026/10-0.jpg", "/Uploads/images/product2026/10-2.jpg", "/Uploads/images/product2026/10-3.jpg", "/Uploads/images/product2026/10-4.jpg"]
 summary: "Compact pure sine wave off-grid solar inverter series available in 1.0kW (12V) and 1.5kW (24V) models, featuring a built-in 40A MPPT solar charger, 10 ms transfer time, solar-first load priority, and an anti-dust kit for reliable residential and small off-grid power."
 specs:
   - label: "Models & Phase"
