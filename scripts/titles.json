@@ -143,10 +143,13 @@
     "date": "2026-12-14 01:11:53"
   },
   {
-    "title": "LONGi Solar Panels Guide: Hi-MO Technology & Project Fit",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 101,
+    "title": "LONGi Solar Panels: Hi-MO Technology Specs & Project Fit",
+    "slug": "news-101",
+    "image": "/Uploads/images/2026/longi-solar-panels-hi-mo-technology.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-15 07:20:50"
   },
   {
     "title": "DC Surge Protection Devices (SPD): Type 1 vs Type 2 for PV",
