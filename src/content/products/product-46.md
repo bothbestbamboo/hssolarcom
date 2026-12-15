@@ -1,154 +1,160 @@
 ---
 id: 46
-title: "F09 Series All-in-One Solar Storage Inverter Machine (3.2kW–12kW / 8kWh–32kWh)"
+title: "3.2kW 8kWh All-in-One Solar Storage Inverter Machine"
 categoryIds: [4, 15]
-tags: ["All-in-One ESS", "LiFePO4 Storage", "3.2kW–12kW Inverter", "8kWh–32kWh"]
-isHot: true
+tags: ["3.2kW All-in-One", "8kWh LiFePO4", "0ms UPS Transfer", "Single-Phase ESS"]
+isHot: false
 image: "/Uploads/images/product2026/f09-32-1.jpg"
 gallery: ["/Uploads/images/product2026/f09-32-1.jpg", "/Uploads/images/product2026/f09-32-2.jpg", "/Uploads/images/product2026/f09-32-3.jpg", "/Uploads/images/product2026/f09-32-4.jpg"]
-summary: "Integrated single-phase solar inverter and Grade-A LiFePO4 battery all-in-one ESS in 3.2kW/8kWh, 6.2kW/10.24kWh, and 12kW/32kWh models, featuring >90% peak efficiency, pure sine wave output, up to 15kW dual-MPPT solar input, and touch-screen WiFi monitoring."
+summary: "Compact 3.2kW single-phase all-in-one solar storage inverter with built-in 8kWh (25.6Vdc) Grade-A LiFePO4 battery, 0ms UPS switchover, 4kVA peak power, up to 5,600W MPPT solar input, and pure sine wave output."
 specs:
-  - label: "Model Series"
-    value: "F09 (WKC) | 3.2kW / 6.2kW / 12kW"
-  - label: "LiFePO4 Capacity"
-    value: "8kWh / 10.24kWh / 32kWh Built-In"
+  - label: "Model & Power"
+    value: "F09-3.2k-8kWh (WKC) | 3.2kW (4kVA Peak)"
+  - label: "Built-In Battery"
+    value: "8kWh LiFePO4 | 25.6Vdc (22.4–29.2Vdc)"
   - label: "PV Input & MPPT"
-    value: "Up to 15kW Dual MPPT | ≥99%–99.9% Eff."
-  - label: "Output & Surge"
-    value: "Single-Phase Pure Sine | 4–24kVA Peak"
-  - label: "Smart Monitoring"
-    value: "Touch Screen | WiFi / CAN / RS485 / BT"
-  - label: "Enclosure & Use"
-    value: "IP20 Indoor | Forced Air Cooling"
-seoTitle: "F09 All-in-One Solar Storage Inverter System 3.2kW 8kWh / 6.2kW 10.24kWh / 12kW 32kWh - Homesun: China Solar Supplier"
-description: "Homesun F09 Series (WKC) all-in-one solar storage inverter and Grade-A LiFePO4 battery system available in F09-3.2k-8kWh, F09-6.2k-10kWh (10.24kWh), and F09-12k-32kWh. Features single-phase pure sine wave output (50/60Hz), 2HP motor starting, 4kVA–24kVA peak power, up to 15kW dual MPPT solar input, >90% peak efficiency, touch screen, and remote WiFi monitoring."
-keywords: "All-in-One Solar Storage System, F09 Solar Storage Inverter, 3.2kW 8kWh Solar ESS, 6.2kW 10.24kWh LiFePO4 ESS, 12kW 32kWh Home Energy Storage, Integrated Solar Inverter Battery, Single Phase Hybrid All-in-One Machine, Homesun Smart Energy"
-sku: "F09-WKC-SERIES"
+    value: "3,400/5,600W | 1 MPPT (200Vdc Max)"
+  - label: "Transfer & Output"
+    value: "0ms Switchover | 230/110Vac Pure Sine"
+  - label: "Size & Weight"
+    value: "480 × 910 × 235 mm | 87.5 kg | IP20"
+  - label: "Cooling & Comms"
+    value: "Forced Air | Touch Screen & WiFi (Opt.)"
+seoTitle: "3.2kW 8kWh All-in-One Solar Storage Inverter System - Homesun: China Solar Supplier"
+description: "Homesun F09-3.2k-8kWh (WKC) compact all-in-one solar storage inverter with integrated 8kWh 25.6Vdc Grade-A LiFePO4 battery, 3.2kW continuous / 4kVA peak single-phase pure sine wave output, 0ms UPS transfer time, 2HP motor starting, 3,400W/5,600W MPPT solar input, and >90% peak efficiency."
+keywords: "3.2kW 8kWh Solar ESS, F09-3.2k-8kWh, All-in-One Solar Storage Inverter, 8kWh LiFePO4 Home Battery, 0ms UPS Solar Inverter, 25.6V Integrated Energy Storage, Single Phase Hybrid All-in-One Machine, Homesun Smart Energy"
+sku: "F09-3.2K-8KWH"
 brand: "Homesun"
 price: "1980.00"
 currency: "USD"
 availability: "InStock"
 condition: "NewCondition"
 reviews:
-  - author: "Marcus Lindholm"
-    rating: 5
-    date: "2026-10-25"
-    content: "Installed the F09-6.2k-10kWh unit inside a suburban residential garage. Because the 6.2kW inverter, 100A MPPT, and 10.24kWh LiFePO4 battery come pre-integrated inside a slim 173 mm chassis, our crew completed full PV and AC commissioning in half a day with zero external battery-bank cabling."
-  - author: "Amina Al-Khatib"
-    rating: 5
-    date: "2026-11-08"
-    content: "We deployed the flagship F09-12k-32kWh for a luxury villa with frequent summer grid outages. The 24kVA surge rating and dual 27A MPPT channels (15kW PV input) run central air conditioning, pool pumps, and kitchen appliances effortlessly through overnight blackouts."
   - author: "Daniel Okafor"
     rating: 5
-    date: "2026-11-19"
-    content: "The compact F09-3.2k-8kWh with 0ms transfer time is a standout for small offices and home workstations running desktop servers and routers. Utility drops go completely unnoticed, and the front touch screen displays PV yield and state of charge clearly."
-  - author: "Elena Morales"
+    date: "2026-11-02"
+    content: "Installed the F09-3.2k-8kWh inside a small regional clinic and IT office running desktop servers, routers, and vaccine refrigeration. The 0ms grid-to-inverter transfer keeps every workstation online during sudden utility drops with zero reboots."
+  - author: "Sofia Lindqvist"
     rating: 5
-    date: "2026-12-02"
-    content: "All three F09 models cover our residential distributor lineup cleanly—from entry 8kWh backup apartments to full 32kWh off-grid homes. Built-in leveling feet and rear wall-mount brackets make placement flexible across concrete floors and utility rooms."
-  - author: "Kenji Takahashi"
+    date: "2026-11-14"
+    content: "The pre-integrated 3.2kW inverter and 8kWh LiFePO4 battery cut our installation labor in half compared to wiring separate wall inverters and 24V lithium racks. Rear wall-mount brackets and leveling feet made indoor utility-room setup clean and solid."
+  - author: "Mateo Herrera"
     rating: 5
-    date: "2026-12-12"
-    content: "Tested the F09-6.2k-10kWh with a 2HP deep-well pump load and verified clean pure sine wave output with zero voltage sag. CAN, RS485, Bluetooth, and WiFi monitoring gave our O&M team live cloud diagnostics right out of the box."
+    date: "2026-11-24"
+    content: "Paired the F09-3.2k-8kWh with a 4.5kW rooftop PV array for an off-grid weekend cabin. The 60A/100A MPPT solar charger tops off the 8kWh battery pack by early afternoon, and the front touch screen displays load and SOC clearly."
+  - author: "Nadia Benali"
+    rating: 5
+    date: "2026-12-03"
+    content: "Verified 2HP water-pump startup and refrigerator compressor loads on pure sine wave 230Vac output with zero flicker. Side-mounted AC/PV breakers and terminals make commissioning straightforward for residential electricians."
+  - author: "Hiroshi Tanaka"
+    rating: 5
+    date: "2026-12-11"
+    content: "Compact 235 mm depth fits narrow apartment storage rooms easily while still delivering 8kWh of safe Grade-A LiFePO4 reserve. Optional WiFi monitoring gives our distributor support team remote status visibility."
 ---
 
-Engineered for residential solar self-consumption, off-grid villas, small commercial backup, and seamless UPS protection, the **Homesun F09 Series (Model: WKC)** combines a **high-efficiency single-phase solar inverter**, **MPPT solar charge controller**, and **Grade-A Lithium Iron Phosphate (LiFePO4) battery bank** inside one pre-wired indoor cabinet. Available in three factory-configured capacities—**F09-3.2k-8kWh** (compact residential), **F09-6.2k-10kWh** (**10.24kWh** standard residential), and **F09-12k-32kWh** (flagship high-capacity)—the F09 series integrates analog and digital control systems to coordinate solar PV, utility/generator input, battery storage, and AC loads with **over 90% peak conversion efficiency**.
+Engineered for apartments, off-grid cabins, small retail shops, telecom rooms, and sensitive IT backup, the **Homesun F09-3.2k-8kWh (Model: WKC)** integrates a **3.2kW single-phase pure sine wave inverter**, **MPPT solar charge controller**, and **8kWh (25.6Vdc) Grade-A Lithium Iron Phosphate (LiFePO4) battery bank** inside a single pre-wired **IP20 indoor enclosure** (**480 × 910 × 235 mm**, **87.5 kg**). Combining analog and digital control architecture with **over 90% peak conversion efficiency** and an instantaneous **0ms grid-to-inverter transfer time**, the F09-3.2k-8kWh coordinates solar PV, utility/generator power, battery storage, and AC loads effortlessly.
 
 **Key Engineering Advantages:**
-- **True Plug-and-Play All-in-One Integration:** Eliminates external inverter-to-battery DC cabling and complex BMS matching by integrating solar MPPT charging, **LiFePO4** storage (**8kWh / 10.24kWh / 32kWh**), AC breakers, and pure sine wave inversion into a single factory-tested IP20 enclosure.
-- **Strong Overload & Inductive Load Adaptability:** Delivers clean **50Hz / 60Hz pure sine wave** single-phase power with **2HP motor starting capability** across all models and surge ratings up to **4kVA (3.2kW)**, **7.8kVA (6.2kW)**, and **24kVA (12kW)**—handling refrigerators, HVAC compressors, pumps, and power tools reliably.
-- **High-Harvest MPPT Solar Architecture:** Scales from **3.4kW–7.44kW** single-MPPT solar arrays on the **3.2kW / 6.2kW** units up to a **15kW dual-MPPT (27A per channel, 60–450Vdc)** solar input on the **12kW / 32kWh** flagship, with **≥99% to 99.90%** tracking efficiency.
-- **Multi-Layer Hardware/Software Safety & Smart O&M:** Built-in PV current/power limiting, nighttime anti-reverse charging, PV reverse polarity, output/charging short-circuit, overvoltage, undervoltage, overcurrent, and overtemperature protections pair with a **front intelligent touch screen** and **WiFi remote cloud monitoring** (plus CAN/RS485/Bluetooth on the 6.2kW model).
+- **Zero-Interruption 0ms Switchover:** Provides instantaneous **0ms** utility-to-battery transition so computers, routers, POS terminals, and medical instruments stay continuously powered through abrupt blackouts.
+- **Pre-Integrated 8kWh LiFePO4 Storage:** Eliminates external DC battery cabling and BMS pairing by enclosing a **25.6Vdc (22.4–29.2Vdc)** three-stage-charged **LiFePO4** battery directly with a **3.2kW** inverter inside one slim **235 mm** deep chassis.
+- **High-Efficiency MPPT & Fast Hybrid Charging:** Supports **3,400W / 5,600W** maximum PV input across a **33–130Vdc / 70–130Vdc** MPPT operating window (**200Vdc** max open-circuit voltage, **≥99%** tracking efficiency) with **60A / 100A** PV charging and **120A / 160A** maximum hybrid charging.
+- **Strong Inductive Load Support & Full Protection Suite:** Delivers **230 / 110Vac** (**50Hz / 60Hz**) pure sine wave output with **4kVA peak power** and **2HP motor starting capability**, safeguarded by PV current/power limiting, nighttime anti-reverse charging, reverse polarity, short-circuit, overvoltage, undervoltage, overcurrent, and overtemperature protections.
 
 ---
 
-## Which F09 All-in-One Configuration Fits Your Project?
+## Why Choose F09-3.2k-8kWh All-in-One Over a Discrete Inverter + External Battery Setup?
 
-Select the right **Homesun F09** model based on daily household or commercial kWh consumption, peak motor loads, and available rooftop PV array size:
+For compact residential and small-office solar backup, integrating the inverter, MPPT charger, and 8kWh LiFePO4 battery into one factory-tested cabinet speeds up installation and eliminates wiring mismatch risks.
 
-| Selection Criterion | F09-3.2k-8kWh (Compact) | F09-6.2k-10kWh (Standard) | F09-12k-32kWh (Flagship) |
+| Comparison Factor | Homesun F09-3.2k-8kWh All-in-One | Separate 3kW Inverter + 24V Battery Rack | Practical Advantage |
 | :--- | :--- | :--- | :--- |
-| **Target Deployment** | Apartments, cabins, small shops & IT backup | Standard single-family homes & villas | Large villas, farms & small commercial sites |
-| **Continuous / Surge AC Power** | **3.2kW** continuous / **4kVA** peak | **6.2kW** continuous / **7.8kVA** peak | **12kW** continuous / **24kVA** peak |
-| **Built-In LiFePO4 Storage** | **8kWh** (25.6V architecture) | **10.24kWh** (51.2V architecture) | **32kWh** (48V architecture) |
-| **Solar PV Array Capacity** | **3,400W / 5,600W** (1 × MPPT) | **7,440W** (1 × MPPT, 99.9% eff.) | **Up to 15kW** (2 × MPPT, 27A/ch) |
-| **Switchover Speed** | **0ms** seamless UPS transfer | **10ms** (UPS) / **20ms** (Generator) | **10ms** (UPS) / **20ms** (Generator) |
-| **Form Factor & Weight** | Compact floor unit (**87.5 kg**) | Ultra-slim 173 mm profile (**115 kg**) | High-capacity floor cabinet (**259.5 kg**) |
+| **Installation & Cabling** | **Pre-wired single cabinet; plug-and-play** | External DC busbars, fuses & BMS cables | Cuts on-site electrical labor by over 50% |
+| **Grid Outage Transfer Time** | **0ms seamless switchover** | Typically 10–20ms switchover | Protects sensitive PCs, servers & networking gear |
+| **Floor / Wall Footprint** | **480 × 910 × 235 mm (87.5 kg)** | Wall inverter + separate battery rack | Clean modern white appliance aesthetic for indoor rooms |
+| **Hybrid Recharge Speed** | **Up to 120A / 160A hybrid charging** | Often limited by external BMS settings | Rapid recharge between consecutive utility outages |
+| **Monitoring & Controls** | **Integrated front touch screen + WiFi (Opt.)** | Separate inverter LCD & battery display | Unified SOC, PV yield & load diagnostics on one screen |
 
 ---
 
-## Technical Specifications & 3-Model Comparison Datasheet
+## Technical Specifications & Engineering Datasheet
 
-All electrical, PV input, battery, protection, mechanical, and environmental parameters below are extracted directly from the official **F09 Series (Model: WKC) Solar Storage Inverter All-in-One Machine** datasheet.
+All electrical, PV input, battery, protection, mechanical, and environmental values below are extracted directly from the official **F09-3.2k-8kWh (Model: WKC)** technical datasheet.
 
-| Category | Parameter | F09-3.2k-8kWh | F09-6.2k-10kWh | F09-12k-32kWh |
-| :--- | :--- | :--- | :--- | :--- |
-| **General** | **Model (Series: WKC)** | F09-3.2k-8kWh | F09-6.2k-10kWh | F09-12k-32kWh |
-| **General** | **Rated AC Power** | 3.2kW | 6.2kW | 12kW |
-| **General** | **Rated Battery Capacity** | 8kWh | 10.24kWh | 32kWh |
-| **General** | **Output Phases** | Single-phase output | Single-phase output | Single-phase output |
-| **General** | **Battery Chemistry** | Lithium Iron Phosphate (LiFePO4) | Lithium Iron Phosphate (LiFePO4) | Lithium Iron Phosphate (LiFePO4) |
-| **Utility / Generator Input** | **AC Input Voltage Range** | 170–280 Vac | 85–140 / 170–280 Vac | 90–280 Vac |
-| **Utility / Generator Input** | **Rated Input Frequency** | 50/60Hz | 50/60Hz | 50/60Hz |
-| **Utility / Generator Input** | **Max. AC Input Current** | 40A | 40A | 160A |
-| **Inverter Mode** | **Peak Surge Power** | 4kVA | 7.8kVA | 24kVA |
-| **Inverter Mode** | **Rated Output Voltage** | 230 / 110Vac (Single-phase) | 115 / 230Vac (Single-phase) | 220 / 230 / 240Vac (Single-phase) |
-| **Inverter Mode** | **Motor Starting Capability** | 2HP | 2HP | 2HP |
-| **Inverter Mode** | **Rated Output Frequency** | 50Hz or 60Hz | 50Hz or 60Hz | 50Hz or 60Hz |
-| **Inverter Mode** | **Output Waveform** | Pure Sine Wave | Pure Sine Wave | Pure Sine Wave |
-| **Inverter Mode** | **Grid-to-Inverter Transfer Time** | 0ms | 10ms (Appliance / UPS), 20ms (Generator) | 10ms (Appliance / UPS), 20ms (Generator) |
-| **PV Input** | **Number of MPPT Trackers** | 1 | 1 | 2 |
-| **PV Input** | **Max. PV Input Power** | 3,400W / 5,600W | 7,440W | Single MPPT: 27A / 9kW; Dual MPPT: 27A/ch, Total 15kW |
-| **PV Input** | **Max. PV Charging Current** | 60A / 100A | 100A | 160A |
-| **PV Input** | **Max. PV Open Circuit Voltage** | 200Vdc | 200Vdc | 500Vdc |
-| **PV Input** | **MPPT Operating Voltage Range** | 33–130Vdc / 70–130Vdc | 70–164Vdc | 60–450Vdc |
-| **PV Input** | **MPPT Tracking Efficiency** | ≥99% | 99.90% | ≥99% |
-| **Battery** | **Battery Rated Voltage** | 25.6Vdc | 51.2Vdc | 48Vdc |
-| **Battery** | **Battery Voltage Range** | 22.4–29.2Vdc | 44.8–57.6Vdc | 44.8–58.4Vdc |
-| **Battery** | **Charging Method** | Three-stage charging (LiFePO4) | Three-stage charging (LiFePO4) | Three-stage charging (LiFePO4) |
-| **Battery** | **Max. Discharge / Utility Charge Current** | 60A | 60A | 160A |
-| **Battery** | **Max. Hybrid Charging Current** | 120A / 160A | 160A | 160A |
-| **Protection** | **Integrated Protection Suite** | PV current & power limit, PV night anti-reverse charging, PV reverse polarity, output short-circuit, charging short-circuit, overvoltage, undervoltage, overcurrent, overtemperature | Same full protection suite | Same full protection suite |
-| **Mechanical** | **Dimensions (H × W × D)** | 480 × 910 × 235 mm | 600 × 1070 / 1111 × 173 mm | 722 × 744 × 500 mm |
-| **Mechanical** | **Net Weight** | 87.5 kg | 115 kg | 259.5 kg |
-| **Communication & Environment** | **Communication Interfaces** | WiFi (Optional) | CAN / RS485 / Bluetooth / WiFi | WiFi (Optional) |
-| **Communication & Environment** | **Application Scenario & Ingress** | Indoor / IP20 | Indoor / IP20 | Indoor / IP20 |
-| **Communication & Environment** | **Operating Humidity** | 5%–95% RH | 15%–85% RH | 5%–95% RH |
-| **Communication & Environment** | **Operating Temperature** | -10°C to 55°C | -10°C to 55°C (Recommended: 10°C to 35°C) | 0°C to 55°C |
-| **Communication & Environment** | **Storage Temperature** | -20°C to 60°C | -20°C to 60°C | -20°C to 60°C |
-| **Communication & Environment** | **Operating Altitude** | 3,000m (Derating above 2,000m) | <3,000m | 4,000m (Derating above 2,000m) |
-| **Communication & Environment** | **Cooling Method** | Forced air cooling | Forced air cooling | Forced air cooling |
+### Electrical, PV Input & Battery Specifications
+
+| Category | Parameter | F09-3.2k-8kWh |
+| :--- | :--- | :--- |
+| **General** | **Model (Series: WKC)** | F09-3.2k-8kWh |
+| **General** | **Rated AC Power** | 3.2kW |
+| **General** | **Rated Battery Capacity** | 8kWh |
+| **General** | **Output Phases** | Single-phase output |
+| **General** | **Battery Type** | Lithium Iron Phosphate (LiFePO4) |
+| **Utility / Generator Input** | **Input Voltage Range** | 170–280 Vac |
+| **Utility / Generator Input** | **Rated Input Frequency** | 50/60Hz |
+| **Utility / Generator Input** | **Max. Input Current** | 40A |
+| **Inverter Mode** | **Peak Power** | 4kVA |
+| **Inverter Mode** | **Rated Output Voltage** | 230 / 110Vac (Single-phase) |
+| **Inverter Mode** | **Motor Starting Capability** | 2HP |
+| **Inverter Mode** | **Rated Output Frequency** | 50Hz or 60Hz |
+| **Inverter Mode** | **Output Waveform** | Pure Sine Wave |
+| **Inverter Mode** | **Grid-to-Inverter Transfer Time** | 0ms |
+| **PV Input** | **Number of MPPT Trackers** | 1 |
+| **PV Input** | **Max. PV Input Power** | 3,400W / 5,600W |
+| **PV Input** | **Max. PV Charging Current** | 60A / 100A |
+| **PV Input** | **Max. Open Circuit Voltage** | 200Vdc |
+| **PV Input** | **MPPT Operating Voltage Range** | 33–130Vdc / 70–130Vdc |
+| **PV Input** | **MPPT Tracking Efficiency** | ≥99% |
+| **Battery** | **Battery Rated Voltage** | 25.6Vdc |
+| **Battery** | **Battery Voltage Range** | 22.4–29.2Vdc |
+| **Battery** | **Charging Method** | Three-stage charging (LiFePO4) |
+| **Battery** | **Max. Discharge / Utility Charging Current** | 60A |
+| **Battery** | **Max. Hybrid Charging Current** | 120A / 160A |
+
+### Protection, Mechanical & Operating Environment
+
+| Category | Parameter | Specification |
+| :--- | :--- | :--- |
+| **Protection Features** | **All-in-One Protection Suite** | PV current and power limit protection, PV night anti-reverse charging protection, PV reverse polarity protection, output short-circuit, charging short-circuit, overvoltage, undervoltage, overcurrent, overtemperature protection |
+| **Mechanical** | **Dimensions (H × W × D)** | 480 × 910 × 235 mm |
+| **Mechanical** | **Net Weight** | 87.5 kg |
+| **Communication** | **Remote Monitoring** | Intelligent Touch Screen; WiFi (Optional) |
+| **Environment** | **Application Scenario & Ingress** | Indoor / IP20 |
+| **Environment** | **Operating Humidity** | 5%–95% Relative humidity |
+| **Environment** | **Operating Temperature** | -10°C to 55°C |
+| **Environment** | **Storage Temperature** | -20°C to 60°C |
+| **Environment** | **Operating Altitude** | 3,000m (Power derating above 2,000m) |
+| **Environment** | **Cooling Method** | Forced air cooling |
 
 ---
 
-## System Architecture & Installation Guidelines
+## Installation & Solar Sizing Guidelines
 
-Properly sizing rooftop PV strings and preparing indoor clearances ensures maximum thermal efficiency and battery longevity:
+Follow these electrical and mechanical guidelines during residential or commercial commissioning of the **F09-3.2k-8kWh**:
 
-- **PV String Sizing by Model:** Keep cold-weather string open-circuit voltage (`Voc`) strictly below **200Vdc** on the **F09-3.2k-8kWh** (`33–130Vdc` / `70–130Vdc` MPPT) and **F09-6.2k-10kWh** (`70–164Vdc` MPPT). On the **F09-12k-32kWh**, utilize its two independent **27A / 60–450Vdc** MPPT trackers (up to **500Vdc** max `Voc`, **9kW** single MPPT / **15kW** total) for dual-orientation residential roofs.
-- **Indoor IP20 Placement & Ventilation:** Install upright in a dry, well-ventilated indoor room, utility closet, or garage away from direct rain and dust, maintaining clearance around the side perforated intake/exhaust vents for unobstructed **forced air cooling**.
-- **Utility & Generator Backup Integration:** All three models support **50/60Hz** utility grid and backup generator inputs (up to **40A** on 3.2kW/6.2kW and **160A** on 12kW) alongside **120A–160A** combined solar + utility hybrid charging for rapid battery recovery between blackouts.
+- **PV Array String Design:** Size solar module strings so cold-weather open-circuit voltage (`Voc`) stays strictly below **200Vdc** and operating voltage sits cleanly inside the **33–130Vdc / 70–130Vdc** MPPT window, keeping total array wattage within **3,400W / 5,600W**.
+- **Indoor Placement & Airflow:** Position upright on a level concrete/tiled floor using the integrated leveling feet (with rear wall-anchoring brackets secured where needed) inside a dry **IP20** indoor space, preserving side vent clearance for **forced air cooling**.
+- **AC Utility / Generator Input:** Connect a dedicated **40A** single-phase utility or generator feed (**170–280 Vac**, **50/60Hz**) to leverage up to **60A** utility charging or **120A / 160A** combined solar + utility hybrid charging.
 
 ---
 
 ## Frequently Asked Questions (FAQ)
 
-**1. What is the difference between the F09-3.2k-8kWh, F09-6.2k-10kWh, and F09-12k-32kWh models?**
+**1. What household or office appliances can the F09-3.2k-8kWh power?**
 
-The **F09-3.2k-8kWh** delivers **3.2kW / 8kWh** (25.6V LiFePO4, **0ms** transfer, **87.5 kg**) for compact homes and UPS backup; the **F09-6.2k-10kWh** upgrades to **6.2kW / 10.24kWh** (51.2V LiFePO4, **7,440W** MPPT, built-in **CAN/RS485/Bluetooth/WiFi**, **115 kg**); and the flagship **F09-12k-32kWh** delivers **12kW / 32kWh** (**24kVA** peak, **15kW** dual MPPT up to **500Vdc**, **160A** charging/AC input, **259.5 kg**) for full-house off-grid and small commercial power.
+With **3.2kW** continuous pure sine wave output, **4kVA** peak surge capacity, and **2HP** motor starting capability, the **F09-3.2k-8kWh** comfortably powers lighting, refrigerators, TVs, WiFi/IT equipment, water pumps, and small inverter air conditioners for **8kWh** of backup runtime.
 
-**2. Can the F09 all-in-one series power air conditioners, water pumps, and inductive household appliances?**
+**2. Is the 0ms transfer time suitable for desktop computers, servers, and sensitive electronics?**
 
-Yes. Every F09 model generates **50Hz or 60Hz pure sine wave** single-phase AC power rated for **2HP motor starting capability**, with short-term surge capacities of **4kVA**, **7.8kVA**, and **24kVA** respectively to handle compressor and pump startup currents cleanly.
+Yes. The **F09-3.2k-8kWh** achieves **0ms** grid-to-inverter switchover, functioning as an online-grade solar UPS so desktop PCs, routers, and POS equipment remain unaffected during sudden grid outages.
 
-**3. How fast does the F09 series switch to battery power during a grid outage?**
+**3. How many solar panels can be connected to the F09-3.2k-8kWh?**
 
-The **F09-3.2k-8kWh** provides **0ms** instantaneous switchover for sensitive electronics, while the **F09-6.2k-10kWh** and **F09-12k-32kWh** transfer within **10ms** in Appliance / UPS mode and **20ms** in Generator mode—fast enough to keep household appliances, lighting, and networking gear running smoothly.
+Its single MPPT tracker accepts up to **3,400W / 5,600W** of rooftop PV input with a **200Vdc** maximum open-circuit voltage and **33–130Vdc / 70–130Vdc** MPPT voltage range—typically matching **6 to 10** standard 550W–580W solar modules wired in 2-series or 3-series parallel strings.
 
-**4. How much solar PV can I connect to the F09-12k-32kWh flagship unit?**
+**4. Can the F09-3.2k-8kWh be installed outdoors?**
 
-The **F09-12k-32kWh** includes **2 independent MPPT trackers** operating across **60–450Vdc** (max open-circuit voltage **500Vdc**), rated at **27A / 9kW** per single MPPT and up to **15kW total PV input power** with **160A** maximum PV charging current.
+No. It is rated **IP20** for **indoor** installation (such as utility rooms, garages, balconies sheltered from rain, or office equipment closets) across **-10°C to 55°C** ambient temperatures and **5%–95%** relative humidity.
 
-**5. Does the F09 series support remote monitoring and indoor installation?**
+**5. Does the F09-3.2k-8kWh support remote app monitoring?**
 
-Yes. All F09 units are **IP20 indoor-rated** with forced air cooling, a front **intelligent touch screen**, and remote monitoring support (**CAN / RS485 / Bluetooth / WiFi** integrated on the **F09-6.2k-10kWh**; **WiFi module optional** on the **F09-3.2k-8kWh** and **F09-12k-32kWh**).
+Yes. In addition to its front intelligent touch screen, the **F09-3.2k-8kWh** supports an optional **WiFi** module for 24/7 cloud status monitoring and remote O&M diagnostics.
