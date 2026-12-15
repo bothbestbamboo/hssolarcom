@@ -152,10 +152,13 @@
     "date": "2026-12-15 07:20:50"
   },
   {
-    "title": "DC Surge Protection Devices (SPD): Type 1 vs Type 2 for PV",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 102,
+    "title": "DC Surge Protection Devices (SPD): Type 1 vs Type 2 Selection for PV Systems",
+    "slug": "news-102",
+    "image": "/Uploads/images/2026/dc-surge-protection-devices-spd-type.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-16 01:11:16"
   },
   {
     "title": "Solar EV Chargers Explained: Surplus PV Charging for Fleets",
