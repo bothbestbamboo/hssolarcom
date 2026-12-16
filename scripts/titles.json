@@ -161,10 +161,13 @@
     "date": "2026-12-16 01:11:16"
   },
   {
-    "title": "Solar EV Chargers Explained: Surplus PV Charging for Fleets",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 103,
+    "title": "Solar EV Chargers for Commercial Fleets: Surplus PV Charging & PV Specs",
+    "slug": "news-103",
+    "image": "/Uploads/images/2026/solar-ev-chargers-commercial-fleets-surplus.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-17 01:16:34"
   },
   {
     "title": "HJT Solar Panels Guide: Bifacial Gain & High-Heat Efficiency",
