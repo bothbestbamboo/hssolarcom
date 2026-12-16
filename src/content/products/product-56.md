@@ -3,7 +3,7 @@ id: 56
 title: "51.2V 314Ah 16.07kWh Wheeled Mobile LiFePO4 Home Battery (F03-51.2314)"
 categoryIds: [4, 15]
 tags: ["51.2V 314Ah", "16.07kWh LiFePO4", "Wheeled Home ESS", "150A High Power"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f03-314-1.jpg"
 gallery: ["/Uploads/images/product2026/f03-314-1.jpg", "/Uploads/images/product2026/f03-280-3.jpg", "/Uploads/images/product2026/f03-280-4.jpg", "/Uploads/images/product2026/f03-280-6.jpg"]
 summary: "Flagship floor-standing wheeled 51.2V 314Ah (16.07kWh) LiFePO4 home energy storage battery with lockable heavy-duty casters, 6,000 cycles (90% DOD), 150A charge/discharge, up to 20 units in parallel (321.4kWh), LCD protocol selection, and CAN/RS485/Bluetooth/Wi-Fi."

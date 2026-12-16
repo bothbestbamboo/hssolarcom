@@ -3,7 +3,7 @@ id: 47
 title: "6.2kW 10.24kWh All-in-One Solar Storage Inverter Machine"
 categoryIds: [4, 15]
 tags: ["6.2kW All-in-One", "10.24kWh LiFePO4", "51.2V Solar ESS", "CAN RS485 WiFi"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f09-62-1.jpg"
 gallery: ["/Uploads/images/product2026/f09-62-1.jpg", "/Uploads/images/product2026/f09-62-2.jpg", "/Uploads/images/product2026/f09-62-3.jpg", "/Uploads/images/product2026/f09-62-4.jpg"]
 summary: "Ultra-slim 173 mm residential 6.2kW single-phase all-in-one solar storage inverter with built-in 10.24kWh (51.2Vdc) Grade-A LiFePO4 battery, 7.8kVA peak power, 7,440W MPPT (99.90% eff.), and integrated CAN/RS485/Bluetooth/WiFi monitoring."

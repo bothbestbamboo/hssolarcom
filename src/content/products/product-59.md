@@ -3,7 +3,7 @@ id: 59
 title: "12.8V 314Ah 4.02kWh Sheet Metal LiFePO4 Battery Module (F06-4020)"
 categoryIds: [4, 15]
 tags: ["12.8V 314Ah", "4.02kWh LiFePO4", "Sheet Metal Battery", "5000 Cycles"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f06-314-1.jpg"
 gallery: ["/Uploads/images/product2026/f06-314-1.jpg", "/Uploads/images/product2026/f06-314-2.jpg", "/Uploads/images/product2026/f06-314-3.jpg", "/Uploads/images/product2026/f06-314-4.jpg"]
 summary: "Flagship ultra-high-capacity sheet metal 12.8V 314Ah (4.02kWh) LiFePO4 battery module delivering 5,000 cycles (90% DOD), 200A continuous discharge, 100A charging, up to 4S series expansion (16.08kWh), M8 terminals, Bluetooth & optional LCD."

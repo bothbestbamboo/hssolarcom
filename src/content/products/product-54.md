@@ -3,7 +3,7 @@ id: 54
 title: "51.2V 314Ah 16.07kWh 19-Inch Rack-Mounted LiFePO4 Battery (F02-51.2314)"
 categoryIds: [4, 16]
 tags: ["51.2V 314Ah", "16.07kWh LiFePO4", "19-Inch Rack ESS", "150A High Power"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f02-314-1.jpg"
 gallery: ["/Uploads/images/product2026/f02-314-1.jpg", "/Uploads/images/product2026/f02-100-7.jpg", "/Uploads/images/product2026/f02-100-6.jpg", "/Uploads/images/product2026/f02-100-5.jpg"]
 summary: "Flagship 19-inch rack-mounted 51.2V 314Ah (16.07kWh) ultra-high-density LiFePO4 energy storage module delivering 6,000 cycles (90% DOD), 150A charge/discharge, up to 20 units in parallel (321.4kWh), natural cooling, and CAN/RS485/Bluetooth/WiFi."

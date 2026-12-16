@@ -3,7 +3,7 @@ id: 60
 title: "48.45V 170Ah 8.236kWh Wheeled Sodium-Ion (Na+) Home Battery (FNa03-48170)"
 categoryIds: [4, 15]
 tags: ["Sodium-Ion Battery", "48.45V 170Ah", "8.236kWh Wheeled ESS", "8000 Cycles"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/fna03-1.jpg"
 gallery: ["/Uploads/images/product2026/fna03-1.jpg", "/Uploads/images/product2026/fna03-2.jpg", "/Uploads/images/product2026/fna03-3.jpg", "/Uploads/images/product2026/fna03-4.jpg"]
 summary: "Next-generation wheeled 48.45V 170Ah (8.236kWh) Sodium-Ion (Na+) home energy storage battery delivering 8,000 cycles (90% DOD), 200A high-rate discharge, 150A charging, up to 20 units in parallel (164.7kWh), LCD protocol selection, and CAN/RS485/Bluetooth/Wi-Fi."

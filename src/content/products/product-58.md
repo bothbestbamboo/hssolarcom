@@ -3,7 +3,7 @@ id: 58
 title: "12.8V 200Ah 2.56kWh Sheet Metal LiFePO4 Battery Module (F06-2560)"
 categoryIds: [4, 15]
 tags: ["12.8V 200Ah", "2.56kWh LiFePO4", "Sheet Metal Battery", "200A Discharge"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f06-200-1.jpg"
 gallery: ["/Uploads/images/product2026/f06-200-1.jpg", "/Uploads/images/product2026/f06-200-3.jpg", "/Uploads/images/product2026/f06-200-5.jpg", "/Uploads/images/product2026/f06-200-6.jpg"]
 summary: "High-current sheet metal 12.8V 200Ah (2.56kWh) LiFePO4 drop-in replacement battery delivering 200A continuous discharge, 100A charging, 4,000 cycles (90% DOD), up to 4S series expansion (10.24kWh), M8 terminals, Bluetooth & optional LCD."

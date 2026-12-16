@@ -3,7 +3,7 @@ id: 52
 title: "51.2V 100Ah 5.12kWh 19-Inch Rack-Mounted LiFePO4 Battery (F02-51.2100)"
 categoryIds: [4, 16]
 tags: ["51.2V 100Ah", "5.12kWh LiFePO4", "19-Inch Rack ESS", "6000 Cycles"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f02-100-1.jpg"
 gallery: ["/Uploads/images/product2026/f02-100-1.jpg", "/Uploads/images/product2026/f02-100-2.jpg", "/Uploads/images/product2026/f02-100-3.jpg", "/Uploads/images/product2026/f02-100-4.jpg"]
 summary: "Standard 19-inch rack-mounted 51.2V 100Ah (5.12kWh) LiFePO4 home & telecom energy storage module delivering 6,000 cycles (90% DOD), 50A charge/discharge, up to 20 units in parallel (102.4kWh), natural air cooling, and CAN/RS485/Bluetooth/WiFi."

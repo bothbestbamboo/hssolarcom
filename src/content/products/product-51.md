@@ -3,7 +3,7 @@ id: 51
 title: "25.6V 314Ah 8.03kWh Wall-Mounted LiFePO4 Battery Module (F01-25.6314)"
 categoryIds: [4, 15]
 tags: ["25.6V 314Ah", "8.03kWh LiFePO4", "Wall-Mounted ESS", "8000 Cycles"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f01-256-1.jpg"
 gallery: ["/Uploads/images/product2026/f01-256-1.jpg", "/Uploads/images/product2026/f01-256-2.jpg", "/Uploads/images/product2026/f01-256-3.jpg", "/Uploads/images/product2026/f01-256-4.jpg"]
 summary: "High-density 25.6V 314Ah (8.03kWh) wall-mounted Grade-A LiFePO4 home energy storage battery delivering 8,000 cycles (90% DOD), 150A charge/discharge, up to 20 units in parallel (160.6kWh), circular LCD protocol selection, and CAN/RS485/Bluetooth/Wi-Fi."

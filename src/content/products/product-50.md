@@ -3,7 +3,7 @@ id: 50
 title: "300W 1kWh Portable Solar Power Station & Home ESS"
 categoryIds: [4, 15]
 tags: ["300W Portable Power", "1kWh LiFePO4", "12-55V MPPT Solar", "Pure Sine Wave"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f07-300-1.jpg"
 gallery: ["/Uploads/images/product2026/f07-300-1.jpg", "/Uploads/images/product2026/f07-300-2.jpg", "/Uploads/images/product2026/f07-300-3.jpg", "/Uploads/images/product2026/f07-300-4.jpg"]
 summary: "Upgraded 300W pure sine wave portable household & outdoor LiFePO4 power station with 1kWh capacity, wide 12–55 Vdc MPPT solar input (60 Vdc max Voc, 200W charging), 20ms UPS transfer, and ultra-compact 8.7 kg IP21 housing."

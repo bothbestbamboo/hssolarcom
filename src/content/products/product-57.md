@@ -3,7 +3,7 @@ id: 57
 title: "12.8V / 25.6V 100Ah Sheet Metal LiFePO4 Battery Module (F06-1280 / F06-2560)"
 categoryIds: [4, 15]
 tags: ["12.8V 100Ah", "25.6V 100Ah", "Sheet Metal LiFePO4", "4000 Cycles"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f06-100-1.jpg"
 gallery: ["/Uploads/images/product2026/f06-100-1.jpg", "/Uploads/images/product2026/f06-100-2.jpg", "/Uploads/images/product2026/f06-100-3.jpg", "/Uploads/images/product2026/f06-100-4.jpg"]
 summary: "Heavy-duty sheet metal 12.8V 100Ah (1.28kWh) and 25.6V 100Ah (2.56kWh) LiFePO4 drop-in replacement batteries delivering 4,000 cycles (90% DOD), 100A continuous discharge, up to 4S series expansion, M8 terminals, Bluetooth & optional LCD."

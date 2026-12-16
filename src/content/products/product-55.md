@@ -3,7 +3,7 @@ id: 55
 title: "51.2V 280Ah 14.34kWh Wheeled Mobile LiFePO4 Home Battery (F03-51.2280)"
 categoryIds: [4, 15]
 tags: ["51.2V 280Ah", "14.34kWh LiFePO4", "Wheeled Home ESS", "6000 Cycles"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f03-280-1.jpg"
 gallery: ["/Uploads/images/product2026/f03-280-1.jpg", "/Uploads/images/product2026/f03-280-2.jpg", "/Uploads/images/product2026/f03-280-4.jpg", "/Uploads/images/product2026/f03-280-5.jpg"]
 summary: "Floor-standing wheeled 51.2V 280Ah (14.34kWh) LiFePO4 home energy storage battery with lockable heavy-duty casters, 6,000 cycles (90% DOD), 140A charge/discharge, up to 20 units in parallel (286.8kWh), on-screen LCD protocol selection, and CAN/RS485/Bluetooth/Wi-Fi."

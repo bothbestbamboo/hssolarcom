@@ -3,7 +3,7 @@ id: 48
 title: "12kW 32kWh All-in-One Solar Storage Inverter Machine"
 categoryIds: [4, 15]
 tags: ["12kW All-in-One", "32kWh LiFePO4", "15kW Dual MPPT", "24kVA Peak ESS"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f09-120-1.jpg"
 gallery: ["/Uploads/images/product2026/f09-120-1.jpg", "/Uploads/images/product2026/f09-120-2.jpg", "/Uploads/images/product2026/f09-120-3.jpg", "/Uploads/images/product2026/f09-120-4.jpg"]
 summary: "Flagship 12kW single-phase all-in-one solar storage inverter with massive 32kWh LiFePO4 battery bank, 24kVA peak surge, 15kW dual MPPT solar input (500Vdc max), 160A charging, heavy-duty caster wheels, and angled top touch screen."

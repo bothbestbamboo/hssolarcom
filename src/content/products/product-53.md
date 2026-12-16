@@ -3,7 +3,7 @@ id: 53
 title: "51.2V 200Ah 10.24kWh Rack-Mounted LiFePO4 Battery Module (F02-51.2200)"
 categoryIds: [4, 16]
 tags: ["51.2V 200Ah", "10.24kWh LiFePO4", "Rack-Mounted ESS", "6000 Cycles"]
-isHot: true
+isHot: false
 image: "/Uploads/images/product2026/f02-200-1.jpg"
 gallery: ["/Uploads/images/product2026/f02-200-1.jpg", "/Uploads/images/product2026/f02-100-2.jpg", "/Uploads/images/product2026/f02-100-6.jpg", "/Uploads/images/product2026/f02-100-4.jpg"]
 summary: "High-capacity 51.2V 200Ah (10.24kWh) rack-mounted LiFePO4 home & telecom energy storage module delivering 6,000 cycles (90% DOD), 100A charge/discharge, up to 20 units in parallel (204.8kWh), natural air cooling, and CAN/RS485/Bluetooth/WiFi."
