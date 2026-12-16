@@ -1,7 +1,7 @@
 ---
 id: 53
 title: "51.2V 200Ah 10.24kWh Rack-Mounted LiFePO4 Battery Module (F02-51.2200)"
-categoryIds: [4, 15]
+categoryIds: [4, 16]
 tags: ["51.2V 200Ah", "10.24kWh LiFePO4", "Rack-Mounted ESS", "6000 Cycles"]
 isHot: true
 image: "/Uploads/images/product2026/f02-200-1.jpg"

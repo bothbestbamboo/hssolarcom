@@ -1,7 +1,7 @@
 ---
 id: 52
 title: "51.2V 100Ah 5.12kWh 19-Inch Rack-Mounted LiFePO4 Battery (F02-51.2100)"
-categoryIds: [4, 15]
+categoryIds: [4, 16]
 tags: ["51.2V 100Ah", "5.12kWh LiFePO4", "19-Inch Rack ESS", "6000 Cycles"]
 isHot: true
 image: "/Uploads/images/product2026/f02-100-1.jpg"

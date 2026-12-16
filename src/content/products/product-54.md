@@ -1,7 +1,7 @@
 ---
 id: 54
 title: "51.2V 314Ah 16.07kWh 19-Inch Rack-Mounted LiFePO4 Battery (F02-51.2314)"
-categoryIds: [4, 15]
+categoryIds: [4, 16]
 tags: ["51.2V 314Ah", "16.07kWh LiFePO4", "19-Inch Rack ESS", "150A High Power"]
 isHot: true
 image: "/Uploads/images/product2026/f02-314-1.jpg"
