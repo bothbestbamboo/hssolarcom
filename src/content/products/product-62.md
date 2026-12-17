@@ -5,7 +5,7 @@ categoryIds: [4, 15]
 tags: ["Sodium-Ion Battery", "48.45V 100Ah", "4.845kWh Rack ESS", "8000 Cycles"]
 isHot: false
 image: "/Uploads/images/product2026/fna02-100-1.jpg"
-gallery: ["/Uploads/images/product2026/fna02-100-1.jpg", "/Uploads/images/product2026/fna02-100-2.jpg", "/Uploads/images/product2026/fna02-100-3.jpg", "/Uploads/images/product2026/f02-100-4.jpg"]
+gallery: ["/Uploads/images/product2026/fna02-100-1.jpg", "/Uploads/images/product2026/fna02-100-2.jpg", "/Uploads/images/product2026/fna02-100-3.jpg", "/Uploads/images/product2026/fna02-100-4.jpg"]
 summary: "High-power rack-mounted 48.45V 100Ah (4.845kWh) Sodium-Ion (Na+) home & telecom battery module delivering 8,000 cycles (90% DOD), 200A (2C) continuous discharge, 100A charging, up to 20 units in parallel (96.9kWh), and CAN/RS485/Bluetooth/WiFi."
 specs:
   - label: "Model & Chemistry"

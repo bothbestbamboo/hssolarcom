@@ -5,7 +5,7 @@ categoryIds: [4, 15]
 tags: ["Sodium-Ion Battery", "48.45V 170Ah", "8.236kWh Rack ESS", "8000 Cycles"]
 isHot: false
 image: "/Uploads/images/product2026/fna02-170-1.jpg"
-gallery: ["/Uploads/images/product2026/fna02-170-1.jpg", "/Uploads/images/product2026/fna02-170-2.jpg", "/Uploads/images/product2026/fna02-170-3.jpg", "/Uploads/images/product2026/f02-100-5.jpg"]
+gallery: ["/Uploads/images/product2026/fna02-170-1.jpg", "/Uploads/images/product2026/fna02-170-2.jpg", "/Uploads/images/product2026/fna02-170-3.jpg", "/Uploads/images/product2026/fna02-170-4.jpg"]
 summary: "Flagship 19-inch rack-mounted 48.45V 170Ah (8.236kWh) Sodium-Ion (Na+) home & telecom battery module delivering 8,000 cycles (90% DOD), 150A charge / 200A discharge, up to 20 units in parallel (164.72kWh), natural cooling, and CAN/RS485/Bluetooth/WiFi."
 specs:
   - label: "Model & Chemistry"
