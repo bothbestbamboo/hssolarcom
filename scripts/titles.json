@@ -170,10 +170,13 @@
     "date": "2026-12-17 01:16:34"
   },
   {
-    "title": "HJT Solar Panels Guide: Bifacial Gain & High-Heat Efficiency",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 104,
+    "title": "HJT Solar Panels: Bifacial Gain, High-Heat Efficiency, and Technical Specs",
+    "slug": "news-104",
+    "image": "/Uploads/images/2026/hjt-solar-panels-bifacial-gain-high.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-19 01:12:19"
   },
   {
     "title": "On-Grid vs Off-Grid vs Hybrid Solar for Unstable Power Grids",
