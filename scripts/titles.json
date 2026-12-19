@@ -179,10 +179,13 @@
     "date": "2026-12-19 01:12:19"
   },
   {
-    "title": "On-Grid vs Off-Grid vs Hybrid Solar for Unstable Power Grids",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 105,
+    "title": "On-Grid vs Off-Grid vs Hybrid Solar for Unstable Power Grids: Engineering Comparison",
+    "slug": "news-105",
+    "image": "/Uploads/images/2026/grid-vs-off-hybrid-solar-unstable.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-20 01:13:04"
   },
   {
     "title": "DC Breakers, Isolators & PV Fuses: Solar Protection Guide",
