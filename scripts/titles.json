@@ -188,10 +188,13 @@
     "date": "2026-12-20 01:13:04"
   },
   {
-    "title": "DC Breakers, Isolators & PV Fuses: Solar Protection Guide",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 106,
+    "title": "DC Breakers, Isolators & PV Fuses: Solar Protection & Sizing Guide",
+    "slug": "news-106",
+    "image": "/Uploads/images/2026/dc-breakers-isolators-pv-fuses-solar.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-21 01:12:55"
   },
   {
     "title": "Trina Solar vs Canadian Solar: Utility & C&I Panel Overview",
