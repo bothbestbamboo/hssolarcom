@@ -197,10 +197,13 @@
     "date": "2026-12-21 01:12:55"
   },
   {
-    "title": "Trina Solar vs Canadian Solar: Utility & C&I Panel Overview",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 107,
+    "title": "Trina Solar vs Canadian Solar: Utility and C&I Solar Panel Comparison",
+    "slug": "news-107",
+    "image": "/Uploads/images/2026/trina-solar-vs-canadian-utility-panel.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-22 01:12:19"
   },
   {
     "title": "Off-Grid Solar Panels Buying Guide for Remote & Rural Sites",
