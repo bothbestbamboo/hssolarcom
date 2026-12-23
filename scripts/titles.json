@@ -215,10 +215,13 @@
     "date": "2026-12-23 01:13:36"
   },
   {
-    "title": "Smart Energy Monitors for Solar: Tracking Self-Consumption",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 109,
+    "title": "Smart Energy Monitors for Solar: Tracking Self-Consumption in PV Systems",
+    "slug": "news-109",
+    "image": "/Uploads/images/2026/smart-energy-monitors-solar-tracking-self.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-24 01:13:39"
   },
   {
     "title": "How to Size a Home Solar Battery Bank for Frequent Outages",
