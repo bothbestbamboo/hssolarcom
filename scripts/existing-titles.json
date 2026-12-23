@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-22T05:00:24.824Z",
+  "updatedAt": "2026-12-23T13:31:13.883Z",
   "stats": {
     "totalRecords": 150,
     "uniqueTitlesForDedup": 150,
-    "unpublishedInQueue": 43,
+    "unpublishedInQueue": 42,
     "lowWatermark": 15,
     "needReplenish": false
   },
@@ -65,6 +65,12 @@
     {
       "slug": "news-107",
       "finalTitle": "Trina Solar vs Canadian Solar: Utility and C&I Solar Panel Comparison",
+      "plannedTitle": "",
+      "published": true
+    },
+    {
+      "slug": "news-108",
+      "finalTitle": "Off-Grid Solar Panels Buying Guide: Specs, Sizing & Selection for Remote Sites",
       "plannedTitle": "",
       "published": true
     },
@@ -652,12 +658,6 @@
     },
     {
       "slug": "",
-      "finalTitle": "Off-Grid Solar Panels Buying Guide for Remote & Rural Sites",
-      "plannedTitle": "",
-      "published": false
-    },
-    {
-      "slug": "",
       "finalTitle": "Smart Energy Monitors for Solar: Tracking Self-Consumption",
       "plannedTitle": "",
       "published": false
@@ -920,6 +920,7 @@
     "On-Grid vs Off-Grid vs Hybrid Solar for Unstable Power Grids: Engineering Comparison",
     "DC Breakers, Isolators & PV Fuses: Solar Protection & Sizing Guide",
     "Trina Solar vs Canadian Solar: Utility and C&I Solar Panel Comparison",
+    "Off-Grid Solar Panels Buying Guide: Specs, Sizing & Selection for Remote Sites",
     "2MW Ground Plant in USA",
     "Buying Solar Modules from China is a Smart Choice",
     "Solar Basics",
@@ -1017,7 +1018,6 @@
     "Solar PV Cable Selection: H1Z2Z2-K Sizing, UV Specs & Array Matching",
     "Solar Canopy Structures for Resorts, Walkways & Public Plazas: Architectural Engineering and PV Integration",
     "Solar Inverter Installation Mistakes: 10 Critical Errors and How to Avoid Them",
-    "Off-Grid Solar Panels Buying Guide for Remote & Rural Sites",
     "Smart Energy Monitors for Solar: Tracking Self-Consumption",
     "How to Size a Home Solar Battery Bank for Frequent Outages",
     "Grid-Tie Inverter Selection Guide for Commercial Rooftop PV",
