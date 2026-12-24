@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-23T13:31:13.883Z",
+  "updatedAt": "2026-12-24T02:32:05.958Z",
   "stats": {
     "totalRecords": 150,
     "uniqueTitlesForDedup": 150,
-    "unpublishedInQueue": 42,
+    "unpublishedInQueue": 41,
     "lowWatermark": 15,
     "needReplenish": false
   },
@@ -71,6 +71,12 @@
     {
       "slug": "news-108",
       "finalTitle": "Off-Grid Solar Panels Buying Guide: Specs, Sizing & Selection for Remote Sites",
+      "plannedTitle": "",
+      "published": true
+    },
+    {
+      "slug": "news-109",
+      "finalTitle": "Smart Energy Monitors for Solar: Tracking Self-Consumption in PV Systems",
       "plannedTitle": "",
       "published": true
     },
@@ -658,12 +664,6 @@
     },
     {
       "slug": "",
-      "finalTitle": "Smart Energy Monitors for Solar: Tracking Self-Consumption",
-      "plannedTitle": "",
-      "published": false
-    },
-    {
-      "slug": "",
       "finalTitle": "How to Size a Home Solar Battery Bank for Frequent Outages",
       "plannedTitle": "",
       "published": false
@@ -921,6 +921,7 @@
     "DC Breakers, Isolators & PV Fuses: Solar Protection & Sizing Guide",
     "Trina Solar vs Canadian Solar: Utility and C&I Solar Panel Comparison",
     "Off-Grid Solar Panels Buying Guide: Specs, Sizing & Selection for Remote Sites",
+    "Smart Energy Monitors for Solar: Tracking Self-Consumption in PV Systems",
     "2MW Ground Plant in USA",
     "Buying Solar Modules from China is a Smart Choice",
     "Solar Basics",
@@ -1018,7 +1019,6 @@
     "Solar PV Cable Selection: H1Z2Z2-K Sizing, UV Specs & Array Matching",
     "Solar Canopy Structures for Resorts, Walkways & Public Plazas: Architectural Engineering and PV Integration",
     "Solar Inverter Installation Mistakes: 10 Critical Errors and How to Avoid Them",
-    "Smart Energy Monitors for Solar: Tracking Self-Consumption",
     "How to Size a Home Solar Battery Bank for Frequent Outages",
     "Grid-Tie Inverter Selection Guide for Commercial Rooftop PV",
     "Submersible vs Surface Solar Pumps: Materials & Buying Guide",
