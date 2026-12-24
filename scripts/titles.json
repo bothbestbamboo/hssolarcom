@@ -224,10 +224,13 @@
     "date": "2026-12-24 01:13:39"
   },
   {
-    "title": "How to Size a Home Solar Battery Bank for Frequent Outages",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 110,
+    "title": "Home Solar Battery Bank Sizing for Frequent Outages: Engineering Guide",
+    "slug": "news-110",
+    "image": "/Uploads/images/2026/home-solar-battery-bank-sizing-frequent.jpg",
+    "published": true,
+    "model": "gemini-web-account",
+    "date": "2026-12-25 01:19:09"
   },
   {
     "title": "Grid-Tie Inverter Selection Guide for Commercial Rooftop PV",
