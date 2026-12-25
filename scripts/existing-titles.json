@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-24T05:00:26.552Z",
+  "updatedAt": "2026-12-25T05:00:45.020Z",
   "stats": {
     "totalRecords": 150,
     "uniqueTitlesForDedup": 150,
-    "unpublishedInQueue": 41,
+    "unpublishedInQueue": 40,
     "lowWatermark": 15,
     "needReplenish": false
   },
@@ -83,6 +83,12 @@
     {
       "slug": "news-11",
       "finalTitle": "2MW Ground Plant in USA",
+      "plannedTitle": "",
+      "published": true
+    },
+    {
+      "slug": "news-110",
+      "finalTitle": "Home Solar Battery Bank Sizing for Frequent Outages: Engineering Guide",
       "plannedTitle": "",
       "published": true
     },
@@ -664,12 +670,6 @@
     },
     {
       "slug": "",
-      "finalTitle": "How to Size a Home Solar Battery Bank for Frequent Outages",
-      "plannedTitle": "",
-      "published": false
-    },
-    {
-      "slug": "",
       "finalTitle": "Grid-Tie Inverter Selection Guide for Commercial Rooftop PV",
       "plannedTitle": "",
       "published": false
@@ -923,6 +923,7 @@
     "Off-Grid Solar Panels Buying Guide: Specs, Sizing & Selection for Remote Sites",
     "Smart Energy Monitors for Solar: Tracking Self-Consumption in PV Systems",
     "2MW Ground Plant in USA",
+    "Home Solar Battery Bank Sizing for Frequent Outages: Engineering Guide",
     "Buying Solar Modules from China is a Smart Choice",
     "Solar Basics",
     "Future Clean Energy",
@@ -1019,7 +1020,6 @@
     "Solar PV Cable Selection: H1Z2Z2-K Sizing, UV Specs & Array Matching",
     "Solar Canopy Structures for Resorts, Walkways & Public Plazas: Architectural Engineering and PV Integration",
     "Solar Inverter Installation Mistakes: 10 Critical Errors and How to Avoid Them",
-    "How to Size a Home Solar Battery Bank for Frequent Outages",
     "Grid-Tie Inverter Selection Guide for Commercial Rooftop PV",
     "Submersible vs Surface Solar Pumps: Materials & Buying Guide",
     "Sungrow Inverters & BESS: Product Lines for C&I and Utility",

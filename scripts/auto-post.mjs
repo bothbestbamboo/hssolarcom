@@ -1,8 +1,7 @@
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { execSync, spawn } from 'node:child_process';
-import { chromium } from 'playwright';
+import { execSync } from 'node:child_process';
 
 const SITE_DOMAIN = 'https://www.hssolar.com';
 const START_AFTER_ID = 84;
@@ -12,9 +11,6 @@ const AUTO_GIT_PUSH = true;
 const PHANTOM_API = process.env.PHANTOM_API_URL || 'http://localhost:8420';
 const PHANTOM_POLL_INTERVAL_MS = 3000;
 const PHANTOM_MAX_POLLS = 100;
-
-const GEMINI_PROFILE_DIR = 'D:\\gemini-auto-polish\\gemini-profile';
-const GEMINI_URL = 'https://gemini.google.com/app';
 
 const ROOT_DIR = process.cwd();
 const NEWS_DIR = path.join(ROOT_DIR, 'src', 'content', 'news');
@@ -235,95 +231,121 @@ function sanitizeMarkdownBody(md) {
     .trim();
 }
 
-async function ensureDedicatedChrome() {
-  const endpoint = 'http://127.0.0.1:9222';
-  try {
-    const res = await fetch(`${endpoint}/json/version`);
-    if (res.ok) return endpoint;
-  } catch (_) {}
-
-  const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-  fs.mkdirSync(GEMINI_PROFILE_DIR, { recursive: true });
-  const child = spawn(
-    chromePath,
-    [
-      '--remote-debugging-port=9222',
-      `--user-data-dir=${GEMINI_PROFILE_DIR}`,
-      '--no-first-run',
-      '--no-default-browser-check',
-      GEMINI_URL,
-    ],
-    { detached: true, stdio: 'ignore' }
-  );
-  child.unref();
-
-  for (let i = 0; i < 15; i++) {
-    await sleep(1000);
-    try {
-      const res = await fetch(`${endpoint}/json/version`);
-      if (res.ok) return endpoint;
-    } catch (_) {}
-  }
-  throw new Error('启动独立 Chrome 调试端口 9222 失败。');
+function cleanSingleLine(val) {
+  return String(val || '')
+    .replace(/^```[a-z]*\s*/i, '')
+    .replace(/\s*```$/g, '')
+    .replace(/^["'“”`]+|["'“”`]+$/g, '')
+    .replace(/\r?\n+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-function readClipboardText() {
-  try {
-    return execSync(
-      'powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Clipboard -Raw"',
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
-    ).trim();
-  } catch (_) {
-    return '';
-  }
-}
-
-async function requestGeminiWeb(prompt, requiredMarker = '"content"') {
+async function requestGeminiWeb(prompt, requiredMarker = '===BODY===') {
   const { requestGeminiWeb: sharedRequest } = await import('file:///D:/gemini-auto-polish/gemini-web-client.mjs');
   return await sharedRequest(prompt, requiredMarker, process.cwd());
 }
 
-function extractJsonObject(rawText) {
-  let cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+function extractJsonObjectFallback(rawText) {
+  let cleaned = String(rawText || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
   const firstBrace = cleaned.indexOf('{');
   const lastBrace = cleaned.lastIndexOf('}');
   if (firstBrace !== -1 && lastBrace > firstBrace) cleaned = cleaned.slice(firstBrace, lastBrace + 1);
   return JSON.parse(cleaned);
 }
 
+function parseArticleResponse(rawText) {
+  const cleaned = String(rawText || '')
+    .replace(/^\s*```(?:markdown|md|text|txt)?\s*\r?\n/i, '')
+    .replace(/\r?\n```\s*$/g, '')
+    .trim();
+
+  const headerRegex =
+    /^[ \t]*(?:#+\s*)?(?:\*\*|__)?={2,}\s*(TITLE|SUMMARY|SEO_TITLE|DESCRIPTION|KEYWORDS|IMAGE_PROMPT|BODY|CONTENT|END)\s*={2,}(?:\*\*|__)?[ \t]*(.*)$/gim;
+
+  const matches = [...cleaned.matchAll(headerRegex)];
+  if (matches.length > 0) {
+    const sections = {};
+    for (let i = 0; i < matches.length; i++) {
+      const key = matches[i][1].toUpperCase();
+      if (key === 'END') break;
+      const inlineVal = (matches[i][2] || '').trim();
+      const contentStart = matches[i].index + matches[i][0].length;
+      const contentEnd = i + 1 < matches.length ? matches[i + 1].index : cleaned.length;
+      const blockVal = cleaned.slice(contentStart, contentEnd).trim();
+      sections[key] = [inlineVal, blockVal].filter(Boolean).join('\n').trim();
+    }
+
+    const bodyText = (sections.BODY || sections.CONTENT || '')
+      .replace(/\r?\n```\s*$/g, '')
+      .trim();
+
+    if (sections.TITLE && bodyText) {
+      return {
+        title: cleanSingleLine(sections.TITLE),
+        summary: cleanSingleLine(sections.SUMMARY || ''),
+        seoTitle: cleanSingleLine(sections.SEO_TITLE || ''),
+        description: cleanSingleLine(sections.DESCRIPTION || ''),
+        keywords: cleanSingleLine(sections.KEYWORDS || ''),
+        imagePrompt: cleanSingleLine(sections.IMAGE_PROMPT || ''),
+        content: bodyText,
+      };
+    }
+  }
+
+  // 兜底兼容：若模型偶发仍输出 JSON，自动解析
+  const obj = extractJsonObjectFallback(cleaned);
+  return {
+    title: cleanSingleLine(obj.title),
+    summary: cleanSingleLine(obj.summary || ''),
+    seoTitle: cleanSingleLine(obj.seoTitle || ''),
+    description: cleanSingleLine(obj.description || ''),
+    keywords: cleanSingleLine(obj.keywords || ''),
+    imagePrompt: cleanSingleLine(obj.imagePrompt || ''),
+    content: String(obj.content || obj.body || '').trim(),
+  };
+}
+
 function buildPrompt({ nextId, slug, presetTitle, existingTitles }) {
   const targetTopicInstruction = presetTitle
-    ? `Target working title/topic: "${presetTitle}". Optimize this title so core SEO keywords appear at the very beginning.`
-    : `Choose a high-intent B2B commercial/utility solar PV or LiFePO4 battery storage topic for ${SITE_DOMAIN} (Homesun: China Solar Panels Supplier) avoiding: ${JSON.stringify(existingTitles.slice(-25))}. Place core keywords at the very beginning.`;
+    ? `Target working title/topic: "${presetTitle}". Refine this title so the core SEO keywords appear at the very beginning.`
+    : `Choose a practical, high-intent B2B commercial/utility solar PV or LiFePO4 battery storage topic for ${SITE_DOMAIN} (Homesun: China Solar Panels Supplier), avoiding: ${existingTitles.slice(-25).join(' | ')}. Place core keywords at the very beginning of the title.`;
 
   return `
 You are a senior solar photovoltaic (PV) engineer and B2B technical content strategist writing for ${SITE_DOMAIN} (Homesun: China Solar Panels Supplier).
-Write a comprehensive, ~1,500-word English blog post for "${slug}.md" (id: ${nextId}).
+Write a thorough, ~1,500-word English blog post for "${slug}.md" (id: ${nextId}).
 
 ${targetTopicInstruction}
 
-STRICT REQUIREMENTS:
-1. GEO Optimization: Answer-first opening paragraph with verified PV specs, plus structured Markdown comparison tables (wafer formats, efficiency %, temperature coefficient, mechanical load, BOS impacts, or LiFePO4 cycle specs).
-2. Internal Planning Only: Plan outline silently; DO NOT include the outline in output.
+Editorial Guidelines:
+1. GEO Structure: Start with an answer-first opening paragraph containing verified PV specifications, and include 1 to 2 structured Markdown comparison tables (wafer formats, efficiency %, temperature coefficient, mechanical load, BOS impacts, or LiFePO4 cycle specs).
+2. No Visible Outline: Plan your structure internally and begin directly with the article body.
 3. Clean Formatting:
-   - Strictly NO citations ([1], [2], footnotes, source tags).
-   - NO H1 (#) anywhere in "content".
-   - Do NOT start "content" with an H2 (##); begin with an answer-first opening paragraph, then use H2 (##) and short H3 (###) headings. NO H4 (####).
-   - No mathematical equations or formulas.
-4. Natural Human Engineering Tone: FORBIDDEN phrases: "ultimate guide", "elevate", "transform", "today's", "in the world of", "in conclusion".
-5. Single 16:9 Cover Image Prompt: Include clean industrial branding such as "HOMESUN" where natural. Do NOT embed images in "content".
+   - Omit citation brackets ([1], [2], footnotes, or source tags).
+   - Avoid H1 (#) and H4 (####) headings inside the body.
+   - Start the body with an answer-first opening paragraph (not an H2 heading), then organize the rest with H2 (##) and concise H3 (###) headings.
+   - Avoid mathematical equations or raw formulas.
+4. Tone & Word Choice: Write in direct, grounded engineering prose without clichés ("ultimate guide", "elevate", "transform", "today's", "in the world of", "in conclusion").
+5. Single 16:9 Cover Image Prompt: Provide one detailed English 16:9 industrial photography prompt with subtle "HOMESUN" branding where natural. Do not embed image links inside the body.
 
-CRITICAL OUTPUT RULE:
-Output ONLY a single valid JSON code block (\`\`\`json ... \`\`\`) with NO extra text:
-{
-  "title": "Optimized title with core keywords at the very beginning",
-  "summary": "Concise 2-sentence GEO summary under 220 characters",
-  "seoTitle": "Optimized title - Homesun: China Solar Panels Supplier",
-  "description": "Concise 2-sentence SEO description",
-  "keywords": "Core SEO keyword phrase",
-  "imagePrompt": "Detailed English 16:9 cover image prompt...",
-  "content": "Full ~1500-word Markdown body starting with an opening paragraph (NOT H2), followed by ## and ### headings and Markdown tables"
-}
+Output Format:
+Reply in plain text using the exact section markers below (do not use JSON):
+
+===TITLE===
+Keyword-first solar engineering article title here
+===SUMMARY===
+Concise 2-sentence GEO summary under 220 characters
+===SEO_TITLE===
+Keyword-first article title - Homesun: China Solar Panels Supplier
+===DESCRIPTION===
+Concise 2-sentence factual SEO meta description
+===KEYWORDS===
+Core SEO keyword phrase
+===IMAGE_PROMPT===
+Detailed single-line English 16:9 industrial solar PV cover photograph prompt featuring subtle HOMESUN branding
+===BODY===
+Full ~1,500-word Markdown body starting with an answer-first opening paragraph (not H2), followed by ## and ### headings and structured Markdown tables
+===END===
 `.trim();
 }
 
@@ -366,12 +388,16 @@ async function main() {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       console.log(`[网页版 Gemini] 第 ${attempt}/2 次尝试...`);
-      const rawText = await requestGeminiWeb(prompt, '"content"');
-      const obj = extractJsonObject(rawText);
+      const rawText = await requestGeminiWeb(prompt, '===BODY===');
+      const obj = parseArticleResponse(rawText);
       if (!obj.title || !obj.content || obj.content.trim().length < 500) {
-        throw new Error('JSON 缺少 title/content 或正文过短');
+        throw new Error('返回内容缺少 title/content 或正文过短');
       }
-      if (String(obj.title).toLowerCase().includes('optimized title with core keywords')) {
+      const lowerTitle = String(obj.title).toLowerCase();
+      if (
+        lowerTitle.includes('optimized title with core keywords') ||
+        lowerTitle.includes('keyword-first solar engineering article title here')
+      ) {
         throw new Error('检测到模板占位词');
       }
       parsed = obj;
@@ -389,7 +415,11 @@ async function main() {
   const finalSummary = repairCorruptedSymbols((parsed.summary || parsed.description || rawTitle).replace(/\s+/g, ' ').trim());
   const finalDesc = repairCorruptedSymbols((parsed.description || finalSummary).replace(/\s+/g, ' ').trim());
   const finalKeywords = repairCorruptedSymbols((parsed.keywords || rawTitle).trim());
-  const imagePrompt = repairCorruptedSymbols((parsed.imagePrompt || `Industrial 16:9 solar PV photography for ${rawTitle}, HOMESUN branding`).replace(/\s+/g, ' ').trim());
+  const imagePrompt = repairCorruptedSymbols(
+    cleanSingleLine(
+      parsed.imagePrompt || `Industrial 16:9 solar PV photography for ${rawTitle}, subtle HOMESUN branding, photorealistic daylight`
+    )
+  );
   const cleanBody = repairCorruptedSymbols(sanitizeMarkdownBody(parsed.content));
 
   const imageFilename = buildKeywordImageFilename(rawTitle, finalKeywords, nextId);
@@ -442,7 +472,7 @@ async function main() {
   fs.writeFileSync(TITLES_FILE, JSON.stringify(titlesData, null, 2) + '\n', 'utf8');
 
   if (!fs.existsSync(IMAGE_PROMPTS_FILE)) {
-    fs.writeFileSync(IMAGE_PROMPTS_FILE, '# Cover Image Prompts (16:9) - www.hssolar.com\n\n', 'utf8');
+    fs.writeFileSync(IMAGE_PROMPTS_FILE, '# Cover Image Prompts (16:9) - [www.hssolar.com](https://www.hssolar.com)\n\n', 'utf8');
   }
   const promptLogEntry = `## ${slug} | ${rawTitle}
 - **Target URL**: ${SITE_DOMAIN}/news/${slug}
