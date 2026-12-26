@@ -3,7 +3,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 
-const SITE_DOMAIN = 'https://www.hssolar.com';
+const SITE_DOMAIN = '[https://www.hssolar.com](https://www.hssolar.com)';
 const START_AFTER_ID = 84;
 const MIN_VALID_IMAGE_BYTES = 5 * 1024;
 const AUTO_GIT_PUSH = true;
@@ -241,7 +241,7 @@ function cleanSingleLine(val) {
     .trim();
 }
 
-async function requestGeminiWeb(prompt, requiredMarker = '===BODY===') {
+async function requestGeminiWeb(prompt, requiredMarker = '[[BODY]]') {
   const { requestGeminiWeb: sharedRequest } = await import('file:///D:/gemini-auto-polish/gemini-web-client.mjs');
   return await sharedRequest(prompt, requiredMarker, process.cwd());
 }
@@ -260,8 +260,9 @@ function parseArticleResponse(rawText) {
     .replace(/\r?\n```\s*$/g, '')
     .trim();
 
+  // 主格式 [[KEY]]，同时兼容被 Markdown 吞字后的 =KEY= / ===KEY=== / @@KEY@@
   const headerRegex =
-    /^[ \t]*(?:#+\s*)?(?:\*\*|__)?={2,}\s*(TITLE|SUMMARY|SEO_TITLE|DESCRIPTION|KEYWORDS|IMAGE_PROMPT|BODY|CONTENT|END)\s*={2,}(?:\*\*|__)?[ \t]*(.*)$/gim;
+    /^[ \t]*(?:#+\s*)?(?:\*\*|__)?(?:\[\[\vert{}={1,3}\vert{}@@)\s*(TITLE\vert{}SUMMARY\vert{}SEO_TITLE\vert{}DESCRIPTION\vert{}KEYWORDS\vert{}IMAGE_PROMPT\vert{}BODY\vert{}CONTENT\vert{}END)\s*(?:\]\]|={1,3}|@@)(?:\*\*|__)?[ \t]*(.*)$/gim;
 
   const matches = [...cleaned.matchAll(headerRegex)];
   if (matches.length > 0) {
@@ -331,21 +332,21 @@ Editorial Guidelines:
 Output Format:
 Reply in plain text using the exact section markers below (do not use JSON):
 
-===TITLE===
+[[TITLE]]
 Keyword-first solar engineering article title here
-===SUMMARY===
+[[SUMMARY]]
 Concise 2-sentence GEO summary under 220 characters
-===SEO_TITLE===
+[[SEO_TITLE]]
 Keyword-first article title - Homesun: China Solar Panels Supplier
-===DESCRIPTION===
+[[DESCRIPTION]]
 Concise 2-sentence factual SEO meta description
-===KEYWORDS===
+[[KEYWORDS]]
 Core SEO keyword phrase
-===IMAGE_PROMPT===
+[[IMAGE_PROMPT]]
 Detailed single-line English 16:9 industrial solar PV cover photograph prompt featuring subtle HOMESUN branding
-===BODY===
+[[BODY]]
 Full ~1,500-word Markdown body starting with an answer-first opening paragraph (not H2), followed by ## and ### headings and structured Markdown tables
-===END===
+[[END]]
 `.trim();
 }
 
@@ -388,7 +389,7 @@ async function main() {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       console.log(`[网页版 Gemini] 第 ${attempt}/2 次尝试...`);
-      const rawText = await requestGeminiWeb(prompt, '===BODY===');
+      const rawText = await requestGeminiWeb(prompt, '[[BODY]]');
       const obj = parseArticleResponse(rawText);
       if (!obj.title || !obj.content || obj.content.trim().length < 500) {
         throw new Error('返回内容缺少 title/content 或正文过短');
@@ -404,6 +405,9 @@ async function main() {
       break;
     } catch (err) {
       console.warn(`[网页版 Gemini] 第 ${attempt} 次失败: ${err.message}`);
+      if (err.code === 'PREFLIGHT_FAILED' || err.code === 'QUOTA_LIMIT') {
+        throw err;
+      }
     }
   }
   if (!parsed) throw new Error('网页版 Gemini 生成失败，终止发布。');
@@ -472,7 +476,7 @@ async function main() {
   fs.writeFileSync(TITLES_FILE, JSON.stringify(titlesData, null, 2) + '\n', 'utf8');
 
   if (!fs.existsSync(IMAGE_PROMPTS_FILE)) {
-    fs.writeFileSync(IMAGE_PROMPTS_FILE, '# Cover Image Prompts (16:9) - [www.hssolar.com](https://www.hssolar.com)\n\n', 'utf8');
+    fs.writeFileSync(IMAGE_PROMPTS_FILE, '# Cover Image Prompts (16:9) - www.hssolar.com\n\n', 'utf8');
   }
   const promptLogEntry = `## ${slug} | ${rawTitle}
 - **Target URL**: ${SITE_DOMAIN}/news/${slug}
