@@ -233,10 +233,13 @@
     "date": "2026-12-25 01:19:09"
   },
   {
+    "id": 111,
     "title": "Grid-Tie Inverter Selection Guide for Commercial Rooftop PV",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "slug": "news-111",
+    "image": "/Uploads/images/2026/grid-tie-inverter-commercial-rooftop-pv.jpg",
+    "published": true,
+    "model": "Pro",
+    "date": "2026-12-26 16:31:13"
   },
   {
     "title": "Submersible vs Surface Solar Pumps: Materials & Buying Guide",
