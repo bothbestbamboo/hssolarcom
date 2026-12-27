@@ -251,10 +251,13 @@
     "date": "2026-12-27 02:16:07"
   },
   {
+    "id": 113,
     "title": "Sungrow Inverters & BESS: Product Lines for C&I and Utility",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "slug": "news-113",
+    "image": "/Uploads/images/2026/sungrow-inverters-bess-ci-utility-guide.jpg",
+    "published": true,
+    "model": "Pro",
+    "date": "2026-12-28 02:15:53"
   },
   {
     "title": "Bidirectional Smart Meters for Hybrid Solar & Zero Export",
