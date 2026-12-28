@@ -260,10 +260,13 @@
     "date": "2026-12-28 02:15:53"
   },
   {
+    "id": 114,
     "title": "Bidirectional Smart Meters for Hybrid Solar & Zero Export",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "slug": "news-114",
+    "image": "/Uploads/images/2026/bidirectional-smart-meters-hybrid-solar-zero-export.jpg",
+    "published": true,
+    "model": "Pro",
+    "date": "2026-12-29 02:05:53"
   },
   {
     "title": "Hybrid Inverters for Unstable Grids: Specs, Modes & Sizing",
