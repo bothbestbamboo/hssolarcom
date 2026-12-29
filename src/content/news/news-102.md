@@ -10,7 +10,7 @@ description: "Compare Type 1 and Type 2 DC Surge Protection Devices (SPD) for co
 keywords: "DC Surge Protection Devices (SPD) Type 1 vs Type 2"
 ---
 
-For commercial and utility-scale photovoltaic installations operating at 1,000 V DC or 1,500 V DC, selecting between a Type 1 and a Type 2 DC Surge Protection Device (SPD) depends on whether the site features an external Lightning Protection System (LPS) and whether physical separation distances are maintained. A Type 1 DC SPD is engineered to discharge partial direct lightning currents tested under a high-energy 10/350 µs current waveform, making it mandatory when solar arrays are bonded to lightning rods or air-termination networks without adequate isolation. Conversely, a Type 2 DC SPD protects inverters and high-efficiency N-type TOPCon or HJT solar modules (typically rated at 580 W to 720 W with 22.5% to 23.8% module efficiency) against indirect lightning strikes and grid switching transients tested under an 8/20 µs waveform. Standardizing on IEC 61643-31 certified SPDs with a voltage protection level at least 20% below the inverter and module insulation withstand ratings prevents catastrophic bypass diode failure and maximizes balance-of-system (BOS) uptime.
+For commercial and utility-scale photovoltaic installations operating at 1,000 V DC or 1,500 V DC, selecting between a Type 1 and a Type 2 DC Surge Protection Device (SPD) depends on whether the site features an external Lightning Protection System (LPS) and whether physical separation distances are maintained. A Type 1 DC SPD is engineered to discharge partial direct lightning currents tested under a high-energy 10/350 µs current waveform, making it mandatory when solar arrays are bonded to lightning rods or air-termination networks without adequate isolation. Conversely, a Type 2 DC SPD protects inverters and high-efficiency [N-type TOPCon](/product-detail-13.html) or HJT solar modules (typically rated at 580 W to 720 W with 22.5% to 23.8% module efficiency) against indirect lightning strikes and grid switching transients tested under an 8/20 µs waveform. Standardizing on IEC 61643-31 certified SPDs with a voltage protection level at least 20% below the inverter and module insulation withstand ratings prevents catastrophic bypass diode failure and maximizes balance-of-system (BOS) uptime.
 
 ## Core Technical Differences Between Type 1 and Type 2 DC SPDs
 
@@ -26,7 +26,7 @@ A Type 2 DC SPD is tested with an 8/20 µs current wave, which reaches peak ampe
 
 ### Type 1+2 Hybrid Combo Units
 
-Many modern commercial combiner boxes and string inverters integrate Type 1+2 combination SPDs. These dual-rated devices pass both 10/350 µs and 8/20 µs test protocols within a single DIN-rail housing. By combining spark-gap energy diversion with fast-acting MOV voltage clamping, Type 1+2 units eliminate the need to wire separate upstream and downstream protective stages when physical cable lengths between the array and inverter are under 10 meters.
+Many modern commercial combiner boxes and [string inverters](/category-3.html) integrate Type 1+2 combination SPDs. These dual-rated devices pass both 10/350 µs and 8/20 µs test protocols within a single DIN-rail housing. By combining spark-gap energy diversion with fast-acting MOV voltage clamping, Type 1+2 units eliminate the need to wire separate upstream and downstream protective stages when physical cable lengths between the array and inverter are under 10 meters.
 
 | Technical Parameter | Type 1 DC SPD | Type 2 DC SPD | Type 1+2 Combo DC SPD |
 | :--- | :--- | :--- | :--- |
@@ -47,7 +47,7 @@ If a ground-mounted solar farm or commercial warehouse roof has no external air-
 
 ### Projects With External Lightning Protection Systems
 
-When a building or ground-mount perimeter includes an external LPS, engineers must check the separation distance between the lightning down-conductors and the solar array frames or DC cables:
+When a building or [ground-mount](/news-80.html) perimeter includes an external LPS, engineers must check the separation distance between the lightning down-conductors and the solar array frames or DC cables:
 
 * **Separation Distance Maintained:** If the physical gap meets or exceeds the calculated safety distance (typically 0.5 m to 1.0 m depending on LPS class), lightning current will not flash over onto the PV racking. Type 2 DC SPDs remain sufficient at both the array and inverter ends.
 * **Separation Distance Violated or Bonded:** On crowded commercial rooftops where solar racking must be equipotentially bonded directly to the lightning protection mesh, a direct strike injects partial lightning current straight into the PV grounding and DC conductors. In this scenario, Type 1 or Type 1+2 DC SPDs are mandatory at the DC entry point of the building and inside rooftop combiner boxes.

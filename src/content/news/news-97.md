@@ -41,7 +41,7 @@ Fire behavior and chemical resilience matter equally for commercial permitting. 
 
 ## How 182 mm M10 and 210 mm G12 Modules Dictate Cable Sizing
 
-Rapid module scaling has reshaped DC string current profiles. Older 156 mm and 166 mm PERC modules operated near 9 A to 10.5 A at maximum power, allowing 4 mm² cable to serve nearly every string layout. Today's N-type TOPCon bifacial modules built on 182 mm M10, 210 mm G12R rectangular, and 210 mm G12 square wafers deliver substantially higher operating currents alongside lower open-circuit voltages per watt.
+Rapid module scaling has reshaped DC string current profiles. Older 156 mm and 166 mm PERC modules operated near 9 A to 10.5 A at maximum power, allowing 4 mm² cable to serve nearly every string layout. Today's N-type [TOPCon bifacial modules](/product-detail-13.html) built on 182 mm M10, 210 mm G12R rectangular, and 210 mm G12 square wafers deliver substantially higher operating currents alongside lower open-circuit voltages per watt.
 
 When bifacial panels sit above high-albedo surfaces—such as light gravel, white TPO roofing, or concrete—rear-side irradiance routinely adds 10% to 25% extra current at solar noon. A single 210 mm G12 bifacial string rated at 17.5 A STC can easily climb to 20–22 A in the field. Pushing that current through 4 mm² conductors down 80-meter tracker rows generates excessive resistive heating and drives DC voltage drop past acceptable design limits.
 
@@ -80,7 +80,7 @@ Even where 4 mm² meets ampacity codes safely, cumulative resistive energy loss 
 | **Practical Home-Run Limit (18 A, < 1.5% Drop)** | Up to 35 m one-way | Up to 55 m one-way | Up to 95 m one-way |
 | **Primary Array Application** | Module jumpers & short C&I strings | Standard 182 mm / 210 mm string home runs | Long tracker rows & harness feeders |
 
-Standardizing on 6 mm² for primary string home runs across commercial and utility sites streamlines material inventory and minimizes installation mix-ups. Across large 210 mm G12 bifacial plants feeding central or row-end string inverters over 100-meter rows, upgrading outer strings to 10 mm² recovers measurable annual kilowatt-hours that quickly pay back the modest copper premium.
+Standardizing on 6 mm² for primary string home runs across commercial and utility sites streamlines material inventory and minimizes installation mix-ups. Across large 210 mm G12 bifacial plants feeding central or row-end [string inverters](/category-3.html) over 100-meter rows, upgrading outer strings to 10 mm² recovers measurable annual kilowatt-hours that quickly pay back the modest copper premium.
 
 ## Mechanical Routing, Conduit Placement, and Connector Interface
 
@@ -108,4 +108,4 @@ Before accepting bulk spools on site, enforce five incoming verification steps:
 2. **Continuous Sheath Embossing Inspection:** Confirm meter-by-meter laser or ink printing stating the standard (EN 50618), cable code (H1Z2Z2-K), conductor cross-section, voltage rating (1.5 kV DC), and sequential meter marks.
 3. **Conductor Resistance Verification:** Run four-wire micro-ohmmeter checks on sample spools at measured ambient temperature to confirm actual copper cross-section meets Class 5 EN 60228 resistance ceilings.
 4. **Jacket Concentricity and Cross-Linking Audit:** Inspect cut cross-sections for uniform dual-layer wall thickness and verify hot-set elongation compliance so insulation will not soften under 120°C emergency loads.
-5. **Connector-to-Cable Gland Matching:** Cross-check cable outer diameter tolerances against the exact PV connector datasheet and calibrate ratchet crimping tools before field crews begin array termination.
+5. **Connector-to-Cable Gland Matching:** Cross-check cable outer diameter tolerances against the exact [PV connector](/news-92.html) datasheet and calibrate ratchet crimping tools before field crews begin array termination.

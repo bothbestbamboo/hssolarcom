@@ -16,7 +16,7 @@ JinkoSolar's N-type portfolio centers on TOPCon cell technology, meaning the rea
 
 ![JinkoSolar PV Modules: N-Type Series Overview and Buyer Tips](/Uploads/images/2026/jinkosolar-pv-modules-type-series-overview.jpg)
 
-Marketed primarily under the Tiger Neo banner, JinkoSolar's N-type lineup spans multiple cell counts, frame depths, junction-box options, and wattage bins. Every model shares an N-type TOPCon passivated-contact architecture designed to curb carrier recombination and lower thermal sensitivity relative to legacy P-type PERC panels—preserving higher output when rooftop or desert tracker temperatures climb.
+Marketed primarily under the Tiger Neo banner, JinkoSolar's N-type lineup spans multiple cell counts, frame depths, junction-box options, and wattage bins. Every model shares an [N-type TOPCon](/product-detail-13.html) passivated-contact architecture designed to curb carrier recombination and lower thermal sensitivity relative to legacy P-type PERC panels—preserving higher output when rooftop or desert tracker temperatures climb.
 
 Standard performance warranties in this tier cap first-year degradation around 1.0% and annual linear degradation at 0.40%, retaining roughly 87%–88% of original output at year 30 alongside 12- to 15-year product warranties depending on SKU and region. Bifaciality typically sits near 80% ± 5%, delivering meaningful rear-side gain over light-colored commercial roofs, carports, and high-albedo ground sites, complemented by strong low-light morning and evening response.
 
@@ -43,7 +43,7 @@ Wafer format directly drives physical dimensions, operating current, weight, and
 
 The 182 mm class remains the lowest-risk default for commercial and industrial rooftops. Its dimensions align cleanly with standard roof structural bays, two installers can lift and position panels without cranes, and its moderate ~14 A current drops smoothly into standard inverters and existing retrofit combiners. While higher Voc shortens maximum string length at a given DC voltage ceiling, its lower current profile places less stress on legacy BOS components.
 
-The 210 mm class shines wherever panel count and mechanical labor drive project economics. Fewer modules per megawatt cut mid-clamps, rails, connectors, and lifting cycles—speeding up utility tracker builds and streamlining logistics. The trade-offs are higher current, wider wind-sail area, greater module weight, and tighter inverter matching: at 17–18 A Isc (before bifacial gain), a 210 mm string can exceed the MPPT input ceiling of older inverters, making inverter verification mandatory before freezing the module spec.
+The 210 mm class shines wherever panel count and mechanical labor drive project economics. Fewer modules per megawatt cut mid-clamps, rails, connectors, and lifting cycles—speeding up utility tracker builds and streamlining logistics. The trade-offs are higher current, wider wind-sail area, greater module weight, and tighter inverter matching: at 17–18 A Isc (before [bifacial gain](/news-104.html)), a 210 mm string can exceed the MPPT input ceiling of older inverters, making inverter verification mandatory before freezing the module spec.
 
 ## Electrical and Mechanical Parameters Buyers Must Verify
 
@@ -75,4 +75,4 @@ On constrained rooftops, layout geometry frequently trumps raw wattage. A larger
 
 For a 1–5 MW commercial rooftop with tight staging and access limits, a 182 mm N-type module generally provides the cleanest risk-adjusted fit—balancing high efficiency with manageable weight, familiar currents, and flexible layout. For utility-scale ground mounts and trackers backed by high-current inverters and mechanical lifting, the 210 mm class reduces module counts and field labor per megawatt. For residential and light-commercial distribution, compact 182 mm half-cut formats remain far easier to warehouse, transport, and service.
 
-As a China solar panels supplier, Homesun supports B2B buyers with JinkoSolar N-type module selection, datasheet and certificate verification, inverter string matching, and mixed-container planning. The right N-type module is never simply the highest wattage on a brochure—it is the SKU aligned cleanly with your electrical window, mounting geometry, and long-term O&M plan.
+As a China [solar panels](/category-1.html) supplier, Homesun supports B2B buyers with JinkoSolar N-type module selection, datasheet and certificate verification, inverter string matching, and mixed-container planning. The right N-type module is never simply the highest wattage on a brochure—it is the SKU aligned cleanly with your electrical window, mounting geometry, and long-term O&M plan.

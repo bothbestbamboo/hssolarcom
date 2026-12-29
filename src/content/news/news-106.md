@@ -18,7 +18,7 @@ DC circuit breakers, rotary load-break isolators, and gPV fuses each perform a d
 
 Alternating current crosses zero voltage repeatedly every second, naturally helping extinguish arcs inside AC switchgear. Direct current sustains continuous, unidirectional voltage that maintains a hot plasma arc across separating contacts for far longer. Installing AC-rated switches or breakers on a solar string risks welded contacts, charred enclosures, and thermal runaway.
 
-Solar modules also behave differently from utility grid substations during a fault. A PV string is current-limited: short-circuit current sits only slightly above normal maximum-power current. That narrow margin rarely produces the sudden spike needed to trip a thermal-magnetic breaker fast, yet still feeds enough steady energy to ignite junction boxes or cable insulation. Effective balance-of-system (BOS) design pairs three dedicated DC devices instead of treating them as interchangeable.
+[Solar modules](/category-1.html) also behave differently from utility grid substations during a fault. A PV string is current-limited: short-circuit current sits only slightly above normal maximum-power current. That narrow margin rarely produces the sudden spike needed to trip a thermal-magnetic breaker fast, yet still feeds enough steady energy to ignite junction boxes or cable insulation. Effective balance-of-system (BOS) design pairs three dedicated DC devices instead of treating them as interchangeable.
 
 | Device Category | Primary Role | IEC Standard | Typical Voltage | Breaking Behavior | Reset Method | BOS Impact |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ When three or more strings run in parallel inside a combiner box—or when rever
 
 ## How M10 and G12 Wafer Formats Reshape Protection Sizing
 
-Recent EPC procurement has shifted decisively away from legacy 156 mm and 166 mm cells toward M10 (182 mm), rectangular G12R and M10R, and full G12 (210 mm) N-type TOPCon and HJT modules. Larger wafers raise operating and short-circuit currents while keeping string voltage practical, reshaping fuse ratings, breaker frame choices, cable cross-sections, and combiner enclosure heat loads.
+Recent EPC procurement has shifted decisively away from legacy 156 mm and 166 mm cells toward M10 (182 mm), rectangular G12R and M10R, and full G12 (210 mm) [N-type TOPCon](/product-detail-13.html) and HJT modules. Larger wafers raise operating and short-circuit currents while keeping string voltage practical, reshaping fuse ratings, breaker frame choices, cable cross-sections, and combiner enclosure heat loads.
 
 Bifacial glass-glass modules further influence real current peaks. Bright commercial rooftops—such as white TPO membranes—and light gravel or snow can add notable rear-side irradiance gain around midday. Sizing strictly from front-side standard test condition (STC) current can leave fuses thermally fatigued and prone to early failure on cool, bright spring mornings. Engineers typically factor in continuous-duty headroom, bifacial rear-side allowance, and cold-weather voltage margin while keeping fuse ratings at or below the datasheet maximum series fuse limit.
 
@@ -59,7 +59,7 @@ Bifacial glass-glass modules further influence real current peaks. Bright commer
 
 ## DC Protection Rules for Hybrid PV and LiFePO4 Storage
 
-Commercial and utility sites increasingly pair solar arrays with lithium iron phosphate (LiFePO4) battery energy storage systems (BESS). Copying PV string protection directly onto battery feeders creates serious hazard exposure.
+Commercial and utility sites increasingly pair solar arrays with lithium iron phosphate (LiFePO4) [battery energy storage](/category-4.html) systems (BESS). Copying PV string protection directly onto battery feeders creates serious hazard exposure.
 
 Solar arrays behave as current-limited generators, whereas LiFePO4 racks have very low internal resistance. During a bolted DC bus fault, parallel racks can discharge massive fault current instantaneously before battery management system (BMS) contactors open. Utility LFP cells typically achieve roughly 6,000 to 8,000 cycles at 80% depth of discharge under controlled ambient temperatures, requiring switchgear capable of handling years of bidirectional cycling without contact wear.
 

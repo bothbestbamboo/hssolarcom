@@ -33,15 +33,27 @@ const topCat =
 const primaryCat = topCat || matchedCats[0];
 const activeSubCatId = subCat?.id || primaryCat?.id;
 
+const currentTagSet = new Set(
+  (product.data.tags || []).map((t: string) => String(t).trim().toLowerCase())
+);
+
 const relatedItems = allProducts
   .filter((p) => p.data.id !== product.data.id)
-  .sort(
-    (a, b) =>
-      Number(Boolean(b.data.isHot)) - Number(Boolean(a.data.isHot)) ||
-      b.data.id - a.data.id
-  )
+  .map((p) => {
+    let score = 0;
+    const pCats = p.data.categoryIds || [];
+    if (subCat && pCats.includes(subCat.id)) score += 100;
+    else if (topCat && pCats.includes(topCat.id)) score += 40;
+
+    for (const t of p.data.tags || []) {
+      if (currentTagSet.has(String(t).trim().toLowerCase())) score += 8;
+    }
+    if (p.data.isHot) score += 3;
+    return { item: p, score };
+  })
+  .sort((a, b) => b.score - a.score || b.item.data.id - a.item.data.id)
   .slice(0, 4)
-  .map((item) => ({
+  .map(({ item }) => ({
     href: `/product-detail-${item.data.id}.html`,
     title: item.data.title,
     image: item.data.image,

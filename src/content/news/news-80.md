@@ -68,7 +68,7 @@ That yield advantage has propelled global deployment. Wood Mackenzie reported in
 
 Trackers carry higher upfront cost and wider land spacing to avoid mutual shading. In the SEIA and Wood Mackenzie Q3 2026 benchmark, utility-scale tracking plants averaged roughly $1.06/Wdc—about $0.11/Wdc above fixed-tilt equivalents. Annual O&M also runs modestly higher, typically $1 to $2/kWdc more per year under NREL utility benchmarks, to cover drive motors, controllers, and bearing checks.
 
-Even so, combining single-axis trackers with dual-glass bifacial modules tilts the LCOE equation even further in their favor. Elevated torque tubes and continuous tilt movement distribute ground-reflected light evenly across rear cells, often adding another 7% to 14% in yield depending on site albedo. Integrated anemometers and weather feeds also command panels into protective stow angles during high winds or hailstorms, curbing structural stress and glass breakage.
+Even so, combining single-axis trackers with dual-glass [bifacial modules](/category-1.html) tilts the LCOE equation even further in their favor. Elevated torque tubes and continuous tilt movement distribute ground-reflected light evenly across rear cells, often adding another 7% to 14% in yield depending on site albedo. Integrated anemometers and weather feeds also command panels into protective stow angles during high winds or hailstorms, curbing structural stress and glass breakage.
 
 ### Dual-Axis Trackers
 

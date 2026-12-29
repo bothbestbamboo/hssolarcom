@@ -29,7 +29,7 @@ Two 450 W panels installed side by side can deliver noticeably different annual 
 
 Built on the manufacturing foundation spun off from SunPower, Maxeon Solar Technologies sets the industry benchmark for mechanical toughness and multi-decade output retention. Instead of printing fragile silver gridlines across the front of the wafer, Maxeon uses Interdigitated Back Contact (IBC) cells backed by a solid copper foundation. Moving all electrical contacts to the rear eliminates front shading and protects cell interconnects from corroding or fatiguing under decades of daily thermal cycling.
 
-In hot climates, Maxeon modules hold a strong temperature coefficient near −0.27%/°C. Combined with an exceptionally low 0.25% annual degradation rate after year one, Maxeon backs its flagship residential modules with a 40-year product and performance warranty—guaranteeing at least 88.3% of original output at year 40. For homeowners and commercial owners maximizing energy yield from tight roof space, Maxeon remains a premier performer.
+In hot climates, Maxeon modules hold a strong [temperature coefficient](/news-104.html) near −0.27%/°C. Combined with an exceptionally low 0.25% annual degradation rate after year one, Maxeon backs its flagship residential modules with a 40-year product and performance warranty—guaranteeing at least 88.3% of original output at year 40. For homeowners and commercial owners maximizing energy yield from tight roof space, Maxeon remains a premier performer.
 
 ### 2. REC Group: Best Overall Balance of Efficiency and Thermal Stability
 
@@ -39,9 +39,9 @@ REC's standout field advantage is its industry-leading −0.24%/°C temperature 
 
 ### 3. JinkoSolar: Best High-Volume N-Type TOPCon Performer
 
-JinkoSolar helped drive the global shift from P-type PERC to N-type Tunnel Oxide Passivated Contact (TOPCon) technology, and its Tiger Neo series has repeatedly achieved Top Performer ratings across every test category in the Kiwa PVEL PV Module Reliability Scorecard. Phosphorus-doped N-type wafers eliminate boron–oxygen Light-Induced Degradation (LID), which historically cost standard P-type modules up to 2% of capacity within days of commissioning.
+JinkoSolar helped drive the global shift from [P-type PERC](/product-detail-2.html) to N-type Tunnel Oxide Passivated Contact (TOPCon) technology, and its Tiger Neo series has repeatedly achieved Top Performer ratings across every test category in the Kiwa PVEL PV Module Reliability Scorecard. Phosphorus-doped N-type wafers eliminate boron–oxygen Light-Induced Degradation (LID), which historically cost standard P-type modules up to 2% of capacity within days of commissioning.
 
-Across commercial and utility projects, JinkoSolar dual-glass bifacial modules reach 80%–85% bifaciality, capturing valuable rear-side reflections from white roofs, light gravel, or sandy terrain. With a temperature coefficient near −0.29%/°C and annual degradation capped at 0.40% after year one, Tiger Neo modules provide predictable, bankable output at scale.
+Across commercial and utility projects, JinkoSolar dual-glass [bifacial modules](/category-1.html) reach 80%–85% bifaciality, capturing valuable rear-side reflections from white roofs, light gravel, or sandy terrain. With a temperature coefficient near −0.29%/°C and annual degradation capped at 0.40% after year one, Tiger Neo modules provide predictable, bankable output at scale.
 
 ### 4. LONGi Solar: Best for Low-Light Efficiency and Back-Contact Innovation
 

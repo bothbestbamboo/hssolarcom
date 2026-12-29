@@ -10,7 +10,7 @@ description: "Engineering guide to HJT solar panels detailing 85%-90% bifacial g
 keywords: "HJT solar panels, heterojunction bifacial solar modules, high-heat solar efficiency, N-type HJT vs TOPCon, dual-glass PV supplier China"
 ---
 
-HJT (Heterojunction Technology) solar panels combine an N-type monocrystalline silicon wafer with ultra-thin amorphous silicon passivation layers to achieve mass-production module efficiencies of 22.8% to 24.2%, symmetrical bifaciality factors of 85% to 90%, and power temperature coefficients between -0.24%/°C and -0.26%/°C. Because this hybrid cell structure sustains high open-circuit voltages near 750 mV per cell and suffers virtually zero light-induced degradation (LID), utility-scale and commercial arrays built with HJT modules routinely generate 3% to 6% higher specific annual energy yield in hot, high-irradiance regions than equivalent N-type TOPCon or P-type PERC installations. For EPC contractors and B2B procurement teams evaluating high-output 620W to 730W dual-glass modules, understanding how heterojunction physics affects thermal derating, rear-side harvesting, and Balance of System (BOS) economics is essential for lowering Levelized Cost of Electricity (LCOE).
+HJT (Heterojunction Technology) solar panels combine an N-type monocrystalline silicon wafer with ultra-thin amorphous silicon passivation layers to achieve mass-production module efficiencies of 22.8% to 24.2%, symmetrical bifaciality factors of 85% to 90%, and power temperature coefficients between -0.24%/°C and -0.26%/°C. Because this hybrid cell structure sustains high open-circuit voltages near 750 mV per cell and suffers virtually zero light-induced degradation (LID), utility-scale and commercial arrays built with HJT modules routinely generate 3% to 6% higher specific annual energy yield in hot, high-irradiance regions than equivalent [N-type TOPCon](/product-detail-13.html) or P-type PERC installations. For EPC contractors and B2B procurement teams evaluating high-output 620W to 730W dual-glass modules, understanding how heterojunction physics affects thermal derating, rear-side harvesting, and Balance of System (BOS) economics is essential for lowering Levelized Cost of Electricity (LCOE).
 
 ## How Heterojunction Architecture Drives High-Heat Efficiency
 
@@ -20,7 +20,7 @@ Conventional crystalline silicon solar cells rely on high-temperature diffusion 
 
 ### Lower Thermal Losses Above 45°C Cell Temperature
 
-Standard Test Conditions (STC) rate every photovoltaic module at a 25°C cell temperature, yet field telemetry across the Middle East, Australia, southern Europe, and industrial rooftops consistently records operating cell temperatures between 55°C and 70°C during peak solar noon. As cell temperature climbs, bandgap narrowing lowers voltage and reduces real-world power output. Because HJT cells provide superior surface passivation and maintain a higher baseline open-circuit voltage, their relative power loss per degree of heating stays tightly constrained between -0.24%/°C and -0.26%/°C. Compared with P-type PERC modules rated around -0.35%/°C, an HJT array operating at 65°C retains roughly 3.6% to 4.4% more of its nameplate capacity right when commercial air-conditioning loads and wholesale electricity prices peak.
+Standard Test Conditions (STC) rate every photovoltaic module at a 25°C cell temperature, yet field telemetry across the Middle East, Australia, southern Europe, and industrial rooftops consistently records operating cell temperatures between 55°C and 70°C during peak solar noon. As cell temperature climbs, bandgap narrowing lowers voltage and reduces real-world power output. Because HJT cells provide superior surface passivation and maintain a higher baseline open-circuit voltage, their relative power loss per degree of heating stays tightly constrained between -0.24%/°C and -0.26%/°C. Compared with P-type [PERC modules](/product-detail-2.html) rated around -0.35%/°C, an HJT array operating at 65°C retains roughly 3.6% to 4.4% more of its nameplate capacity right when commercial air-conditioning loads and wholesale electricity prices peak.
 
 ### Low-Temperature Fabrication and Thin-Wafer Compatibility
 
@@ -46,7 +46,7 @@ In temperate climates with dark ground surfaces and tight upfront capital budget
 
 ## Capturing 85% to 90% Bifacial Gain on Commercial and Utility Sites
 
-Unlike PERC cells, which require a thick rear aluminum paste that partially blocks reflected light, HJT cells feature an identical TCO and fine-line metallization grid on both the front and rear faces. When laminated between two sheets of low-iron tempered glass, the rear face converts reflected and diffuse photons almost as efficiently as the front face, reaching bifaciality ratings up to 90%.
+Unlike PERC cells, which require a thick rear aluminum paste that partially blocks reflected light, [HJT cells](/category-11.html) feature an identical TCO and fine-line metallization grid on both the front and rear faces. When laminated between two sheets of low-iron tempered glass, the rear face converts reflected and diffuse photons almost as efficiently as the front face, reaching bifaciality ratings up to 90%.
 
 ### Ground Albedo and Real-World Rear Yield
 

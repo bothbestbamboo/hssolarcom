@@ -16,9 +16,9 @@ keywords: "P-type vs N-type solar panels budget EPC"
 
 ## Direct Engineering Verdict: CAPEX vs. Levelized Cost
 
-For budget-conscious EPC contractors, N-type Tunnel Oxide Passivated Contact (TOPCon) modules have definitively displaced legacy P-type Passivated Emitter and Rear Cell (PERC) modules as the lowest-total-cost design choice. Even when P-type PERC shows a slight invoice discount of 0.3 to 0.5 cents per watt ex-works, that apparent upfront saving disappears the moment field construction begins.
+For budget-conscious EPC contractors, N-type Tunnel Oxide Passivated Contact (TOPCon) modules have definitively displaced legacy P-type Passivated Emitter and Rear Cell (PERC) modules as the lowest-total-cost design choice. Even when [P-type PERC](/product-detail-2.html) shows a slight invoice discount of 0.3 to 0.5 cents per watt ex-works, that apparent upfront saving disappears the moment field construction begins.
 
-N-type TOPCon delivers 20 to 30 W more rated output in the exact same module footprint, boosts bifaciality to 80%–85% (versus ~70% for PERC), and trims thermal losses with a −0.30%/°C power temperature coefficient (versus −0.35%/°C for PERC). Engineered into a multi-megawatt ground mount or commercial rooftop, N-type's higher power density cuts tracker steel, foundation piling, DC trenching, cabling, and installation labor by 1.2 to 2.2 cents per watt.
+[N-type TOPCon](/product-detail-13.html) delivers 20 to 30 W more rated output in the exact same module footprint, boosts bifaciality to 80%–85% (versus ~70% for PERC), and trims thermal losses with a −0.30%/°C power temperature coefficient (versus −0.35%/°C for PERC). Engineered into a multi-megawatt ground mount or commercial rooftop, N-type's higher power density cuts tracker steel, foundation piling, DC trenching, cabling, and installation labor by 1.2 to 2.2 cents per watt.
 
 Outside narrow edge cases—such as discounted clearance lots or non-expandable arrays on zero-cost land—specifying P-type PERC to trim equipment invoices raises total installed CAPEX per watt-peak and erodes the project's 30-year internal rate of return.
 
@@ -50,7 +50,7 @@ The table below benchmarks standard 182 mm (M10) 144-half-cell P-type PERC modul
 
 ## Balance of System (BOS) Cost Offsets for EPCs
 
-The classic mistake in value-engineered procurement is evaluating PV modules as isolated purchase-order line items. In utility and large commercial projects, module wattage dictates civil, structural, and electrical BOS scope across the entire site.
+The classic mistake in value-engineered procurement is evaluating [PV modules](/category-1.html) as isolated purchase-order line items. In utility and large commercial projects, module wattage dictates civil, structural, and electrical BOS scope across the entire site.
 
 ### Tracker Hardware and Piling Reduction
 

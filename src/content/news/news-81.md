@@ -21,7 +21,7 @@ Photovoltaic panels routinely operate for 25 to 30 years, whereas batteries wear
 Four core metrics determine how a battery performs after commissioning:
 
 * **Cycle Life:** Counts how many full charge–discharge rounds a battery delivers before capacity drops to a set threshold (typically 70% or 80% of nameplate). Daily solar self-consumption puts 300 to 365 cycles on a bank every year, directly dictating how many replacement banks you will buy over the life of the PV array.
-* **Usable Depth of Discharge (DoD):** Defines how much nameplate capacity you can draw without accelerating wear. A battery capped at 50% usable DoD requires twice the rated capacity to supply the same evening energy as a lithium pack comfortable at 90%–100% DoD.
+* **Usable [Depth of Discharge](/news-110.html) (DoD):** Defines how much nameplate capacity you can draw without accelerating wear. A battery capped at 50% usable DoD requires twice the rated capacity to supply the same evening energy as a lithium pack comfortable at 90%–100% DoD.
 * **Round-Trip Efficiency:** Measures how much stored electricity returns to your loads versus what went in—higher efficiency wastes less midday solar surplus as heat and requires fewer panels to recharge on cloudy days.
 * **Thermal Stability:** Governs fire safety and siting rules. Chemistries with higher thermal runaway thresholds simplify permitting inside garages, utility closets, and commercial electrical rooms.
 
@@ -53,7 +53,7 @@ Lead-acid remains the lowest-cost entry point per nominal kilowatt-hour and cont
 
 Solar buyers encounter two main families: flooded lead-acid (FLA) and sealed valve-regulated batteries, chiefly absorbent glass mat (AGM) and gel types. Deep-cycle flooded banks offer the lowest sticker price and can reach 1,000 to 1,500 cycles with heavy tubular plates, but they require hands-on upkeep—checking electrolyte levels, topping cells with distilled water, running periodic equalization charges, cleaning terminal corrosion, and installing vented enclosures to disperse hydrogen gas.
 
-AGM and gel batteries immobilize the electrolyte inside sealed casings, eliminating watering and cutting off-gassing risk. They cost more upfront, typically deliver 500 to 800 cycles, and remain vulnerable to overcharge voltages that permanently dry out internal separators.
+AGM and [gel batteries](/category-18.html) immobilize the electrolyte inside sealed casings, eliminating watering and cutting off-gassing risk. They cost more upfront, typically deliver 500 to 800 cycles, and remain vulnerable to overcharge voltages that permanently dry out internal separators.
 
 Across every variant, lead-acid faces hard physical limits in daily solar cycling. Routinely discharging past 50% DoD accelerates permanent plate sulfation and slashes service life. Round-trip efficiency averages 70% to 85% (often 75%–80% in real solar installs), energy density sits at just 30 to 50 Wh/kg, and daily-cycled banks generally last 3 to 7 years.
 
@@ -65,7 +65,7 @@ Upfront quotes frequently mislead first-time buyers because nominal kilowatt-hou
 
 Suppose a home needs 10 kWh of usable electricity each night. Because lead-acid must stay within 50% DoD, the homeowner needs roughly 20 kWh of nominal lead-acid capacity to match a single 11–12 kWh LFP pack—cutting lead-acid's apparent upfront discount roughly in half before day one.
 
-Stretch that math across 12 years of daily solar cycling. One well-sized LFP system typically spans the entire window with virtually zero maintenance and ~90% efficiency. Over the same 12 years, a daily-cycled AGM or flooded bank generally requires two full replacements—three battery purchases in total—plus repeat freight, installation labor, disposal handling, and extra solar panels to cover 15%–20% higher charging losses.
+Stretch that math across 12 years of daily solar cycling. One well-sized LFP system typically spans the entire window with virtually zero maintenance and ~90% efficiency. Over the same 12 years, a daily-cycled AGM or flooded bank generally requires two full replacements—three battery purchases in total—plus repeat freight, installation labor, disposal handling, and extra [solar panels](/category-1.html) to cover 15%–20% higher charging losses.
 
 Amortized across every usable kilowatt-hour delivered over a decade, LFP consistently achieves the lowest total storage cost for active solar arrays. NMC sits in the middle—often close to LFP on initial cost while trailing slightly on cost per cycle—and lead-acid wins on total cost only when a bank sits mostly at full float charge waiting for occasional grid outages.
 

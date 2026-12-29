@@ -20,7 +20,7 @@ Standard carport drawings imported from temperate regions typically assume a 30�
 
 ### Canopy Height Sets the Thermal Baseline
 
-Plan for 2.7–3.2 m of clear height at the low fascia, rising to 3.6–4.0 m at the high side. Passenger vehicles require roughly 2.3 m of clearance, dedicating the remaining headroom to airflow. Modules elevated 2.8 m above pavement sit in unobstructed free convection, whereas panels on a 0.3 m rooftop standoff trap heat inside a stagnant thermal boundary layer. Under peak sun, that difference typically lowers cell operating temperature by 8–12°C; paired with an N-type TOPCon temperature coefficient near −0.30%/°C, taller columns recover 2.5%–3.5% in annual energy yield. Extra clearance also evens out rear-side bifacial illumination and permits an 8°–15° tilt without the fascia encroaching on the parking envelope.
+Plan for 2.7–3.2 m of clear height at the low fascia, rising to 3.6–4.0 m at the high side. Passenger vehicles require roughly 2.3 m of clearance, dedicating the remaining headroom to airflow. Modules elevated 2.8 m above pavement sit in unobstructed free convection, whereas panels on a 0.3 m rooftop standoff trap heat inside a stagnant thermal boundary layer. Under peak sun, that difference typically lowers cell operating temperature by 8–12°C; paired with an [N-type TOPCon](/product-detail-13.html) temperature coefficient near −0.30%/°C, taller columns recover 2.5%–3.5% in annual energy yield. Extra clearance also evens out rear-side bifacial illumination and permits an 8°–15° tilt without the fascia encroaching on the parking envelope.
 
 ### Steel, Foundations, and the Corrosion Tax
 
@@ -47,7 +47,7 @@ Both 182 mm M10 and 210 mm G12 module platforms perform well overhead, but they 
 
 Switching to G12 cuts module count by roughly 15% per kilowatt—trimming clamps, rails, rail splices, and mounting labor across a 500 kWp+ deck. The trade-off is field handling: lifting a 35 kg, 3.1 m² dual-glass panel onto a 3 m canopy in steady breeze requires a disciplined two-person lift, and the larger wind-sail area demands higher clamp capacities and stricter torque inspection. M10 remains the more forgiving format for compact crews, constrained canopy depths, or fixed 5.0 m parking bay grids.
 
-Verify electrical hardware early as well. With G12 strings operating near 18 A at STC (before bifacial gain), confirm series fuse ratings, connector ampacity, and DC combiner limits before freezing the bill of materials.
+Verify electrical hardware early as well. With G12 strings operating near 18 A at STC (before [bifacial gain](/news-104.html)), confirm series fuse ratings, connector ampacity, and DC combiner limits before freezing the bill of materials.
 
 ### Bifacial Gain Is a Pavement Decision
 
@@ -65,7 +65,7 @@ Detail 20 mm module gaps and clamp placements carefully across long uninterrupte
 
 ### Self-Shading and Site Obstructions
 
-Light poles, CCTV masts, cable risers, and adjacent buildings cast sharp shadows across elevated decks. Wherever obstructions cannot be relocated, specify multi-MPPT string inverters or module-level power electronics rather than central inverters with long parallel strings—preventing one shaded panel from collapsing a 24-module string. Always require a 3D shadow study at 09:00, 12:00, and 15:00 on the winter solstice overlaid directly onto the module stringing layout.
+Light poles, CCTV masts, cable risers, and adjacent buildings cast sharp shadows across elevated decks. Wherever obstructions cannot be relocated, specify multi-MPPT [string inverters](/category-3.html) or module-level power electronics rather than central inverters with long parallel strings—preventing one shaded panel from collapsing a 24-module string. Always require a 3D shadow study at 09:00, 12:00, and 15:00 on the winter solstice overlaid directly onto the module stringing layout.
 
 ### Soiling in Arid Conditions
 

@@ -18,7 +18,7 @@ Open parking lots rank among the largest underutilized surfaces across commercia
 
 A solar carport is an elevated structural canopy erected over parking stalls, driveways, or fleet yards with photovoltaic modules integrated directly into its roof framing. Unlike rooftop arrays constrained by existing roof pitch, structural reserve capacity, and remaining membrane lifespan, a purpose-built solar canopy is engineered from the ground up to orient modules at the ideal tilt and azimuth for maximum annual generation.
 
-The electrical pathway is clean and direct. Sunlight strikes the overhead PV modules to generate direct current (DC) power, which travels down concealed raceways inside the steel or aluminum support columns to string or central inverters positioned at the perimeter of the lot. The inverters convert DC into grid-synchronized alternating current (AC) to power adjacent buildings, supply on-site EV chargers, or export surplus kilowatt-hours back to the utility grid under net metering or feed-in tariff agreements.
+The electrical pathway is clean and direct. Sunlight strikes the overhead [PV modules](/category-1.html) to generate direct current (DC) power, which travels down concealed raceways inside the steel or aluminum support columns to string or central inverters positioned at the perimeter of the lot. The inverters convert DC into grid-synchronized alternating current (AC) to power adjacent buildings, supply on-site EV chargers, or export surplus kilowatt-hours back to the utility grid under net metering or feed-in tariff agreements.
 
 ## Financial and Operational Benefits for Property Owners
 
@@ -61,7 +61,7 @@ Retrofitting EV chargers into an open lot requires saw-cutting asphalt, excavati
 Facility owners can match charger power levels to site dwell times:
 
 * **Workplaces, Campuses, and Multifamily Properties:** Typically deploy Level 2 AC chargers rated between 7.2 kW and 19.2 kW, replenishing daily commuter range comfortably over four- to eight-hour parking windows.
-* **Retail Centers, Highway Stops, and Fleet Depots:** Commonly install DC fast chargers (DCFC) ranging from 50 kW to 350 kW, paired with on-site battery energy storage to shave sudden grid demand spikes when multiple vehicles charge simultaneously.
+* **Retail Centers, Highway Stops, and Fleet Depots:** Commonly install DC fast chargers (DCFC) ranging from 50 kW to 350 kW, paired with on-site [battery energy storage](/category-4.html) to shave sudden grid demand spikes when multiple vehicles charge simultaneously.
 
 ## Selecting High-Efficiency Solar Modules for Canopy Installations
 

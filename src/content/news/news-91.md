@@ -10,7 +10,7 @@ description: "N-type TOPCon and HJT modules deliver 3% to 5% higher energy yield
 keywords: "N-Type PV Modules in Hot Climates"
 ---
 
-N-type photovoltaic modules—led by Tunnel Oxide Passivated Contact (TOPCon) and Heterojunction (HJT) architectures—consistently produce 3% to 5% higher annual specific yield than legacy P-type PERC panels in high-temperature regions. Across utility and commercial-and-industrial (C&I) installations in the Middle East, North Africa, Australia, and Southeast Asia, midday cell temperatures routinely hit 65°C to 75°C. Under that thermal load, N-type cells protect power output through flatter temperature coefficients (−0.29%/°C for TOPCon and down to −0.24%/°C for HJT, versus −0.35%/°C for P-type PERC), near-zero Light-Induced Degradation (LID), and 80%–85% bifaciality.
+N-type photovoltaic modules—led by Tunnel Oxide Passivated Contact (TOPCon) and Heterojunction (HJT) architectures—consistently produce 3% to 5% higher annual specific yield than legacy [P-type PERC](/product-detail-2.html) panels in high-temperature regions. Across utility and commercial-and-industrial (C&I) installations in the Middle East, North Africa, Australia, and Southeast Asia, midday cell temperatures routinely hit 65°C to 75°C. Under that thermal load, N-type cells protect power output through flatter temperature coefficients (−0.29%/°C for TOPCon and down to −0.24%/°C for HJT, versus −0.35%/°C for P-type PERC), near-zero Light-Induced Degradation (LID), and 80%–85% bifaciality.
 
 For EPC contractors, project developers, and B2B buyers, moving to N-type modules is no longer just a nameplate efficiency upgrade—it is a core Levelized Cost of Energy (LCOE) strategy. Capturing those gains in extreme heat depends on matching wafer format, Balance of System (BOS) current ratings, and desert-grade Bill of Materials (BOM) durability.
 
@@ -35,11 +35,11 @@ N-type silicon dopes the wafer with phosphorus instead of boron, eliminating bor
 | **Annual Linear Degradation** | 0.45% – 0.50% | 0.40% | 0.35% – 0.40% |
 | **LID / LeTID Susceptibility** | Moderate to High | Negligible | Negligible |
 
-When field cell temperatures run 40°C above STC, TOPCon retains roughly 2.0%–2.4% more relative power purely on its temperature coefficient, while HJT retains up to 4.4%. Paired with slower first-year and linear annual degradation, hot-climate projects realize compounding kilowatt-hour advantages across a 30-year operating horizon.
+When field cell temperatures run 40°C above STC, TOPCon retains roughly 2.0%–2.4% more relative power purely on its [temperature coefficient](/news-104.html), while HJT retains up to 4.4%. Paired with slower first-year and linear annual degradation, hot-climate projects realize compounding kilowatt-hour advantages across a 30-year operating horizon.
 
 ## Engineering Comparison: 182 mm M10 vs. 210 mm G12 N-Type Formats
 
-Beyond cell chemistry, project engineers must weigh competing wafer geometries. Utility and large C&I tenders center on three N-type TOPCon platforms: standard 182 mm (M10), rectangular 182 × 210 mm (G12R / 210R), and full-square 210 mm (G12)—each carrying distinct mechanical, electrical, and BOS implications in hot climates.
+Beyond cell chemistry, project engineers must weigh competing wafer geometries. Utility and large C&I tenders center on three [N-type TOPCon](/product-detail-13.html) platforms: standard 182 mm (M10), rectangular 182 × 210 mm (G12R / 210R), and full-square 210 mm (G12)—each carrying distinct mechanical, electrical, and BOS implications in hot climates.
 
 | Technical Specification | 182 mm M10 (144 Half-Cut) | 210R Rectangular (132 Half-Cut) | 210 mm G12 (132 Half-Cut) |
 | :--- | :--- | :--- | :--- |

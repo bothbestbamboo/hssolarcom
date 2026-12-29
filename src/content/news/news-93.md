@@ -44,7 +44,7 @@ Consistent execution protects AR glass far better than specialty tools alone. St
 5. **Top-Down Final Rinse:** Flush loosened soil off the bottom edge with low-pressure water, following with a low-TDS rinse if mineral spotting appears.
 6. **Post-Wash Inspection:** Check glass faces, aluminum frames, mid-clamps, and junction boxes for hairline cracks, thermal hotspots, or moisture ingress before re-energizing isolated strings.
 
-Hold spray nozzles at least 300 mm off the glass surface and never aim streams directly into frame seals, backsheet edges, or MC4 connector boots. Abrasive pads, scouring powders, solvents, and high-pressure washers have no place on PV glass.
+Hold spray nozzles at least 300 mm off the glass surface and never aim streams directly into frame seals, backsheet edges, or [MC4 connector](/news-92.html) boots. Abrasive pads, scouring powders, solvents, and high-pressure washers have no place on PV glass.
 
 ## Dry Cleaning, Robots, and Abrasion Control
 
@@ -89,4 +89,4 @@ Frameless dual-glass modules eliminate the lower aluminum ledge where mud collec
 
 A sound desert O&M specification locks down four elements upfront: soiling telemetry with clear economic wash triggers, maximum TDS water-quality ceilings and nozzle limits, approved soft-brush materials and robot frame compatibility, and verified structural clamp-zone clearances from the module supplier.
 
-Homesun supplies desert-ready PV modules and provides datasheet-level confirmation of frame geometry, mechanical load limits, clamp zones, and electrical ratings—ensuring O&M robotics, water budgets, and string protection are engineered around verified hardware specs rather than field assumptions.
+Homesun supplies desert-ready [PV modules](/category-1.html) and provides datasheet-level confirmation of frame geometry, mechanical load limits, clamp zones, and electrical ratings—ensuring O&M robotics, water budgets, and string protection are engineered around verified hardware specs rather than field assumptions.

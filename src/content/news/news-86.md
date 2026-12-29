@@ -10,13 +10,13 @@ description: "A string inverter is the best solar inverter for home arrays that 
 keywords: "solar inverter for home"
 ---
 
-For a shade-free 6–10 kW residential array in a temperate climate, a string inverter remains the most practical solar inverter for home use: a modern dual-MPPT unit achieves 97.5–98.2% peak efficiency at roughly USD 0.08–0.12/W, whereas microinverters cost two to three times as much per watt for essentially the same annual harvest. Microinverters become the right engineering choice when an array spans three or more roof orientations, faces unavoidable localized shading, or requires module-level monitoring and built-in rapid shutdown. Hybrid inverters make the most sense whenever battery storage is planned within five years or backup power is part of the design brief. Three variables govern the selection: MPPT count relative to roof planes, module short-circuit current against inverter input limits, and DC/AC sizing relative to local irradiance.
+For a shade-free 6–10 kW residential array in a temperate climate, a string inverter remains the most practical solar inverter for home use: a modern dual-MPPT unit achieves 97.5–98.2% peak efficiency at roughly USD 0.08–0.12/W, whereas microinverters cost two to three times as much per watt for essentially the same annual harvest. Microinverters become the right engineering choice when an array spans three or more roof orientations, faces unavoidable localized shading, or requires module-level monitoring and built-in rapid shutdown. [Hybrid inverters](/category-13.html) make the most sense whenever battery storage is planned within five years or backup power is part of the design brief. Three variables govern the selection: MPPT count relative to roof planes, module short-circuit current against inverter input limits, and DC/AC sizing relative to local irradiance.
 
 ## How Each Topology Shapes Array Design
 
 ### String Inverters: One MPPT per Roof Plane
 
-A string inverter wires 8 to 20 solar modules in series and tracks the maximum power point across the entire string. Residential units typically span 3–10 kW AC with one to three MPPTs, a 1,000 V (occasionally 1,100 V) DC voltage ceiling, and 13.5–26 A of usable current per MPPT channel. Voltage window design is the primary boundary: a 72-cell 182 mm module carries roughly 50 V open-circuit at 25°C, and with a Voc temperature coefficient around −0.27%/°C it climbs nearly 4 V at −10°C—making 20 modules the practical ceiling on a 1,000 V platform and 18 the standard working limit. The trade-off is shade granularity: shading a single module pulls down output across the string, with bypass diodes recovering only part of the loss.
+A string inverter wires 8 to 20 [solar modules](/category-1.html) in series and tracks the maximum power point across the entire string. Residential units typically span 3–10 kW AC with one to three MPPTs, a 1,000 V (occasionally 1,100 V) DC voltage ceiling, and 13.5–26 A of usable current per MPPT channel. Voltage window design is the primary boundary: a 72-cell 182 mm module carries roughly 50 V open-circuit at 25°C, and with a Voc temperature coefficient around −0.27%/°C it climbs nearly 4 V at −10°C—making 20 modules the practical ceiling on a 1,000 V platform and 18 the standard working limit. The trade-off is shade granularity: shading a single module pulls down output across the string, with bypass diodes recovering only part of the loss.
 
 ### Microinverters: One MPPT per Module
 
@@ -73,7 +73,7 @@ Oversizing the DC array relative to inverter AC capacity is standard engineering
 | **Maritime or Cloudy (< 1,200 kWh/m²)** | 1.35–1.45 | 0.3–0.8% |
 | **Snow-Load Site with Winter Peaking** | 1.20–1.30 | Seasonal, negligible |
 
-A 1.30 DC/AC ratio on a temperate roof typically clips just 0.5–1.0% of annual generation while unlocking 20–25% more morning, evening, and cloudy-day production—a trade-off that usually pays back within two years. Push past 1.45 in sunny, cool climates, however, and clipping losses erode the return.
+A 1.30 [DC/AC ratio](/news-111.html) on a temperate roof typically clips just 0.5–1.0% of annual generation while unlocking 20–25% more morning, evening, and cloudy-day production—a trade-off that usually pays back within two years. Push past 1.45 in sunny, cool climates, however, and clipping losses erode the return.
 
 ## Where Microinverters Earn Their Premium
 

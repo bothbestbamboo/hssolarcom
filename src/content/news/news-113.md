@@ -10,7 +10,7 @@ description: "Compare Sungrow C&I and utility inverters (SG50CX-P2, SG125CX-P2, 
 keywords: "Sungrow inverters and BESS, Sungrow SG125CX-P2, Sungrow SG350HX-20, Sungrow PowerStack 255CS, Sungrow PowerTitan 2.0 PowerTitan 3.0"
 ---
 
-Choose **Sungrow CX-P2 or CX-P3 three-phase string inverters** (50 to 125 kW, 1,100 V max DC, 400 V AC) for commercial and industrial rooftops needing granular multi-MPPT shading control and IP66/C5 protection. Step up to **SG350HX / SG350HX-20 utility string inverters** (352 kVA, 1,500 V DC, 800 V AC) or the **1+X Modular Inverter** (1.1 to 8.8 MW) when ground-mount arrays need lower cabling cost, weak-grid stability, or modular field servicing. For lithium iron phosphate (LFP) storage, pair C&I loads with **PowerStack 200CS/255CS** liquid-cooled cabinets (229 to 257 kWh) and deploy **PowerTitan 2.0 or PowerTitan 3.0** AC-block containers (5.015 to 12.5 MWh) for utility dispatch and grid-forming reserves. Across every tier, project yield depends on matching exact model suffixes, high-temperature derating, and bifacial module current to inverter MPPT limits.
+Choose **Sungrow CX-P2 or CX-P3 three-phase [string inverters](/category-3.html)** (50 to 125 kW, 1,100 V max DC, 400 V AC) for commercial and industrial rooftops needing granular multi-MPPT shading control and IP66/C5 protection. Step up to **SG350HX / SG350HX-20 utility string inverters** (352 kVA, 1,500 V DC, 800 V AC) or the **1+X Modular Inverter** (1.1 to 8.8 MW) when ground-mount arrays need lower cabling cost, weak-grid stability, or modular field servicing. For lithium iron phosphate (LFP) storage, pair C&I loads with **PowerStack 200CS/255CS** liquid-cooled cabinets (229 to 257 kWh) and deploy **PowerTitan 2.0 or PowerTitan 3.0** AC-block containers (5.015 to 12.5 MWh) for utility dispatch and grid-forming reserves. Across every tier, project yield depends on matching exact model suffixes, high-temperature derating, and bifacial module current to inverter MPPT limits.
 
 ## C&I String Inverters (1,100 V DC)
 
@@ -22,7 +22,7 @@ Factories, warehouses, and solar carports usually connect at 400 V (or regional 
 
 The **SG50CX-P2** covers 36 to 50 kW sites with 4 independent MPPTs, 8 string inputs, 1,100 V max DC input, and 98.5% peak efficiency. Lighter chassis weight and buckle-style connectors shorten mounting time on distributed retail roofs, farm sheds, and canopy steel.
 
-On roofs past 200 kWp, stepping up to the **SG110CX-P2** (110 kW AC, 12 MPPTs, 24 inputs) trims AC combiner boxes, conduit runs, and mounting labor per megawatt. Both models include **IP66 protection**, **C5 anti-corrosion coating** for coastal sites, **DC Type I+II and AC Type II SPDs**, and **AFCI 2.0** arc-fault detection.
+On roofs past 200 kWp, stepping up to the **SG110CX-P2** (110 kW AC, 12 MPPTs, 24 inputs) trims AC combiner boxes, conduit runs, and mounting labor per megawatt. Both models include **IP66 protection**, **C5 anti-corrosion coating** for coastal sites, **DC [Type I+II](/news-102.html) and AC Type II SPDs**, and **AFCI 2.0** arc-fault detection.
 
 ### SG125CX-P2 vs. SG125CX-P3
 
@@ -93,7 +93,7 @@ Containerized utility storage shifted from separate DC blocks and PCS skids to p
 
 ## Pairing PV Modules with Sungrow Arrays
 
-Modern **N-type TOPCon** bifacial modules (182R, 210R, 210 mm wafers) hit **22.5% to 23.2% efficiency**, **−0.29%/°C** temperature coefficient, and **5,400 Pa front / 2,400 Pa rear** load ratings. Above 42°C ambient in deserts, **N-type HJT** modules (22.8% to 23.6% efficiency, **−0.24%/°C**, up to 85% bifaciality) hold higher afternoon string voltage.
+Modern **N-type TOPCon** bifacial modules (182R, 210R, 210 mm wafers) hit **22.5% to 23.2% efficiency**, **−0.29%/°C** temperature coefficient, and **5,400 Pa front / 2,400 Pa rear** load ratings. Above 42°C ambient in deserts, **[N-type HJT](/product-detail-4.html)** modules (22.8% to 23.6% efficiency, **−0.24%/°C**, up to 85% bifaciality) hold higher afternoon string voltage.
 
 ### Current Matching and DC/AC Ratios
 

@@ -38,7 +38,7 @@ Shorter days and low solar angles reduce winter daily kilowatt-hours relative to
 
 That cold air drives open-circuit string voltage sharply higher. Across northern sites experiencing −25°C winter lows, string Voc can surge 12% to 16% above 25°C STC values. Engineers must always size string lengths to the site's record-low temperature—never seasonal averages—to stay safely inside 1,000 V or 1,500 V inverter DC ceilings.
 
-Fresh snow adds a second winter advantage for bifacial arrays, reflecting 70% to 85% of incident sunlight onto rear cells compared with 15% to 25% for bare soil or asphalt. When winter sun illuminates snow beneath elevated trackers, rear-side bifacial gain helps offset lower direct irradiance.
+Fresh snow adds a second winter advantage for bifacial arrays, reflecting 70% to 85% of incident sunlight onto rear cells compared with 15% to 25% for bare soil or asphalt. When winter sun illuminates snow beneath elevated trackers, rear-side [bifacial gain](/news-104.html) helps offset lower direct irradiance.
 
 ### Spring and Autumn: Peak Instantaneous Power Windows
 
@@ -50,11 +50,11 @@ With cells hovering near 35°C to 42°C instead of 70°C, arrays engineered with
 
 Delivering 14 to 15 hours of daylight in temperate latitudes, June, July, and August still account for the largest share of annual energy production—even as thermal losses hit their yearly peak.
 
-On 38°C desert or industrial-roof afternoons, cells regularly reach 68°C to 75°C. At +45°C above STC, a legacy P-type PERC panel rated at −0.35%/°C surrenders nearly 15.8% of rated power. Stepping up to an N-type TOPCon module rated at −0.29%/°C trims that thermal penalty to roughly 13.0%, preserving valuable kilowatt-hours right during peak afternoon utility tariffs.
+On 38°C desert or industrial-roof afternoons, cells regularly reach 68°C to 75°C. At +45°C above STC, a legacy P-type PERC panel rated at −0.35%/°C surrenders nearly 15.8% of rated power. Stepping up to an [N-type TOPCon](/product-detail-13.html) module rated at −0.29%/°C trims that thermal penalty to roughly 13.0%, preserving valuable kilowatt-hours right during peak afternoon utility tariffs.
 
 ## Comparing Module Formats and Cell Architectures Across Thermal Regimes
 
-Cell chemistry and wafer size govern how commercial arrays respond to seasonal temperature swings and structural weather loads. Current utility and C&I procurement centers on N-type TOPCon and legacy P-type PERC modules built on 182 mm (M10) and 210 mm (G12) wafers.
+Cell chemistry and wafer size govern how commercial arrays respond to seasonal temperature swings and structural weather loads. Current utility and C&I procurement centers on N-type TOPCon and legacy P-type [PERC modules](/product-detail-2.html) built on 182 mm (M10) and 210 mm (G12) wafers.
 
 | Technical Specification | 182 mm M10 P-Type PERC (144 Half-Cell) | 182 mm M10 N-Type TOPCon (144 Half-Cell) | 210 mm G12 N-Type TOPCon (132 Half-Cell) |
 | :--- | :--- | :--- | :--- |

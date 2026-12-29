@@ -36,7 +36,7 @@ Residential ground-mounted systems generally add $0.30 to $0.80 per watt over co
 
 At commercial, agricultural, and utility scales above 100 kW, those economics reverse. Ground-mounted solar becomes cheaper per watt than commercial rooftops because crews drive steel piles rapidly with heavy machinery, eliminate crane lifts and rooftop fall-protection rigging, and deploy large-format high-wattage panels without roof dead-load restrictions.
 
-Lifecycle roof costs also warrant close attention. Quality solar panels operate reliably for 25 to 30+ years, whereas standard asphalt shingles typically last 20 to 25 years. Mounting solar on a 12- to 15-year-old roof virtually guarantees spending $3,000 to $6,000 down the road to detach, store, and reinstall the array during reroofing—an expense ground-mounted arrays eliminate completely.
+Lifecycle roof costs also warrant close attention. Quality [solar panels](/category-1.html) operate reliably for 25 to 30+ years, whereas standard asphalt shingles typically last 20 to 25 years. Mounting solar on a 12- to 15-year-old roof virtually guarantees spending $3,000 to $6,000 down the road to detach, store, and reinstall the array during reroofing—an expense ground-mounted arrays eliminate completely.
 
 ## Pros and Cons of Roof-Mounted Solar
 

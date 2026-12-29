@@ -10,7 +10,7 @@ description: "PID-free solar modules prevent up to 30% early-stage power loss un
 keywords: "PID-free solar modules"
 ---
 
-PID-free solar modules protect utility-scale and commercial photovoltaic assets by holding Potential Induced Degradation (PID) power loss below 2% under 1,500 V DC stress—preventing the 15% to 30% output collapses recorded in unmitigated high-voltage arrays during their first five years of operation. True immunity demands dual-layer engineering: tuning cell-level silicon nitride anti-reflective coatings and aluminum oxide passivation to block charge drift, while replacing standard ethylene vinyl acetate (EVA) with high-volume-resistivity polyolefin elastomer (POE) or co-extruded EPE encapsulants. For EPCs and asset owners deploying 182 mm M10 and 210 mm G12 platforms, intrinsic module-level PID resistance removes the Balance of System capital cost, maintenance burden, and parasitic losses of external inverter recovery gear.
+PID-free [solar modules](/category-1.html) protect utility-scale and commercial photovoltaic assets by holding Potential Induced Degradation (PID) power loss below 2% under 1,500 V DC stress—preventing the 15% to 30% output collapses recorded in unmitigated high-voltage arrays during their first five years of operation. True immunity demands dual-layer engineering: tuning cell-level silicon nitride anti-reflective coatings and aluminum oxide passivation to block charge drift, while replacing standard ethylene vinyl acetate (EVA) with high-volume-resistivity polyolefin elastomer (POE) or co-extruded EPE encapsulants. For EPCs and asset owners deploying 182 mm M10 and 210 mm G12 platforms, intrinsic module-level PID resistance removes the Balance of System capital cost, maintenance burden, and parasitic losses of external inverter recovery gear.
 
 ## The Physics of Potential Induced Degradation in 1,500 V PV Strings
 
@@ -20,11 +20,11 @@ Under heat, morning dew, or coastal humidity, moisture reduces the surface resis
 
 ### Shunting PID (PID-s)
 
-Prevalent in conventional P-type PERC cells under negative bias, PID-s occurs when sodium ions penetrate the front silicon nitride anti-reflective film and precipitate inside crystal stacking faults spanning the p–n junction. Those conductive sodium pathways form localized micro-shunts that collapse parallel shunt resistance—producing severe fill-factor decay, steep Voc drops, and disproportionate output losses during low-light morning and late-afternoon hours.
+Prevalent in conventional [P-type PERC](/product-detail-2.html) cells under negative bias, PID-s occurs when sodium ions penetrate the front silicon nitride anti-reflective film and precipitate inside crystal stacking faults spanning the p–n junction. Those conductive sodium pathways form localized micro-shunts that collapse parallel shunt resistance—producing severe fill-factor decay, steep Voc drops, and disproportionate output losses during low-light morning and late-afternoon hours.
 
 ### Polarization PID (PID-p)
 
-N-type TOPCon and heterojunction (HJT) cells resist classic shunting far better than P-type PERC, yet remain vulnerable to surface polarization under specific bias polarities. In PID-p, external charges accumulate within the dielectric passivation stack on either the front boron-doped emitter or rear tunnel-oxide layer. Rather than physically shorting the junction, trapped static charge pulls minority carriers toward the silicon surface, spiking recombination velocity and suppressing both current and voltage. On bifacial plants, rear-side PID-p can quietly erode bifacial gain even while front-side flash checks appear healthy.
+[N-type TOPCon](/product-detail-13.html) and heterojunction (HJT) cells resist classic shunting far better than P-type PERC, yet remain vulnerable to surface polarization under specific bias polarities. In PID-p, external charges accumulate within the dielectric passivation stack on either the front boron-doped emitter or rear tunnel-oxide layer. Rather than physically shorting the junction, trapped static charge pulls minority carriers toward the silicon surface, spiking recombination velocity and suppressing both current and voltage. On bifacial plants, rear-side PID-p can quietly erode bifacial gain even while front-side flash checks appear healthy.
 
 ## Cell Passivation, Encapsulation Chemistry, and IEC 62804-1 Testing
 
