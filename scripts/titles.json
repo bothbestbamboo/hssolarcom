@@ -269,10 +269,13 @@
     "date": "2026-12-29 02:05:53"
   },
   {
+    "id": 115,
     "title": "Hybrid Inverters for Unstable Grids: Specs, Modes & Sizing",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "slug": "news-115",
+    "image": "/Uploads/images/2026/hybrid-inverters-unstable-grids-specs-sizing.jpg",
+    "published": true,
+    "model": "Pro",
+    "date": "2026-12-30 02:16:46"
   },
   {
     "title": "Solar PV Grounding, Lightning & Surge Protection Checklist",
