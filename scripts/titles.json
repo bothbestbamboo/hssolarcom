@@ -278,10 +278,13 @@
     "date": "2026-12-30 02:16:46"
   },
   {
+    "id": 116,
     "title": "Solar PV Grounding, Lightning & Surge Protection Checklist",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "slug": "news-116",
+    "image": "/Uploads/images/2026/solar-pv-grounding-lightning-surge-protection-checklist.jpg",
+    "published": true,
+    "model": "Pro",
+    "date": "2026-12-31 02:16:24"
   },
   {
     "title": "Solar Pump Inverter Sizing: Matching Head, Flow & PV Arrays",
