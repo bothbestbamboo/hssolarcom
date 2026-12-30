@@ -3,9 +3,9 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview --host 127.0.0.1"
   },
   "dependencies": {
     "astro": "^5.7.0"

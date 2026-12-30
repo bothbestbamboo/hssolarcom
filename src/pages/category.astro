@@ -32,7 +32,7 @@ const products = (await getCollection('products')).sort(
       <div class="hs-main-col">
         {POPULAR_TAGS.length > 0 && (
           <div class="hs-quick-tags" aria-label="Popular Tags">
-            <span class="hs-quick-tags-label">Popular Tags:</span>
+            <span class="hs-quick-tags-label">Popular tags:</span>
             {POPULAR_TAGS.map((tag) => (
               <a href={`/category-tags-${tag.id}.html`} class="hs-quick-tag-pill">
                 {tag.name}
@@ -89,7 +89,7 @@ const products = (await getCollection('products')).sort(
 
         <div id="no-result" class="hs-empty-box" hidden>
           No matching solar products found. Try another keyword or{' '}
-          <a href="/contact-us.html" style="color: #2596d1; font-weight: 600;">contact our sales team</a>{' '}
+          <a href="/contact-us.html" class="hs-empty-link">contact our sales team</a>{' '}
           for custom specifications.
         </div>
       </div>
@@ -159,74 +159,84 @@ const products = (await getCollection('products')).sort(
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    padding: 14px 18px;
+    padding: 16px 20px;
     margin-bottom: 20px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 8px;
   }
   .hs-quick-tags-label {
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     color: #0f172a;
     margin-right: 4px;
   }
   .hs-quick-tag-pill {
     display: inline-flex;
     align-items: center;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #f6f8fa;
+    border: 1px solid rgba(15, 23, 42, 0.1);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
     color: #334155;
-    transition: all 0.18s ease;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
   .hs-quick-tag-pill:hover {
-    background: #2596d1;
+    background: #eef6fb;
     border-color: #2596d1;
-    color: #ffffff;
+    color: #166ea1;
   }
   .hs-search-banner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 18px;
-    margin-bottom: 22px;
-    border-radius: 12px;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1e3a8a;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: #eef6fb;
+    border: 1px solid rgba(22, 110, 161, 0.24);
+    color: #0f172a;
     font-size: 14px;
   }
   .hs-search-banner[hidden] {
     display: none;
   }
   .hs-search-count {
-    margin-left: 6px;
+    margin-left: 8px;
     color: #475569;
-    font-size: 13px;
+    font-family: var(--hs-font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
   }
   .hs-search-clear {
-    padding: 5px 14px;
-    border-radius: 999px;
+    padding: 6px 12px;
+    border-radius: 6px;
     background: #ffffff;
-    border: 1px solid #93c5fd;
-    color: #1a7bb9;
-    font-size: 12.5px;
-    font-weight: 600;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 500;
     white-space: nowrap;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
   .hs-search-clear:hover {
-    background: #2596d1;
-    border-color: #2596d1;
+    background: #166ea1;
+    border-color: #166ea1;
     color: #ffffff;
   }
-  /* 将卡片左上角标签移至右上角，避免遮挡主图左上角数字 */
-  .hs-pro-media .hs-pro-badge {
-    left: auto !important;
-    right: 12px !important;
+  .hs-empty-link {
+    color: #166ea1;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>

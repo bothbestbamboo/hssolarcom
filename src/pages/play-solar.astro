@@ -12,7 +12,7 @@ const defaultIntroMap: Record<number, { title: string; image: string; summary: s
   },
   9: {
     title: 'Benefits of PV System',
-    image: '/Uploads/images/20241116/67386b51b8d3e.jpg',
+    image: '/Uploads/images/redesign/benefits-of-pv-system.jpg',
     summary:
       'Whether on-grid, off-grid, or hybrid, a tailored Homesun PV system maximizes energy independence and lowers utility bills. Adding energy storage increases your self-consumption share and ensures stable backup power during grid outages.',
   },
@@ -26,7 +26,7 @@ const defaultIntroMap: Record<number, { title: string; image: string; summary: s
     title: 'Future Clean Energy',
     image: '/Uploads/images/20241125/67446bdacd824.jpg',
     summary:
-      'As global industries transition to decarbonized power, high-efficiency N-Type and HJT solar panels are leading the renewable revolution through higher conversion efficiency, longer warranties, and lower levelized energy costs.',
+      'As global industries transition to decarbonized power, high-efficiency N-Type and HJT solar panels are leading the shift toward clean energy through higher conversion efficiency, longer warranties, and lower levelized energy costs.',
   },
 };
 
@@ -67,7 +67,7 @@ const PLAY_BANNER = '/Public/theme/default/image/play-solar.jpg';
     breadcrumbs={[{ label: 'Play Solar' }]}
   />
 
-  <!-- 吸顶章节快捷切换条 -->
+  <!-- 吸顶章节快捷切换条（去毛玻璃、6px 工程矩形按钮） -->
   <div class="hs-play-anchor-wrap">
     <div class="hs-inner-container">
       <nav class="hs-play-nav" aria-label="Knowledge topics">
@@ -99,12 +99,12 @@ const PLAY_BANNER = '/Public/theme/default/image/play-solar.jpg';
             </picture>
           </div>
           <div class="hs-play-body">
-            <span class="hs-play-step">CHAPTER 0{idx + 1}</span>
+            <span class="hs-play-step">Chapter 0{idx + 1}</span>
             <h2>{sec.title}</h2>
             <p>{sec.summary}</p>
             <a href={`/news-${sec.id}.html`} class="hs-play-btn">
               Read Full Guide
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
         </article>
@@ -121,7 +121,7 @@ const PLAY_BANNER = '/Public/theme/default/image/play-solar.jpg';
       function getOffset() {
         const header = document.querySelector('header');
         const nav = document.querySelector('.hs-play-anchor-wrap');
-        return (header ? header.offsetHeight : 88) + (nav ? nav.offsetHeight : 60) + 20;
+        return (header ? header.offsetHeight : 96) + (nav ? nav.offsetHeight : 60) + 20;
       }
 
       pills.forEach((pill) => {
@@ -161,50 +161,58 @@ const PLAY_BANNER = '/Public/theme/default/image/play-solar.jpg';
 <style>
   .hs-play-anchor-wrap {
     position: sticky;
-    top: 86px;
+    top: 96px;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid #e2e8f0;
-    padding: 14px 0;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+    padding: 12px 0;
   }
 
   .hs-play-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
+    justify-content: flex-start;
+    gap: 8px;
   }
 
   .hs-play-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 18px;
-    border-radius: 999px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: #f6f8fa;
+    border: 1px solid rgba(15, 23, 42, 0.1);
     color: #334155;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.2s ease;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-play-pill span {
+    font-family: var(--hs-font-mono);
     font-size: 12px;
-    font-weight: 700;
-    color: #2596d1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: #166ea1;
   }
 
-  .hs-play-pill:hover,
-  .hs-play-pill.is-active {
-    background: #2596d1;
+  .hs-play-pill:hover {
+    background: #eef6fb;
     border-color: #2596d1;
+    color: #166ea1;
+  }
+
+  .hs-play-pill.is-active {
+    background: #166ea1;
+    border-color: #166ea1;
     color: #ffffff;
   }
 
-  .hs-play-pill:hover span,
   .hs-play-pill.is-active span {
     color: #bae6fd;
   }
@@ -212,21 +220,22 @@ const PLAY_BANNER = '/Public/theme/default/image/play-solar.jpg';
   .hs-play-stack {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 24px;
   }
 
   .hs-play-card {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
   }
 
   .hs-play-card.is-reverse .hs-play-media {
     order: 2;
+    border-right: none;
+    border-left: 1px solid rgba(15, 23, 42, 0.08);
   }
 
   .hs-play-card.is-reverse .hs-play-body {
@@ -236,7 +245,8 @@ const PLAY_BANNER = '/Public/theme/default/image/play-solar.jpg';
   .hs-play-media {
     min-height: 320px;
     overflow: hidden;
-    background: #e2e8f0;
+    background: #f6f8fa;
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
   }
 
   .hs-play-media img {
@@ -244,40 +254,41 @@ const PLAY_BANNER = '/Public/theme/default/image/play-solar.jpg';
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.5s ease;
-  }
-
-  .hs-play-card:hover .hs-play-media img {
-    transform: scale(1.05);
   }
 
   .hs-play-body {
-    padding: 42px 44px;
+    padding: 36px 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
 
   .hs-play-step {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: #2596d1;
-    margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    padding-left: 10px;
+    border-left: 2px solid #2596d1;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    color: #166ea1;
+    margin-bottom: 12px;
   }
 
   .hs-play-body h2 {
-    margin: 0 0 16px;
-    font-size: 28px;
-    font-weight: 700;
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 600;
     line-height: 1.28;
+    letter-spacing: -0.02em;
     color: #0f172a;
   }
 
   .hs-play-body p {
-    margin: 0 0 26px;
-    font-size: 15.5px;
-    line-height: 1.75;
+    margin: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.7;
     color: #475569;
   }
 
@@ -287,31 +298,44 @@ const PLAY_BANNER = '/Public/theme/default/image/play-solar.jpg';
     align-items: center;
     gap: 8px;
     height: 44px;
-    padding: 0 24px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #2596d1 0%, #1a7bb9 100%);
+    padding: 0 20px;
+    border-radius: 6px;
+    border: 1px solid #166ea1;
+    background: #166ea1;
     color: #ffffff;
-    font-size: 14.5px;
-    font-weight: 600;
-    box-shadow: 0 8px 18px rgba(37, 150, 209, 0.24);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      transform 120ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-play-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(37, 150, 209, 0.34);
+    background: #115780;
+    border-color: #115780;
     color: #ffffff;
+  }
+
+  .hs-play-btn:active {
+    transform: scale(0.98);
+  }
+
+  @media (max-width: 1260px) {
+    .hs-play-anchor-wrap {
+      top: 88px;
+    }
   }
 
   @media (max-width: 991px) {
     .hs-play-anchor-wrap {
-      top: 58px;
+      top: 64px;
     }
     .hs-play-card {
       grid-template-columns: 1fr;
     }
     .hs-play-card.is-reverse .hs-play-media {
       order: 1;
+      border-left: none;
     }
     .hs-play-card.is-reverse .hs-play-body {
       order: 2;
@@ -319,9 +343,11 @@ const PLAY_BANNER = '/Public/theme/default/image/play-solar.jpg';
     .hs-play-media {
       min-height: 0;
       aspect-ratio: 16 / 10;
+      border-right: none;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
     }
     .hs-play-body {
-      padding: 26px 22px;
+      padding: 24px 20px;
     }
     .hs-play-body h2 {
       font-size: 22px;

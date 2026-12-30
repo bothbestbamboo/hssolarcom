@@ -37,19 +37,19 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
       </div>
 
       <div class="hs-footer-contacts">
-        <a rel="nofollow" href={`Tel:${SITE.phone}`} class="hs-contact-pill">
-          <span class="hs-pill-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a rel="nofollow" href={`Tel:${SITE.phone}`} class="hs-contact-card">
+          <span class="hs-contact-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </span>
           <span>
             <small>Phone / WhatsApp</small>
-            <strong>{SITE.phone}</strong>
+            <strong class="hs-mono-val">{SITE.phone}</strong>
           </span>
         </a>
 
-        <a rel="nofollow" href={`mailto:${SITE.email}`} class="hs-contact-pill">
-          <span class="hs-pill-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <a rel="nofollow" href={`mailto:${SITE.email}`} class="hs-contact-card">
+          <span class="hs-contact-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </span>
           <span>
             <small>Sales Email</small>
@@ -57,9 +57,9 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
           </span>
         </a>
 
-        <div class="hs-contact-pill">
-          <span class="hs-pill-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="hs-contact-card">
+          <span class="hs-contact-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           </span>
           <span>
             <small>Factory Address</small>
@@ -88,17 +88,17 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
             name="email"
             id="user_email"
             type="email"
-            placeholder="Enter your business email..."
+            placeholder="Business email"
             lay-verify="required|email"
             lay-reqText="Please enter a valid email"
           />
           <button type="submit" lay-submit lay-filter="send" aria-label="Subscribe">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           </button>
         </form>
 
         <div class="hs-footer-tags">
-          <span class="hs-tags-label">Popular Tags:</span>
+          <span class="hs-tags-label">Popular tags</span>
           <div class="hs-tags-list">
             {POPULAR_TAGS.map((tag) => (
               <a href={`/category-tags-${tag.id}.html`}>{tag.name}</a>
@@ -117,7 +117,7 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
         </ul>
       </div>
 
-      <!-- 列 3：快捷导航（补齐原 Support 空白） -->
+      <!-- 列 3：快捷导航 -->
       <div class="hs-footer-col">
         <div class="hs-footer-heading">Quick Links</div>
         <ul class="hs-footer-links">
@@ -156,45 +156,12 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   </div>
 </footer>
 
-<!-- 返回顶部按钮（保留 .back_top 供 demo.js 自动控制显示与平滑滚动） -->
+<!-- 返回顶部按钮（保留 .back_top 供 demo.js 自动控制显示与平滑滚动，静默收敛） -->
 <a href="javascript:;" class="back_top hs-back-top" aria-label="Back to Top" title="Back to Top">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
 </a>
 
-<!-- 桌面端右侧极简联系悬浮栏 -->
-<aside class="hs-side-dock" aria-label="Quick Contact">
-  <div class="hs-dock-item">
-    <a rel="nofollow" href={`Tel:${SITE.phone}`} class="hs-dock-btn" aria-label="Call Homesun">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    </a>
-    <div class="hs-dock-pop">
-      <span>Phone / WhatsApp</span>
-      <a rel="nofollow" href={`Tel:${SITE.phone}`}>{SITE.phone}</a>
-    </div>
-  </div>
-
-  <div class="hs-dock-item">
-    <a rel="nofollow" href={`mailto:${SITE.email}`} class="hs-dock-btn" aria-label="Email Homesun">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-    </a>
-    <div class="hs-dock-pop">
-      <span>Email Sales Team</span>
-      <a rel="nofollow" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-    </div>
-  </div>
-
-  <div class="hs-dock-item">
-    <button type="button" class="hs-dock-btn" aria-label="WeChat QR Code">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M17 17h4v4h-4z"/></svg>
-    </button>
-    <div class="hs-dock-pop hs-dock-qr">
-      <span>Scan WeChat QR</span>
-      <img src={SITE.wechatQr} alt="Homesun WeChat QR" width="120" height="120" loading="lazy" decoding="async" />
-    </div>
-  </div>
-</aside>
-
-<!-- 右下角现代极简询盘浮窗 -->
+<!-- 右下角单一克制询盘入口（已移除右侧竖排联系栏、发光绿点与胶囊渐变） -->
 <div class="hs-float-widget" id="hsFloatWidget">
   <button
     type="button"
@@ -203,8 +170,7 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
     aria-expanded="false"
     aria-controls="hsInquiryPanel"
   >
-    <span class="hs-fab-dot" aria-hidden="true"></span>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span>Quick Quote</span>
   </button>
 
@@ -212,10 +178,10 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
     <div class="hs-inquiry-head">
       <div>
         <div class="hs-inquiry-title">Request a Factory Quote</div>
-        <div class="hs-inquiry-sub">Fast response within 12 hours</div>
+        <div class="hs-inquiry-sub">Engineering reply within 12 hours</div>
       </div>
       <button type="button" class="hs-inquiry-close" id="hsInquiryClose" aria-label="Close Quote Form">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
 
@@ -231,14 +197,14 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
             lay-reqText="Please enter a valid email"
             name="email"
             type="email"
-            placeholder="Your Business Email *"
+            placeholder="Business email *"
           />
         </div>
         <div class="hs-field">
           <input
             name="phone"
             type="text"
-            placeholder="Phone / WhatsApp (Optional)"
+            placeholder="Phone or WhatsApp (optional)"
           />
         </div>
         <div class="hs-field">
@@ -247,7 +213,7 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
             lay-reqText="Please enter your query details"
             name="message"
             rows="4"
-            placeholder="Share your country, product model, and estimated wattage/quantity for an accurate quote *"
+            placeholder="Country, product model, and estimated wattage or quantity *"
           ></textarea>
         </div>
         <button type="submit" lay-submit lay-filter="contact" class="hs-submit-btn">
@@ -258,34 +224,34 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   </div>
 </div>
 
-<!-- 手机端 4 格现代底部导航栏 -->
+<!-- 手机端 4 格底部导航栏 -->
 <nav class="hs-mobile-bar" aria-label="Mobile Quick Actions">
   <a href="/" class="hs-mob-item">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
     <span>Home</span>
   </a>
   <a href="/category.html" class="hs-mob-item">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
     <span>Products</span>
   </a>
   <a rel="nofollow" href={`mailto:${SITE.email}`} class="hs-mob-item">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
     <span>Email</span>
   </a>
   <button type="button" class="hs-mob-item hs-mob-quote" id="hsMobileQuoteBtn">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span>Get Quote</span>
   </button>
 </nav>
 
 <style is:global>
   /* =========================================================
-     Homesun Solar EN - Modern B2B Footer & Floating Inquiry
+     Homesun Solar EN - 静默工程风页脚与单一克制右下角询盘入口
      ========================================================= */
   .hs-footer {
     background: #0f172a;
     color: #94a3b8;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--hs-font-sans);
     font-size: 14px;
     line-height: 1.65;
   }
@@ -294,7 +260,6 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   .hs-footer *::before,
   .hs-footer *::after,
   .hs-float-widget *,
-  .hs-side-dock *,
   .hs-mobile-bar * {
     box-sizing: border-box;
   }
@@ -305,14 +270,14 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
 
   .hs-footer-container {
     width: 100%;
-    max-width: 1340px;
+    max-width: 1344px;
     margin: 0 auto;
     padding: 0 24px;
   }
 
   /* 顶部品牌与联系方式 */
   .hs-footer-top {
-    padding: 46px 0 38px;
+    padding: 48px 0 40px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
@@ -320,16 +285,16 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 36px;
+    gap: 32px;
   }
 
   .hs-footer-brand {
-    max-width: 390px;
+    max-width: 384px;
   }
 
   .hs-footer-logo {
     display: inline-block;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .hs-footer-logo img {
@@ -340,7 +305,7 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
 
   .hs-footer-tagline {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.65;
     color: #94a3b8;
   }
@@ -348,52 +313,58 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   .hs-footer-contacts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, auto));
-    gap: 14px;
+    gap: 12px;
   }
 
-  .hs-contact-pill {
+  .hs-contact-card {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 12px 16px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     color: #e2e8f0;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
-  a.hs-contact-pill:hover {
-    border-color: rgba(56, 189, 248, 0.5);
-    background: rgba(37, 150, 209, 0.12);
+  a.hs-contact-card:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
     color: #ffffff;
   }
 
-  .hs-pill-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: rgba(37, 150, 209, 0.18);
-    color: #38bdf8;
+  .hs-contact-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
 
-  .hs-contact-pill small {
+  .hs-contact-card small {
     display: block;
     font-size: 11px;
     color: #94a3b8;
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
-  .hs-contact-pill strong {
+  .hs-contact-card strong {
     display: block;
-    font-size: 13.5px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 500;
     color: #f8fafc;
-    line-height: 1.35;
+    line-height: 1.4;
+  }
+
+  .hs-mono-val {
+    font-family: var(--hs-font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
   /* 主体 4 列 */
@@ -408,36 +379,37 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   }
 
   .hs-footer-heading {
-    font-size: 15.5px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 18px;
-    letter-spacing: 0.01em;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 16px;
+    letter-spacing: 0;
   }
 
   .hs-footer-note {
     margin: 0 0 16px;
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.65;
     color: #94a3b8;
   }
 
   .hs-sub-form {
     position: relative;
-    max-width: 340px;
+    max-width: 336px;
   }
 
   .hs-sub-form input[type='email'] {
     width: 100%;
-    height: 44px;
-    padding: 0 52px 0 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.06);
+    height: 40px;
+    padding: 0 44px 0 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #162032;
     color: #ffffff;
-    font-size: 13.5px;
+    font-size: 13px;
     outline: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-sub-form input[type='email']::placeholder {
@@ -445,41 +417,39 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   }
 
   .hs-sub-form input[type='email']:focus {
-    border-color: #38bdf8;
-    background: rgba(255, 255, 255, 0.1);
+    border-color: #2596d1;
+    background: #1b283d;
   }
 
   .hs-sub-form button {
     position: absolute;
-    right: 5px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+    right: 4px;
+    top: 4px;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
     border: none;
-    background: #2596d1;
+    background: #166ea1;
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-sub-form button:hover {
-    background: #38bdf8;
-    color: #0f172a;
+    background: #2596d1;
   }
 
   .hs-footer-tags {
-    margin-top: 22px;
+    margin-top: 20px;
   }
 
   .hs-tags-label {
     display: block;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     color: #cbd5e1;
     margin-bottom: 8px;
   }
@@ -491,18 +461,23 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   }
 
   .hs-tags-list a {
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: #cbd5e1;
-    font-size: 12.5px;
-    transition: all 0.2s ease;
+    font-family: var(--hs-font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-tags-list a:hover {
-    background: #2596d1;
-    border-color: #2596d1;
+    background: rgba(37, 150, 209, 0.18);
+    border-color: rgba(56, 189, 248, 0.45);
     color: #ffffff;
   }
 
@@ -513,22 +488,21 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .hs-footer-links li a,
   .hs-footer-news li a {
     color: #cbd5e1;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.55;
     display: inline-block;
-    transition: color 0.2s ease, transform 0.2s ease;
+    transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-footer-links li a:hover,
   .hs-footer-news li a:hover {
-    color: #38bdf8;
-    transform: translateX(3px);
+    color: #ffffff;
   }
 
   .hs-footer-news li a {
@@ -540,8 +514,8 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
 
   /* 底部版权栏 */
   .hs-footer-bottom {
-    background: #090e1a;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: #0b1120;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding: 20px 0;
   }
 
@@ -550,8 +524,8 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    font-size: 13px;
-    color: #64748b;
+    font-size: 12px;
+    color: #94a3b8;
   }
 
   .hs-legal-links {
@@ -562,30 +536,32 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
 
   .hs-legal-links a {
     color: #94a3b8;
-    transition: color 0.2s ease;
+    transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-legal-links a:hover {
-    color: #38bdf8;
+    color: #ffffff;
   }
 
-  /* ================= 返回顶部按钮 ================= */
+  /* ================= 返回顶部按钮（静默方块，与右下角入口同列对齐） ================= */
   a.back_top.hs-back-top {
     position: fixed !important;
     right: 24px !important;
-    bottom: 84px !important;
-    width: 44px !important;
-    height: 44px !important;
-    border-radius: 50% !important;
-    background: rgba(15, 23, 42, 0.85) !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    bottom: 72px !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 6px !important;
+    background: #ffffff !important;
+    color: #334155 !important;
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
     text-indent: 0 !important;
-    line-height: 44px !important;
+    line-height: 34px !important;
     text-align: center !important;
     z-index: 9990 !important;
-    transition: background-color 0.2s ease, transform 0.2s ease !important;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1) !important;
   }
 
   a.back_top.hs-back-top::before {
@@ -598,111 +574,19 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   }
 
   a.back_top.hs-back-top:hover {
-    background: #2596d1 !important;
-    transform: translateY(-3px);
+    background: #f6f8fa !important;
+    border-color: rgba(15, 23, 42, 0.24) !important;
+    color: #0f172a !important;
     animation: none !important;
   }
 
-  /* ================= 桌面端右侧快速联系栏 ================= */
-  .hs-side-dock {
-    position: fixed;
-    right: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 9980;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .hs-dock-item {
-    position: relative;
-  }
-
-  .hs-dock-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: #ffffff;
-    color: #1e293b;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .hs-dock-item:hover .hs-dock-btn {
-    background: #2596d1;
-    border-color: #2596d1;
-    color: #ffffff;
-  }
-
-  .hs-dock-pop {
-    position: absolute;
-    right: 54px;
-    top: 50%;
-    transform: translateY(-50%) translateX(8px);
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 10px 14px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-  }
-
-  .hs-dock-item:hover .hs-dock-pop,
-  .hs-dock-item:focus-within .hs-dock-pop {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(-50%) translateX(0);
-  }
-
-  .hs-dock-pop span {
-    display: block;
-    font-size: 11px;
-    color: #64748b;
-    margin-bottom: 2px;
-  }
-
-  .hs-dock-pop a {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #0f172a;
-    text-decoration: none;
-  }
-
-  .hs-dock-pop a:hover {
-    color: #2596d1;
-  }
-
-  .hs-dock-qr {
-    text-align: center;
-    padding: 12px;
-  }
-
-  .hs-dock-qr img {
-    display: block;
-    width: 116px;
-    height: 116px;
-    margin-top: 6px;
-    border-radius: 6px;
-  }
-
-  /* ================= 右下角现代询盘浮窗 ================= */
+  /* ================= 右下角单一克制询盘入口 ================= */
   .hs-float-widget {
     position: fixed;
     right: 24px;
     bottom: 24px;
     z-index: 9995;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--hs-font-sans);
   }
 
   .hs-fab-btn {
@@ -710,43 +594,39 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    height: 48px;
-    padding: 0 20px;
-    border-radius: 999px;
-    border: none;
-    background: linear-gradient(135deg, #2596d1 0%, #1a7bb9 100%);
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #166ea1;
     color: #ffffff;
-    font-size: 14px;
-    font-weight: 600;
-    box-shadow: 0 10px 26px rgba(37, 150, 209, 0.36);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      transform 120ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-fab-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 32px rgba(37, 150, 209, 0.46);
+    background: #115780;
   }
 
-  .hs-fab-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+  .hs-fab-btn:active {
+    transform: scale(0.98);
   }
 
   .hs-inquiry-panel {
     position: fixed;
     right: 24px;
-    bottom: 84px;
-    width: 370px;
+    bottom: 72px;
+    width: 368px;
     max-width: calc(100vw - 32px);
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 24px 56px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
     z-index: 9996;
   }
 
@@ -755,8 +635,9 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   }
 
   .hs-inquiry-head {
-    background: linear-gradient(135deg, #0f172a 0%, #1a7bb9 100%);
-    padding: 18px 20px;
+    background: #0f172a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -764,38 +645,40 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   }
 
   .hs-inquiry-title {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 600;
     color: #ffffff;
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
   .hs-inquiry-sub {
-    font-size: 12.5px;
-    color: #bae6fd;
+    font-size: 12px;
+    color: #94a3b8;
     margin-top: 2px;
   }
 
   .hs-inquiry-close {
     width: 32px;
     height: 32px;
-    border-radius: 8px;
-    border: none;
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+    color: #cbd5e1;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-inquiry-close:hover {
-    background: rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
   }
 
   .hs-inquiry-body {
-    padding: 18px 20px 20px;
+    padding: 20px;
   }
 
   .hs-float-form .hs-field {
@@ -805,15 +688,15 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   .hs-float-form input,
   .hs-float-form textarea {
     width: 100%;
-    padding: 11px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    background: #f8fafc;
+    padding: 10px 12px;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    border-radius: 6px;
+    background: #ffffff;
     color: #0f172a;
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.5;
     outline: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-float-form textarea {
@@ -823,30 +706,33 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
 
   .hs-float-form input:focus,
   .hs-float-form textarea:focus {
-    background: #ffffff;
-    border-color: #2596d1;
-    box-shadow: 0 0 0 3px rgba(37, 150, 209, 0.14);
+    border-color: #166ea1;
   }
 
   .hs-submit-btn {
     width: 100%;
-    height: 44px;
-    border-radius: 10px;
+    height: 40px;
+    border-radius: 6px;
     border: none;
-    background: linear-gradient(135deg, #2596d1 0%, #1a7bb9 100%);
+    background: #166ea1;
     color: #ffffff;
-    font-size: 14.5px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
-    transition: filter 0.2s ease, transform 0.15s ease;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      transform 120ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-submit-btn:hover {
-    filter: brightness(1.06);
+    background: #115780;
+  }
+
+  .hs-submit-btn:active {
+    transform: scale(0.99);
   }
 
   .hs-submit-btn:disabled {
-    opacity: 0.7;
+    opacity: 0.65;
     cursor: not-allowed;
   }
 
@@ -859,7 +745,7 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   .hs-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.55);
+    background: rgba(15, 23, 42, 0.52);
     z-index: 99999;
     display: flex;
     align-items: center;
@@ -869,42 +755,44 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
 
   .hs-modal-box {
     background: #ffffff;
-    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 10px;
     max-width: 400px;
     width: 100%;
-    padding: 26px;
-    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.24);
+    padding: 24px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
     text-align: center;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-family: var(--hs-font-sans);
   }
 
   .hs-modal-title {
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 600;
     color: #0f172a;
-    margin: 0 0 10px;
+    margin: 0 0 8px;
   }
 
   .hs-modal-msg {
     font-size: 14px;
     line-height: 1.65;
-    color: #475569;
+    color: #334155;
     margin: 0 0 20px;
   }
 
   .hs-modal-btn {
-    background: #2596d1;
+    background: #166ea1;
     color: #ffffff;
     border: 0;
-    border-radius: 8px;
-    padding: 9px 30px;
+    border-radius: 6px;
+    padding: 8px 24px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-modal-btn:hover {
-    background: #1a7bb9;
+    background: #115780;
   }
 
   /* ================= 响应式 ================= */
@@ -924,7 +812,6 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
   }
 
   @media (max-width: 991px) {
-    .hs-side-dock,
     .hs-fab-btn {
       display: none !important;
     }
@@ -946,15 +833,15 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
     a.back_top.hs-back-top {
       right: 16px !important;
       bottom: 76px !important;
-      width: 40px !important;
-      height: 40px !important;
-      line-height: 40px !important;
+      width: 36px !important;
+      height: 36px !important;
+      line-height: 34px !important;
     }
 
     .hs-inquiry-panel {
       left: 16px;
       right: 16px;
-      bottom: 74px;
+      bottom: 72px;
       width: auto;
       max-width: none;
     }
@@ -964,17 +851,15 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 62px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid #e2e8f0;
-      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+      height: 60px;
+      background: #ffffff;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
       z-index: 9994;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
       padding: 6px 8px;
-      gap: 6px;
+      gap: 8px;
     }
 
     .hs-mob-item {
@@ -982,20 +867,20 @@ const WEB3FORMS_KEY = SITE.web3formsKey;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      height: 48px;
+      gap: 4px;
+      height: 44px;
       border: none;
       background: transparent;
-      color: #475569;
+      color: #334155;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
-      border-radius: 10px;
+      border-radius: 6px;
       cursor: pointer;
     }
 
     .hs-mob-item.hs-mob-quote {
-      background: linear-gradient(135deg, #2596d1 0%, #1a7bb9 100%);
+      background: #166ea1;
       color: #ffffff;
     }
   }

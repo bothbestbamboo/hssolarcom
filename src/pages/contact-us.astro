@@ -22,11 +22,11 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
 
   <section class="hs-inner-section">
     <div class="hs-inner-container">
-      <!-- 1. 顶部三列现代联系方式卡 -->
+      <!-- 1. 顶部三列静默联系方式卡 -->
       <div class="hs-con-cards">
         <a rel="nofollow" href={`Tel:${SITE.phone}`} class="hs-con-card">
           <div class="hs-con-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </div>
           <div>
             <div class="hs-con-label">Phone / WhatsApp</div>
@@ -37,7 +37,7 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
 
         <a rel="nofollow" href={`mailto:${SITE.email}`} class="hs-con-card">
           <div class="hs-con-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </div>
           <div>
             <div class="hs-con-label">Sales Email</div>
@@ -48,7 +48,7 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
 
         <div class="hs-con-card">
           <div class="hs-con-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
           <div>
             <div class="hs-con-label">Factory Address</div>
@@ -61,7 +61,7 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
       <!-- 2. 主体双栏：左询盘表单 + 右服务保障与微信二维码 -->
       <div class="hs-con-main">
         <div class="hs-surface-card hs-con-form-card">
-          <span class="hs-con-eyebrow">SEND A MESSAGE</span>
+          <div class="hs-con-kicker">Send a message</div>
           <h2>Request a Quotation</h2>
           <p class="hs-con-desc">
             Share your project country, required wattage or product model, and estimated order volume. Our team will send a tailored quotation and datasheet within 12 hours.
@@ -90,7 +90,7 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
                 id="con-phone"
                 type="text"
                 name="phone"
-                placeholder="Include country code for faster communication"
+                placeholder="Include country code"
               />
             </div>
 
@@ -103,13 +103,13 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
                 rows="6"
                 maxlength="3000"
                 name="message"
-                placeholder="Tell us your country, product model (e.g., 730W HJT, 550W PERC, Hybrid BESS), and quantity..."
+                placeholder="Country, product model (e.g. 730W HJT, 550W PERC, Hybrid BESS), and estimated quantity"
               ></textarea>
             </div>
 
             <button class="hs-con-submit" lay-submit lay-filter="contact" type="submit">
               Submit Inquiry
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
           </form>
         </div>
@@ -172,60 +172,62 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .hs-con-card {
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    padding: 24px;
+    padding: 20px 24px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 8px;
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   a.hs-con-card:hover {
-    transform: translateY(-3px);
-    border-color: #93c5fd;
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    border-color: rgba(15, 23, 42, 0.22);
   }
 
   .hs-con-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: #eff6ff;
-    color: #2596d1;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: #f6f8fa;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    color: #334155;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
 
+  a.hs-con-card:hover .hs-con-icon {
+    border-color: #2596d1;
+    color: #166ea1;
+  }
+
   .hs-con-label {
     font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #2596d1;
+    font-weight: 500;
+    color: #64748b;
     margin-bottom: 4px;
   }
 
   .hs-con-value {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 600;
     color: #0f172a;
     line-height: 1.4;
+    font-variant-numeric: tabular-nums;
     word-break: break-word;
   }
 
   .hs-con-note {
     font-size: 13px;
     color: #64748b;
-    margin-top: 3px;
+    margin-top: 4px;
   }
 
   .hs-con-main {
@@ -235,25 +237,29 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
     align-items: start;
   }
 
-  .hs-con-eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #2596d1;
-    margin-bottom: 6px;
+  .hs-con-kicker {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 10px;
+    border-left: 2px solid #2596d1;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #166ea1;
+    margin-bottom: 12px;
   }
 
   .hs-con-form-card h2 {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: #0f172a;
   }
 
   .hs-con-desc {
     margin: 0 0 24px;
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.68;
     color: #64748b;
   }
@@ -264,30 +270,28 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
 
   .hs-con-field label {
     display: block;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #1e293b;
+    font-size: 13px;
+    font-weight: 500;
+    color: #0f172a;
     margin-bottom: 6px;
   }
 
   .hs-con-field input,
   .hs-con-field textarea {
     width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    background: #f8fafc;
+    padding: 10px 12px;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    border-radius: 6px;
+    background: #ffffff;
     color: #0f172a;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-con-field input:focus,
   .hs-con-field textarea:focus {
-    background: #ffffff;
-    border-color: #2596d1;
-    box-shadow: 0 0 0 3px rgba(37, 150, 209, 0.14);
+    border-color: #166ea1;
   }
 
   .hs-con-submit {
@@ -295,22 +299,27 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 46px;
-    padding: 0 28px;
-    border-radius: 999px;
-    border: none;
-    background: linear-gradient(135deg, #2596d1 0%, #1a7bb9 100%);
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 6px;
+    border: 1px solid #166ea1;
+    background: #166ea1;
     color: #ffffff;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(37, 150, 209, 0.26);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      transform 120ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-con-submit:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(37, 150, 209, 0.36);
+    background: #115780;
+    border-color: #115780;
+  }
+
+  .hs-con-submit:active {
+    transform: scale(0.98);
   }
 
   .hs-con-right {
@@ -323,27 +332,27 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
     display: flex;
     align-items: center;
     gap: 20px;
-    padding: 22px 24px;
+    padding: 20px 24px;
   }
 
   .hs-con-wechat img {
     width: 104px;
     height: 104px;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
     flex-shrink: 0;
   }
 
   .hs-con-wechat h3 {
     margin: 0 0 6px;
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 600;
     color: #0f172a;
   }
 
   .hs-con-wechat p {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.6;
     color: #64748b;
   }
@@ -356,25 +365,24 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
 
   .hs-con-srv-card {
     display: grid;
-    grid-template-columns: 130px minmax(0, 1fr);
+    grid-template-columns: 128px minmax(0, 1fr);
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 8px;
     overflow: hidden;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-con-srv-card:hover {
-    transform: translateY(-2px);
-    border-color: #93c5fd;
-    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 23, 42, 0.22);
   }
 
   .hs-con-srv-img {
     height: 100%;
     min-height: 112px;
     overflow: hidden;
-    background: #f1f5f9;
+    background: #f6f8fa;
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
   }
 
   .hs-con-srv-img img {
@@ -385,25 +393,25 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
   }
 
   .hs-con-srv-body {
-    padding: 16px 18px;
+    padding: 16px 20px;
   }
 
   .hs-con-srv-body h3 {
     margin: 0 0 6px;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 600;
     color: #0f172a;
-    transition: color 0.18s ease;
+    transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .hs-con-srv-card:hover .hs-con-srv-body h3 {
-    color: #2596d1;
+    color: #166ea1;
   }
 
   .hs-con-srv-body p {
     margin: 0;
-    font-size: 13.5px;
-    line-height: 1.58;
+    font-size: 13px;
+    line-height: 1.6;
     color: #64748b;
   }
 
@@ -424,6 +432,8 @@ const CONTACT_BANNER = '/Public/theme/default/image/contact-us.jpg';
     }
     .hs-con-srv-img {
       aspect-ratio: 16 / 9;
+      border-right: none;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
     }
   }
 </style>

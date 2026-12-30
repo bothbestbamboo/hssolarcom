@@ -1,30 +1,61 @@
 /* =========================================================
-   Homesun Solar - 国际工业 B2B 字体、间距与防裁切样式
+   Homesun Solar - 工程规格书级 B2B 排版令牌与全局防裁切样式
    注意：严禁在 html 标签上设置 font-size，避免破坏原站 rem 高度计算
    ========================================================= */
 :root {
-  --b2b-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+  /* 本地 Inter 字体栈（零外部请求）+ 等宽数字栈 */
+  --hs-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
-  --b2b-heading: #111827;
-  --b2b-text: #374151;
-  --b2b-muted: #6b7280;
-  --b2b-brand: #2596d1;
+  --hs-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+
+  /* 品牌色阶：保留 #2596d1 品牌主色，浅底文字/实心按钮收敛至 4.5:1+ 对比度深阶 */
+  --hs-brand: #2596d1;
+  --hs-brand-ink: #166ea1;
+  --hs-brand-dark: #115780;
+  --hs-brand-soft: #eef6fb;
+
+  /* 阳极氧化铝与单晶硅片冷灰阶 */
+  --hs-navy: #0f172a;
+  --hs-navy-elevated: #162032;
+  --hs-navy-deep: #0b1120;
+  --hs-ink: #0f172a;
+  --hs-slate: #334155;
+  --hs-muted: #64748b;
+  --hs-surface: #f6f8fa;
+  --hs-surface-alt: #eef2f6;
+  --hs-border: rgba(15, 23, 42, 0.1);
+  --hs-border-strong: rgba(15, 23, 42, 0.18);
+
+  /* 圆角与统一动效曲线 */
+  --hs-radius-sm: 6px;
+  --hs-radius-md: 8px;
+  --hs-radius-lg: 12px;
+  --hs-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* 兼容旧变量别名 */
+  --b2b-font: var(--hs-font-sans);
+  --b2b-heading: var(--hs-ink);
+  --b2b-text: var(--hs-slate);
+  --b2b-muted: var(--hs-muted);
+  --b2b-brand: var(--hs-brand-ink);
 }
 
 /* 1. 仅在 html 声明字体族；字号和行高只写在 body，绝对不改 html 的 font-size */
 html {
-  font-family: var(--b2b-font) !important;
+  font-family: var(--hs-font-sans) !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  font-family: var(--b2b-font) !important;
+  font-family: var(--hs-font-sans) !important;
   font-size: 15px;
-  line-height: 1.7;
-  letter-spacing: 0.01em;
-  word-spacing: 0.03em;
-  color: var(--b2b-text);
+  line-height: 1.65;
+  letter-spacing: 0;
+  word-spacing: normal;
+  color: var(--hs-slate);
+  background-color: #ffffff;
 }
 
 /* 保护图标字体不被覆盖 */
@@ -43,16 +74,26 @@ body {
 h1, h2, h3, h4, h5, h6,
 p, a, li, span, td, th,
 input, textarea, button, select {
-  font-family: var(--b2b-font);
+  font-family: var(--hs-font-sans);
 }
 
-/* 2. Header 区域：纯白底栏 + 清晰的导航间距，绝不遮挡 Banner */
+/* 统一键盘焦点环 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--hs-brand);
+  outline-offset: 2px;
+}
+
+/* 2. Header 区域基础兜底：纯白底栏 + 1px 细发丝边框 */
 header,
 header.large,
 header.small {
   background-color: #ffffff !important;
-  box-shadow: 0 2px 12px rgba(17, 24, 39, 0.08) !important;
-  border-bottom: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--hs-border) !important;
   z-index: 999 !important;
 }
 
@@ -62,7 +103,7 @@ header .header {
 
 .height {
   display: block !important;
-  height: 112px !important;
+  height: 96px !important;
   clear: both;
 }
 
@@ -80,21 +121,21 @@ header .header {
 }
 
 .header_top .menu li a {
-  font-size: 13.5px !important;
-  font-weight: 500 !important;
-  color: #4b5563 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--hs-muted) !important;
   white-space: nowrap !important;
 }
 
 .header_top .menu li a:hover {
-  color: var(--b2b-brand) !important;
+  color: var(--hs-brand-ink) !important;
 }
 
 .mainmenu nav > ul {
   display: flex !important;
   align-items: center !important;
   flex-wrap: nowrap !important;
-  gap: 28px !important;
+  gap: 24px !important;
 }
 
 .mainmenu nav > ul > li {
@@ -106,26 +147,26 @@ header .header {
 
 .mainmenu nav > ul > li > a {
   display: inline-block !important;
-  padding: 12px 2px !important;
-  font-size: 15px !important;
-  font-weight: 600 !important;
-  color: var(--b2b-heading) !important;
+  padding: 12px 4px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--hs-ink) !important;
   white-space: nowrap !important;
 }
 
 .mainmenu nav > ul > li > a:hover,
 .mainmenu nav > ul > li:hover > a {
-  color: var(--b2b-brand) !important;
+  color: var(--hs-brand-ink) !important;
 }
 
 .vmegamenu li a.title {
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  color: #374151 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--hs-slate) !important;
 }
 
 .vmegamenu li a.title:hover {
-  color: var(--b2b-brand) !important;
+  color: var(--hs-brand-ink) !important;
 }
 
 /* 3. 内页 Banner：按原图比例完整展示，绝不裁切文字 */
@@ -136,7 +177,7 @@ header .header {
   max-height: none !important;
   margin-top: 0 !important;
   overflow: hidden;
-  background: #f3f4f6;
+  background: var(--hs-surface);
 }
 
 .inner_banner img {
@@ -148,15 +189,16 @@ header .header {
   display: block;
 }
 
-/* 4. 首页大标题与副标题（彻底修复 HOT PRODUCTS / Better Than Good 副标题被压扁） */
+/* 4. 旧模板兼容标题（字重收敛在 500-600） */
 .maintitle {
   height: auto !important;
   max-height: none !important;
   overflow: visible !important;
-  font-size: 32px !important;
-  font-weight: 700 !important;
-  color: var(--b2b-heading) !important;
-  line-height: 1.3 !important;
+  font-size: 28px !important;
+  font-weight: 600 !important;
+  color: var(--hs-ink) !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.015em;
   margin-bottom: 12px !important;
 }
 
@@ -165,44 +207,44 @@ header .header {
   max-height: none !important;
   min-height: 0 !important;
   overflow: visible !important;
-  font-size: 15.5px !important;
-  line-height: 1.75 !important;
-  color: #4b5563 !important;
+  font-size: 15px !important;
+  line-height: 1.68 !important;
+  color: var(--hs-slate) !important;
   text-transform: none !important;
   margin-top: 8px !important;
-  margin-bottom: 30px !important;
+  margin-bottom: 28px !important;
 }
 
 .mbx_section {
-  padding: 26px 0 20px !important;
+  padding: 24px 0 20px !important;
 }
 
 .mbx_section .maintitle {
-  font-size: 30px !important;
-  font-weight: 700 !important;
+  font-size: 28px !important;
+  font-weight: 600 !important;
   margin-bottom: 8px !important;
 }
 
 .mbx,
 .mbx a,
 .mbx h2 {
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  color: var(--b2b-muted) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--hs-muted) !important;
   text-transform: none !important;
 }
 
-/* 5. 首页各板块卡片文字 */
+/* 5. 旧模板卡片文字兜底 */
 .cat_content .moudle .title,
 .case_content .moudle .title,
 .news_content .moudle .title,
 .about_content .wrap .title,
 .solution_content .wrap .title {
   height: auto !important;
-  font-size: 17px !important;
-  font-weight: 600 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
   line-height: 1.45 !important;
-  color: var(--b2b-heading);
+  color: var(--hs-ink);
   text-transform: none !important;
 }
 
@@ -212,12 +254,12 @@ header .header {
 .news_content .moudle .text,
 .study_content .text {
   height: auto !important;
-  font-size: 14.5px !important;
-  line-height: 1.7 !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
   text-transform: none !important;
 }
 
-/* 6. 新闻/案例列表页 */
+/* 6. 旧新闻/案例列表兜底 */
 .news ul li .li,
 .news ul li .text {
   height: auto !important;
@@ -228,26 +270,27 @@ header .header {
   display: block !important;
   height: auto !important;
   max-height: none !important;
-  font-size: 19px !important;
-  font-weight: 700 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
   line-height: 1.4 !important;
-  color: var(--b2b-heading) !important;
+  color: var(--hs-ink) !important;
   text-transform: none !important;
   margin: 0 0 8px 0 !important;
 }
 
 .news ul li .text .h4:hover {
-  color: var(--b2b-brand) !important;
+  color: var(--hs-brand-ink) !important;
 }
 
 .news ul li .text .day,
 .blog_main .blog-info,
 .news_content .moudle .date {
-  font-size: 13px !important;
-  font-weight: 500;
-  color: var(--b2b-muted) !important;
+  font-family: var(--hs-font-mono) !important;
+  font-size: 12px !important;
+  font-weight: 400;
+  color: var(--hs-muted) !important;
   font-variant-numeric: tabular-nums;
-  margin-bottom: 10px !important;
+  margin-bottom: 8px !important;
   line-height: 1.4 !important;
 }
 
@@ -255,11 +298,11 @@ header .header {
   height: auto !important;
   max-height: none !important;
   min-height: 0 !important;
-  margin: 0 0 14px 0 !important;
+  margin: 0 0 12px 0 !important;
   padding: 0 !important;
-  font-size: 14.5px !important;
-  line-height: 1.7 !important;
-  color: #4b5563 !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  color: var(--hs-slate) !important;
   text-transform: none !important;
   display: -webkit-box !important;
   -webkit-line-clamp: 3 !important;
@@ -268,24 +311,24 @@ header .header {
 }
 
 .news ul li .text > a span {
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  color: var(--b2b-brand);
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--hs-brand-ink);
 }
 
-/* 7. 左侧边栏（彻底修复 New Product 标题与 Read more 被挤压） */
+/* 7. 旧左侧边栏兜底 */
 .left_nav .nav_h4,
 .block .left_h4 {
-  font-size: 17px !important;
-  font-weight: 700 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
 }
 
 .left_nav .mtree > li > a,
 #main .mtree > li > a {
-  font-size: 15px !important;
-  font-weight: 600 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
   line-height: 1.5 !important;
-  color: var(--b2b-heading) !important;
+  color: var(--hs-ink) !important;
 }
 
 .left_nav .mtree ul li,
@@ -296,18 +339,18 @@ header .header {
 .left_nav .mtree ul li a,
 #main .mtree ul li a {
   display: block !important;
-  font-size: 14px !important;
+  font-size: 13px !important;
   font-weight: 400 !important;
-  line-height: 1.55 !important;
-  padding: 9px 14px 9px 24px !important;
-  color: #4b5563 !important;
+  line-height: 1.5 !important;
+  padding: 8px 12px 8px 24px !important;
+  color: var(--hs-slate) !important;
 }
 
 .left_nav .mtree ul li a:hover,
 .left_nav .mtree ul li.active > a,
 #main .mtree ul li.active > a {
-  color: var(--b2b-brand) !important;
-  font-weight: 600 !important;
+  color: var(--hs-brand-ink) !important;
+  font-weight: 500 !important;
 }
 
 .hot_left ul li {
@@ -326,7 +369,7 @@ header .header {
   height: auto !important;
   max-height: none !important;
   overflow: visible !important;
-  margin: 0 0 6px 0 !important;
+  margin: 0 0 8px 0 !important;
   line-height: 1.45 !important;
 }
 
@@ -338,77 +381,77 @@ header .header {
   overflow: visible !important;
   white-space: normal !important;
   -webkit-line-clamp: unset !important;
-  font-size: 13.5px !important;
-  font-weight: 600 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
   line-height: 1.45 !important;
-  color: var(--b2b-heading) !important;
+  color: var(--hs-ink) !important;
 }
 
 .hot_left .more {
   display: inline-block !important;
   height: auto !important;
   max-height: none !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
   line-height: 1.4 !important;
-  color: var(--b2b-brand) !important;
-  margin-top: 6px !important;
+  color: var(--hs-brand-ink) !important;
+  margin-top: 4px !important;
 }
 
 .blog_nav2 ul li a {
-  font-size: 13.5px !important;
-  line-height: 1.55 !important;
-  color: #374151 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--hs-slate) !important;
 }
 
 .hot_tags a {
-  font-size: 13px !important;
+  font-size: 12px !important;
   font-weight: 500 !important;
 }
 
-/* 8. 文章详情页、单页与产品卡片 */
+/* 8. 文章详情页、单页与产品卡片兜底 */
 .blog_main h1 {
   font-size: 28px !important;
-  font-weight: 700 !important;
-  line-height: 1.35 !important;
-  color: var(--b2b-heading) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: var(--hs-ink) !important;
   text-transform: none !important;
 }
 
 .blog_p,
 .about.page {
-  font-size: 15.5px !important;
-  line-height: 1.8 !important;
-  color: var(--b2b-text);
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+  color: var(--hs-slate);
   text-transform: none !important;
 }
 
 .thumbnail .caption h4,
 .thumbnail .caption h4 a {
-  font-size: 15.5px !important;
-  font-weight: 600 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
   line-height: 1.45 !important;
-  color: var(--b2b-heading) !important;
+  color: var(--hs-ink) !important;
   text-transform: none !important;
 }
 
-/* 9. 页脚与移动端适配 */
+/* 9. 旧页脚与移动端适配 */
 #footer,
 #footer .text,
 #footer li a,
 #footer .footer_nav {
   font-size: 14px !important;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 #footer .title_h4 {
-  font-size: 16px !important;
-  font-weight: 700 !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
 }
 
 @media (max-width: 991px) {
   .height {
-    height: 68px !important;
+    height: 64px !important;
   }
 }
 
@@ -421,12 +464,12 @@ header .header {
     font-size: 22px !important;
   }
   .news ul li .text .h4 {
-    font-size: 16.5px !important;
+    font-size: 16px !important;
   }
 }
 
 /* =========================================================
-   首页 Latest News / 最新新闻：固定 16:10 图片框 + 卡片等高对齐
+   首页 Latest News 旧钩子兼容：固定 16:10 图片框 + 卡片等高对齐
    ========================================================= */
 .news_content .scrollbar_news .swiper-wrapper {
   align-items: stretch !important;
@@ -444,14 +487,13 @@ header .header {
   flex-direction: column !important;
 }
 
-/* 锁定图片框为固定 16:10 比例（如需更方正可改为 4 / 3，需更扁可改为 16 / 9） */
 .news_content .moudle .images {
   display: block !important;
   width: 100% !important;
   aspect-ratio: 16 / 10 !important;
   height: auto !important;
   overflow: hidden !important;
-  background-color: #f3f4f6;
+  background-color: var(--hs-surface);
   flex-shrink: 0;
 }
 
@@ -469,7 +511,6 @@ header .header {
   display: block !important;
 }
 
-/* 下方文字区自动撑满，保证三张卡片底部与按钮完全齐平 */
 .news_content .moudle .wrap {
   flex: 1 1 auto !important;
   display: flex !important;
@@ -497,14 +538,14 @@ header .header {
 }
 
 /* =========================================================
-   新闻/项目/光伏知识列表页：固定左侧封面图尺寸，防止竖图拉长卡片
+   新闻/项目/光伏知识列表页旧钩子兼容：固定左侧封面图尺寸
    ========================================================= */
 .news ul li .img {
   position: relative !important;
-  height: 210px !important;
+  height: 208px !important;
   overflow: hidden !important;
-  background-color: #f3f4f6;
-  border-radius: 4px;
+  background-color: var(--hs-surface);
+  border-radius: 6px;
   flex-shrink: 0;
 }
 
@@ -523,7 +564,6 @@ header .header {
   display: block !important;
 }
 
-/* 手机端全宽展示时严格锁定 16:10 比例，避免竖图撑高 */
 @media (max-width: 768px) {
   .news ul li .img {
     width: 100% !important;

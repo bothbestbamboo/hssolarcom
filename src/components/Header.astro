@@ -6,23 +6,23 @@ import { SITE, PRODUCT_CATEGORIES, POPULAR_TAGS } from '../data/site';
   <!-- 顶部弹出搜索栏 -->
   <div class="top-search clearfix">
     <div class="input-group container">
-      <em>What are you looking for?</em>
+      <em>Search catalog</em>
       <div class="header_search clearfix">
         <form action="/category.html" method="get">
           <input
             name="labels"
             type="text"
             class="form-control"
-            placeholder="Search solar modules, inverters, BESS..."
+            placeholder="Search modules, inverters, BESS"
           />
           <input type="submit" class="search_btn btn_search1" value="" />
         </form>
       </div>
       <span class="input-group-addon close-search" aria-label="Close Search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </span>
       <div class="popular_searches">
-        <div class="search_title">Popular Searches</div>
+        <div class="search_title">Popular searches</div>
         <ul class="clearfix">
           {POPULAR_TAGS.map((tag) => (
             <li><a href={`/category-tags-${tag.id}.html`}>{tag.name}</a></li>
@@ -55,18 +55,18 @@ import { SITE, PRODUCT_CATEGORIES, POPULAR_TAGS } from '../data/site';
         <div class="header_top en-top-bar">
           <div class="en-top-contacts">
             <a class="en-contact-link" rel="nofollow" href={`mailto:${SITE.email}`}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               <span>{SITE.email}</span>
             </a>
             <a class="en-contact-link en-phone-link" rel="nofollow" href={`Tel:${SITE.phone}`}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>{SITE.phone}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span class="en-mono-num">{SITE.phone}</span>
             </a>
           </div>
           <span class="en-top-divider" aria-hidden="true"></span>
           <ul class="menu en-top-menu">
             <li><a href="/about-us.html">About Us</a></li>
-            <li><a href="/project.html">Project</a></li>
+            <li><a href="/project.html">Projects</a></li>
             <li><a href="/play-solar.html">Play Solar</a></li>
             <li><a href="/technical-services.html">Support</a></li>
             <li><a href="/faq.html">FAQ</a></li>
@@ -74,7 +74,7 @@ import { SITE, PRODUCT_CATEGORIES, POPULAR_TAGS } from '../data/site';
           </ul>
         </div>
 
-        <!-- 下排：无箭头极简主导航 + 搜索 + Get a Quote -->
+        <!-- 下排：左对齐主导航 + 右侧搜索与 Get a Quote -->
         <div class="header_bottom en-main-bar">
           <div class="mainmenu-area">
             <div class="mainmenu-left visible-lg visible-md">
@@ -110,7 +110,7 @@ import { SITE, PRODUCT_CATEGORIES, POPULAR_TAGS } from '../data/site';
                   title="Search Products"
                   aria-label="Search Products"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 </a>
               </div>
             </div>
@@ -152,7 +152,7 @@ import { SITE, PRODUCT_CATEGORIES, POPULAR_TAGS } from '../data/site';
               <li><a href="/news.html">News &amp; Events</a></li>
             </ul>
           </li>
-          <li><a href="/project.html">Project</a></li>
+          <li><a href="/project.html">Projects</a></li>
           <li>
             <a href="/play-solar.html">Solar Knowledge</a>
             <ul class="nav_child">
@@ -179,435 +179,140 @@ import { SITE, PRODUCT_CATEGORIES, POPULAR_TAGS } from '../data/site';
 
 <style is:global>
   /* =========================================================
-     Homesun Solar EN - Modern B2B Header (340x102 logoen.png)
+     Homesun Solar EN - 静默工程风 B2B 顶栏（彻底清除旧模板竖线残留）
      ========================================================= */
-  header.site-header-en,
-  header.site-header-en.large,
-  header.site-header-en.small {
+  html body header.site-header-en,
+  html body header.site-header-en.large,
+  html body header.site-header-en.small {
     position: fixed !important;
     top: 0;
     left: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.98) !important;
-    box-shadow: 0 2px 16px rgba(15, 23, 42, 0.06) !important;
-    border-bottom: 1px solid #e5e7eb !important;
-    transition: all 0.25s ease;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+    transition: border-color 180ms cubic-bezier(0.2, 0, 0, 1);
     z-index: 999 !important;
   }
 
-  header.site-header-en a,
-  header.site-header-en a:hover,
-  header.site-header-en a:focus {
+  html body header.site-header-en.small {
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  html body header.site-header-en a,
+  html body header.site-header-en a:hover,
+  html body header.site-header-en a:focus {
     text-decoration: none !important;
   }
 
-  header.site-header-en .header {
+  html body header.site-header-en .header,
+  html body header.site-header-en.small .header,
+  html body header.site-header-en.large .header {
+    margin: 0 !important;
     padding: 0 !important;
+    transform: none !important;
     height: auto !important;
     background: transparent !important;
   }
 
-  header.site-header-en .en-header-inner {
-    max-width: 1340px !important;
+  /* 顶部弹出搜索栏去斜体、去胶囊化 */
+  html body header.site-header-en .top-search em {
+    font-style: normal !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #0f172a !important;
+  }
+
+  html body header.site-header-en .popular_searches .search_title {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #64748b !important;
+  }
+
+  html body header.site-header-en .popular_searches ul li a {
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    transition: color 150ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  html body header.site-header-en .en-header-inner {
+    max-width: 1344px !important;
     width: 100% !important;
     margin: 0 auto !important;
-    padding: 10px 24px !important;
+    padding: 12px 24px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 24px !important;
     box-sizing: border-box;
-    transition: padding 0.25s ease;
   }
 
-  header.site-header-en.small .en-header-inner {
-    padding: 6px 24px !important;
+  html body header.site-header-en.small .en-header-inner {
+    padding: 8px 24px !important;
   }
 
-  header.site-header-en .en-header-inner::before,
-  header.site-header-en .en-header-inner::after {
+  html body header.site-header-en .en-header-inner::before,
+  html body header.site-header-en .en-header-inner::after {
     display: none !important;
     content: none !important;
   }
 
   /* 左侧 LOGO 区（340x102 高清适配） */
-  header.site-header-en .en-brand {
+  html body header.site-header-en .en-brand {
     flex: 0 0 auto;
     display: flex;
     align-items: center;
   }
 
-  header.site-header-en .en-brand a {
+  html body header.site-header-en .en-brand a {
     display: flex;
     align-items: center;
     line-height: 1;
   }
 
-  header.site-header-en .en-brand img {
-    height: 54px !important;
+  html body header.site-header-en .en-brand img {
+    height: 48px !important;
     width: auto !important;
-    max-width: 210px !important;
+    max-width: 200px !important;
     object-fit: contain;
     display: block !important;
-    transition: height 0.25s ease;
   }
 
-  header.site-header-en.small .en-brand img {
-    height: 46px !important;
+  html body header.site-header-en.small .en-brand img {
+    height: 44px !important;
   }
 
   /* 右侧双层导航容器 */
-  header.site-header-en .en-nav-right {
+  html body header.site-header-en .en-nav-right {
     float: none !important;
     width: auto !important;
-    flex: 1 1 auto;
+    flex: 1 1 auto !important;
+    min-width: 0;
     display: flex !important;
     flex-direction: column !important;
-    align-items: flex-end !important;
+    align-items: stretch !important;
     justify-content: center !important;
     margin: 0 !important;
     padding: 0 !important;
   }
 
   /* 上排：外贸联系方式 + 辅助菜单 */
-  header.site-header-en .header_top.en-top-bar {
+  html body header.site-header-en .header_top.en-top-bar,
+  html body header.site-header-en.small .header_top.en-top-bar {
     float: none !important;
-    width: auto !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 14px !important;
-    padding: 0 0 7px 0 !important;
-    margin: 0 0 2px 0 !important;
-    border-bottom: 1px solid #f1f5f9 !important;
-  }
-
-  header.site-header-en .en-top-contacts {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  header.site-header-en .en-contact-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-    color: #2596d1 !important;
-    white-space: nowrap;
-  }
-
-  header.site-header-en .en-contact-link svg {
-    flex-shrink: 0;
-  }
-
-  header.site-header-en .en-contact-link:hover {
-    color: #1a7bb9 !important;
-  }
-
-  header.site-header-en .en-top-divider {
-    width: 1px;
-    height: 12px;
-    background: #cbd5e1;
-    display: inline-block;
-  }
-
-  header.site-header-en .header_top ul.menu.en-top-menu {
-    float: none !important;
-    width: auto !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    list-style: none !important;
-  }
-
-  header.site-header-en .header_top ul.menu.en-top-menu li {
-    position: relative;
-    padding: 0 10px !important;
-    margin: 0 !important;
-    line-height: 1.2 !important;
-  }
-
-  header.site-header-en .header_top ul.menu.en-top-menu li:first-child {
-    padding-left: 0 !important;
-  }
-
-  header.site-header-en .header_top ul.menu.en-top-menu li:last-child {
-    padding-right: 0 !important;
-  }
-
-  header.site-header-en .header_top ul.menu.en-top-menu li + li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 1px;
-    height: 11px;
-    background: #e2e8f0;
-  }
-
-  header.site-header-en .header_top ul.menu.en-top-menu li a {
-    font-size: 12.5px !important;
-    font-weight: 500 !important;
-    color: #64748b !important;
-    transition: color 0.2s ease;
-    white-space: nowrap !important;
-  }
-
-  header.site-header-en .header_top ul.menu.en-top-menu li a:hover {
-    color: #2596d1 !important;
-  }
-
-  /* 下排：主导航 + 搜索 + Get a Quote */
-  header.site-header-en .header_bottom.en-main-bar {
-    float: none !important;
-    width: 100% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 18px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  header.site-header-en .mainmenu-area,
-  header.site-header-en .mainmenu-left,
-  header.site-header-en .mainmenu {
-    float: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  header.site-header-en .mainmenu nav > ul.en-main-menu {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    flex-wrap: nowrap !important;
-    gap: 4px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li {
-    position: relative;
-    float: none !important;
-    margin: 0 !important;
-    padding: 5px 0 !important;
-    background: none !important;
-  }
-
-  /* 清除原站箭头与所有伪元素下划线 */
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li::before,
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li::after,
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li > a::before,
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li > a::after {
-    content: none !important;
-    display: none !important;
-    background: none !important;
-    border: none !important;
-  }
-
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li > a {
-    display: inline-block !important;
-    padding: 7px 12px !important;
-    border-radius: 8px !important;
-    font-size: 14.5px !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.01em !important;
-    color: #1e293b !important;
-    line-height: 1.4 !important;
-    white-space: nowrap !important;
-    background-color: transparent !important;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  /* 柔和浅蓝圆角悬停高亮 */
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li:hover > a {
-    background-color: #f0f9ff !important;
-    color: #2596d1 !important;
-  }
-
-  /* 悬浮圆角白卡下拉菜单 */
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li > .vmegamenu {
-    top: 100% !important;
-    left: 0 !important;
-    min-width: 215px !important;
-    padding: 8px !important;
-    background: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 10px !important;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1) !important;
-  }
-
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li > .vmegamenu li {
-    width: 100% !important;
-    margin: 2px 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    background: none !important;
-  }
-
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li > .vmegamenu li a.title {
-    display: block !important;
-    padding: 9px 14px !important;
-    border: none !important;
-    border-radius: 6px !important;
-    font-size: 13.5px !important;
-    font-weight: 500 !important;
-    color: #334155 !important;
-    line-height: 1.45 !important;
-    white-space: nowrap;
-    transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
-  }
-
-  header.site-header-en .mainmenu nav > ul.en-main-menu > li > .vmegamenu li a.title:hover {
-    background-color: #f0f9ff !important;
-    color: #2596d1 !important;
-    padding-left: 18px !important;
-  }
-
-  /* 右侧搜索按钮 + Get a Quote 按钮 */
-  header.site-header-en .en-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  header.site-header-en .search_box {
-    float: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  header.site-header-en .en-search-btn {
-    width: 36px !important;
-    height: 36px !important;
-    border-radius: 50% !important;
-    background: #f1f5f9 !important;
-    color: #334155 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-size: 14px !important;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  header.site-header-en .en-search-btn:hover {
-    background: #e0f2fe !important;
-    color: #2596d1 !important;
-  }
-
-  header.site-header-en .en-quote-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: 36px !important;
-    padding: 0 18px !important;
-    border-radius: 18px !important;
-    background: linear-gradient(135deg, #2596d1 0%, #1a7bb9 100%) !important;
-    color: #ffffff !important;
-    font-size: 13.5px !important;
-    font-weight: 600 !important;
-    white-space: nowrap !important;
-    box-shadow: 0 4px 12px rgba(37, 150, 209, 0.24);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-  }
-
-  header.site-header-en .en-quote-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(37, 150, 209, 0.34);
-    filter: brightness(1.04);
-    color: #ffffff !important;
-  }
-
-  /* 精确匹配新导航栏高度（覆盖 b2b-typography.css 里的 112px） */
-  html body .height {
-    height: 94px !important;
-  }
-
-  /* 中等桌面屏适配（防止 6 个英文菜单项折行） */
-  @media (max-width: 1260px) {
-    header.site-header-en .en-header-inner {
-      padding: 8px 16px !important;
-      gap: 14px !important;
-    }
-    header.site-header-en .en-brand img {
-      height: 46px !important;
-    }
-    header.site-header-en .en-phone-link {
-      display: none !important;
-    }
-    header.site-header-en .header_bottom.en-main-bar {
-      gap: 12px !important;
-    }
-    header.site-header-en .mainmenu nav > ul.en-main-menu {
-      gap: 2px !important;
-    }
-    header.site-header-en .mainmenu nav > ul.en-main-menu > li > a {
-      padding: 6px 8px !important;
-      font-size: 13.5px !important;
-    }
-    header.site-header-en .en-quote-btn {
-      padding: 0 14px !important;
-      font-size: 13px !important;
-    }
-    html body .height {
-      height: 86px !important;
-    }
-  }
-
-  /* 平板及手机端适配（<= 991px） */
-  @media (max-width: 991px) {
-    header.site-header-en .en-header-inner {
-      padding: 10px 56px 10px 16px !important;
-    }
-    header.site-header-en .en-brand img,
-    header.site-header-en.small .en-brand img {
-      height: 38px !important;
-    }
-    header.site-header-en .header_top.en-top-bar,
-    header.site-header-en .en-quote-btn {
-      display: none !important;
-    }
-    header.site-header-en .header_bottom.en-main-bar {
-      width: auto !important;
-      gap: 8px !important;
-    }
-    html body .height {
-      height: 60px !important;
-    }
-  }
-
-  /* 彻底拉平顶行左右高低错位 + 防止滚动裁切 */
-  header.site-header-en.small .header,
-  header.site-header-en.large .header {
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-    height: auto !important;
-  }
-
-  header.site-header-en .en-nav-right {
-    align-items: stretch !important;
-  }
-
-  header.site-header-en .header_top.en-top-bar,
-  header.site-header-en.small .header_top.en-top-bar {
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     display: flex !important;
-    justify-content: space-between !important;
     align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 0 0 8px 12px !important;
     margin: 0 0 4px 0 !important;
-    padding: 0 0 6px 12px !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
     position: static !important;
     top: auto !important;
     bottom: auto !important;
@@ -616,13 +321,12 @@ import { SITE, PRODUCT_CATEGORIES, POPULAR_TAGS } from '../data/site';
     box-sizing: border-box !important;
   }
 
-  header.site-header-en .en-top-divider {
+  html body header.site-header-en .en-top-divider {
     display: none !important;
   }
 
-  /* 强制左右两块容器统一高度、清空一切 top/bottom/margin/padding 偏移 */
-  header.site-header-en .en-top-contacts,
-  header.site-header-en .header_top ul.menu.en-top-menu {
+  html body header.site-header-en .en-top-contacts,
+  html body header.site-header-en .header_top ul.menu.en-top-menu {
     display: flex !important;
     align-items: center !important;
     align-self: center !important;
@@ -630,72 +334,366 @@ import { SITE, PRODUCT_CATEGORIES, POPULAR_TAGS } from '../data/site';
     top: auto !important;
     bottom: auto !important;
     transform: none !important;
-    height: 22px !important;
-    line-height: 22px !important;
+    height: 24px !important;
+    line-height: 24px !important;
     margin: 0 !important;
     padding: 0 !important;
     float: none !important;
   }
 
-  header.site-header-en .en-contact-link,
-  header.site-header-en .header_top ul.menu.en-top-menu li a {
-    display: inline-flex !important;
-    align-items: center !important;
-    position: static !important;
-    top: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    height: 22px !important;
-    line-height: 22px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    vertical-align: middle !important;
+  html body header.site-header-en .en-top-contacts {
+    gap: 16px;
   }
 
-  header.site-header-en .header_top ul.menu.en-top-menu li {
+  html body header.site-header-en .en-contact-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    white-space: nowrap;
+    height: 24px !important;
+    line-height: 24px !important;
+    transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  html body header.site-header-en .en-contact-link svg {
+    flex-shrink: 0;
+    color: #64748b;
+  }
+
+  html body header.site-header-en .en-contact-link:hover {
+    color: #166ea1 !important;
+  }
+
+  html body header.site-header-en .en-contact-link:hover svg {
+    color: #166ea1;
+  }
+
+  html body header.site-header-en .en-mono-num {
+    font-family: var(--hs-font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 辅助菜单：彻底清除旧模板 border-right / ::before / ::after 竖线，改用 20px 均匀间距 */
+  html body header.site-header-en .header_top ul.menu.en-top-menu {
+    justify-content: flex-end !important;
+    gap: 20px !important;
+    list-style: none !important;
+  }
+
+  html body header.site-header-en .header_top ul.menu.en-top-menu li {
     display: inline-flex !important;
     align-items: center !important;
     position: relative !important;
     top: 0 !important;
     bottom: auto !important;
     transform: none !important;
-    height: 22px !important;
-    line-height: 22px !important;
+    height: 24px !important;
+    line-height: 24px !important;
+    padding: 0 !important;
     margin: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    border: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    background: none !important;
     float: none !important;
   }
 
-  header.site-header-en .header_bottom.en-main-bar {
+  html body header.site-header-en .header_top ul.menu.en-top-menu li::before,
+  html body header.site-header-en .header_top ul.menu.en-top-menu li::after,
+  html body header.site-header-en .header_top ul.menu.en-top-menu li a::before,
+  html body header.site-header-en .header_top ul.menu.en-top-menu li a::after {
+    content: none !important;
+    display: none !important;
+    border: none !important;
+    background: none !important;
+  }
+
+  html body header.site-header-en .header_top ul.menu.en-top-menu li a {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 24px !important;
+    line-height: 24px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    background: none !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #64748b !important;
+    white-space: nowrap !important;
+    transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  html body header.site-header-en .header_top ul.menu.en-top-menu li a:hover {
+    color: #0f172a !important;
+  }
+
+  /* 下排：主导航强制左对齐（与 info@hssolar.com 垂直对齐） + 右侧操作区 */
+  html body header.site-header-en .header_bottom.en-main-bar {
+    float: none !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
     justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
+  html body header.site-header-en .mainmenu-area {
+    float: none !important;
+    flex: 1 1 auto !important;
+    min-width: 0;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    margin: 0 auto 0 0 !important;
+    padding: 0 !important;
+  }
+
+  html body header.site-header-en .mainmenu-left,
+  html body header.site-header-en .mainmenu,
+  html body header.site-header-en .mainmenu nav {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li {
+    position: relative;
+    float: none !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    background: none !important;
+  }
+
+  /* 清除原站箭头与所有伪元素下划线 */
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li::before,
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li::after,
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li > a::before,
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li > a::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    border: none !important;
+  }
+
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li > a {
+    display: inline-block !important;
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    color: #0f172a !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    background-color: transparent !important;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li:hover > a {
+    background-color: #f6f8fa !important;
+    color: #166ea1 !important;
+  }
+
+  /* 静默细线白卡下拉菜单 */
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li > .vmegamenu {
+    top: 100% !important;
+    left: 0 !important;
+    min-width: 216px !important;
+    padding: 8px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li > .vmegamenu li {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: none !important;
+  }
+
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li > .vmegamenu li + li {
+    margin-top: 2px !important;
+  }
+
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li > .vmegamenu li a.title {
+    display: block !important;
+    padding: 8px 12px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: #334155 !important;
+    line-height: 1.45 !important;
+    white-space: nowrap;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  html body header.site-header-en .mainmenu nav > ul.en-main-menu > li > .vmegamenu li a.title:hover {
+    background-color: #f6f8fa !important;
+    color: #166ea1 !important;
+  }
+
+  /* 右侧搜索按钮 + 工程矩形 Get a Quote 按钮 */
+  html body header.site-header-en .en-header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+  }
+
+  html body header.site-header-en .search_box {
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body header.site-header-en .en-search-btn {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 6px !important;
+    background: #f6f8fa !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    color: #334155 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  html body header.site-header-en .en-search-btn:hover {
+    background: #eef2f6 !important;
+    border-color: rgba(15, 23, 42, 0.18) !important;
+    color: #0f172a !important;
+  }
+
+  html body header.site-header-en .en-quote-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 36px !important;
+    padding: 0 16px !important;
+    border-radius: 6px !important;
+    background: #166ea1 !important;
+    border: 1px solid #166ea1 !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      transform 120ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  html body header.site-header-en .en-quote-btn:hover {
+    background: #115780 !important;
+    border-color: #115780 !important;
+    color: #ffffff !important;
+  }
+
+  html body header.site-header-en .en-quote-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* 精确匹配新导航栏高度（4px 网格） */
+  html body .height {
+    height: 96px !important;
+  }
+
+  /* 中等桌面屏适配（防止 6 个英文菜单项折行） */
   @media (max-width: 1260px) {
-    header.site-header-en .header_top.en-top-bar,
-    header.site-header-en.small .header_top.en-top-bar {
-      padding-left: 8px !important;
+    html body header.site-header-en .en-header-inner {
+      padding: 8px 16px !important;
+      gap: 16px !important;
     }
-  }
-
-  @media (max-width: 991px) {
-    header.site-header-en .en-header-inner,
-    header.site-header-en.small .en-header-inner {
-      padding: 10px 56px 10px 16px !important;
+    html body header.site-header-en .en-brand img {
+      height: 44px !important;
     }
-    header.site-header-en .header_top.en-top-bar,
-    header.site-header-en.small .header_top.en-top-bar,
-    header.site-header-en.large .header_top.en-top-bar,
-    header.site-header-en .en-quote-btn {
+    html body header.site-header-en .en-phone-link {
       display: none !important;
     }
-    header.site-header-en .en-nav-right {
+    html body header.site-header-en .header_top.en-top-bar,
+    html body header.site-header-en.small .header_top.en-top-bar {
+      padding-left: 8px !important;
+    }
+    html body header.site-header-en .header_bottom.en-main-bar {
+      gap: 12px !important;
+    }
+    html body header.site-header-en .mainmenu nav > ul.en-main-menu {
+      gap: 2px !important;
+    }
+    html body header.site-header-en .mainmenu nav > ul.en-main-menu > li > a {
+      padding: 6px 8px !important;
+      font-size: 13px !important;
+    }
+    html body header.site-header-en .en-quote-btn {
+      padding: 0 12px !important;
+      font-size: 13px !important;
+    }
+    html body .height {
+      height: 88px !important;
+    }
+  }
+
+  /* 平板及手机端适配（<= 991px） */
+  @media (max-width: 991px) {
+    html body header.site-header-en .en-header-inner,
+    html body header.site-header-en.small .en-header-inner {
+      padding: 12px 56px 12px 16px !important;
+    }
+    html body header.site-header-en .en-brand img,
+    html body header.site-header-en.small .en-brand img {
+      height: 40px !important;
+    }
+    html body header.site-header-en .header_top.en-top-bar,
+    html body header.site-header-en.small .header_top.en-top-bar,
+    html body header.site-header-en.large .header_top.en-top-bar,
+    html body header.site-header-en .mainmenu-area,
+    html body header.site-header-en .en-quote-btn {
+      display: none !important;
+    }
+    html body header.site-header-en .en-nav-right {
       flex: 0 0 auto !important;
       align-items: flex-end !important;
     }
-    header.site-header-en .header_bottom.en-main-bar {
+    html body header.site-header-en .header_bottom.en-main-bar {
       width: auto !important;
       justify-content: flex-end !important;
+      gap: 8px !important;
+    }
+    html body header.site-header-en .en-header-actions {
+      margin-left: 0 !important;
+    }
+    html body .height {
+      height: 64px !important;
     }
   }
 </style>
