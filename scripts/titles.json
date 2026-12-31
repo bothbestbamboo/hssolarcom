@@ -287,10 +287,13 @@
     "date": "2026-12-31 02:16:24"
   },
   {
+    "id": 117,
     "title": "Solar Pump Inverter Sizing: Matching Head, Flow & PV Arrays",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "slug": "news-117",
+    "image": "/Uploads/images/2026/solar-pump-inverter-sizing-pv-array-guide.jpg",
+    "published": true,
+    "model": "Pro",
+    "date": "2027-01-01 02:09:34"
   },
   {
     "title": "Off-Grid Solar Inverters: Pure Sine Wave & Surge Load Guide",
