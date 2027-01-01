@@ -296,10 +296,13 @@
     "date": "2027-01-01 02:09:34"
   },
   {
-    "title": "Home Battery Backup Runtime: How Long Do 5 kWh and 10 kWh LiFePO4 Systems Last During Outages?",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "id": 118,
+    "title": "Home Battery Backup Runtime: 5 kWh vs 10 kWh LiFePO4 Outage Guide",
+    "slug": "news-118",
+    "image": "/Uploads/images/2026/home-battery-backup-runtime-5kwh-10kwh-lifepo4.jpg",
+    "published": true,
+    "model": "Pro",
+    "date": "2027-01-02 02:16:10"
   },
   {
     "title": "Off-Grid Solar Inverters: Pure Sine Wave & Surge Load Guide",
