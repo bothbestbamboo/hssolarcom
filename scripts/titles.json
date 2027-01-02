@@ -305,10 +305,13 @@
     "date": "2027-01-02 02:16:10"
   },
   {
+    "id": 119,
     "title": "Off-Grid Solar Inverters: Pure Sine Wave & Surge Load Guide",
-    "slug": "",
-    "published": false,
-    "model": ""
+    "slug": "news-119",
+    "image": "/Uploads/images/2026/off-grid-solar-inverters-pure-sine-wave-surge-load-guide.jpg",
+    "published": true,
+    "model": "Pro",
+    "date": "2027-01-03 02:15:55"
   },
   {
     "title": "Solar-Powered Irrigation Systems: Layout, Storage & Maintenance",
